@@ -1,26 +1,148 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Base color palette */
+  --rich-black: #0a0e27;
+  --charcoal: #1a1f3a;
+  --pure-white: #ffffff;
+  --silver: #c0c5d0;
+  --teal: #14b8a6;
+  --blue-accent: #2e5eaa;
+  --magenta-accent: #820263;
+  --cyan-accent: #44a1a0;
+
+  /* Semantic design tokens */
+  --background: var(--rich-black);
+  --foreground: var(--pure-white);
+  --card: var(--charcoal);
+  --card-foreground: var(--pure-white);
+  --popover: var(--charcoal);
+  --popover-foreground: var(--pure-white);
+  --primary: var(--teal);
+  --primary-foreground: var(--rich-black);
+  --secondary: var(--charcoal);
+  --secondary-foreground: var(--pure-white);
+  --muted: var(--charcoal);
+  --muted-foreground: var(--silver);
+  --accent: var(--teal);
+  --accent-foreground: var(--rich-black);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.985 0 0);
+  --border: oklch(0.269 0 0);
+  --input: var(--charcoal);
+  --ring: var(--teal);
+  --radius: 0.75rem;
+
+  /* Sidebar tokens */
+  --sidebar: var(--rich-black);
+  --sidebar-foreground: var(--pure-white);
+  --sidebar-primary: var(--teal);
+  --sidebar-primary-foreground: var(--rich-black);
+  --sidebar-accent: var(--charcoal);
+  --sidebar-accent-foreground: var(--pure-white);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: var(--teal);
+
+  /* Added gaming-specific semantic tokens */
+  --hero-gradient-start: #44d9d5;
+  --hero-gradient-mid: #14b8a6;
+  --hero-gradient-end: #44d9d5;
+  --ally-team: #3b82f6;
+  --ally-team-dark: #2563eb;
+  --enemy-team: #ef4444;
+  --enemy-team-dark: #dc2626;
+  --success: #10b981;
+  --warning: #eab308;
+  --info: #06b6d4;
+  --gradient-cyan: #06b6d4;
+  --gradient-purple: #a855f7;
 }
 
 @theme inline {
+  --font-sans: "Vazirmatn", "Vazirmatn Fallback", system-ui, -apple-system;
+
+  /* Base colors */
+  --color-rich-black: #0a0e27;
+  --color-charcoal: #1a1f3a;
+  --color-pure-white: #ffffff;
+  --color-silver: #c0c5d0;
+  --color-teal: #14b8a6;
+  --color-blue-accent: #2e5eaa;
+  --color-magenta-accent: #820263;
+  --color-cyan-accent: #44a1a0;
+
+  /* Semantic tokens */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Radius tokens */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  /* Sidebar tokens */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Added gaming-specific tokens to theme */
+  --color-hero-gradient-start: var(--hero-gradient-start);
+  --color-hero-gradient-mid: var(--hero-gradient-mid);
+  --color-hero-gradient-end: var(--hero-gradient-end);
+  --color-ally-team: var(--ally-team);
+  --color-ally-team-dark: var(--ally-team-dark);
+  --color-enemy-team: var(--enemy-team);
+  --color-enemy-team-dark: var(--enemy-team-dark);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-info: var(--info);
+  --color-gradient-cyan: var(--gradient-cyan);
+  --color-gradient-purple: var(--gradient-purple);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Custom glow effects for gaming aesthetic */
+@layer utilities {
+  .glow-text-primary {
+    text-shadow: 0 0 20px rgba(20, 184, 166, 0.5), 0 0 40px rgba(20, 184, 166, 0.3);
+  }
+
+  .glow-border-primary {
+    box-shadow: 0 0 20px rgba(20, 184, 166, 0.4), 0 0 40px rgba(20, 184, 166, 0.2), inset 0 0 20px
+      rgba(20, 184, 166, 0.1);
+  }
 }
