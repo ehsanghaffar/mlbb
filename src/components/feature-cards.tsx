@@ -9,11 +9,11 @@ export function FeatureCards() {
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* Counter Pick Card */}
-      <Card className="relative overflow-hidden bg-gradient-to-br from-[#1e3a5f] to-[#0f1c2e] border-border">
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e3a5f] to-[#0f1c2e] border-border">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#3b82f6]/10 rounded-full blur-3xl" />
 
         <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-gradient-to-r from-[#60a5fa] to-[#3b82f6] bg-clip-text text-transparent text-2xl">
+          <CardTitle className="font-bold bg-linear-to-r from-[#60a5fa] to-[#3b82f6] bg-clip-text text-transparent text-2xl">
             {"ضدپیک (Counter Pick)"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -26,7 +26,7 @@ export function FeatureCards() {
             {["Granger", "Hanabi", "Vexana", "Bane", "Alucard"].map((hero, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
                 <Avatar className="h-12 w-12 border-2 border-[#3b82f6]/50">
-                  <AvatarFallback className="bg-gradient-to-br from-[#3b82f6] to-[#1e40af] text-white text-xs">
+                  <AvatarFallback className="bg-linear-to-br from-[#3b82f6] to-[#1e40af] text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
@@ -42,11 +42,11 @@ export function FeatureCards() {
       </Card>
 
       {/* Hero Tier List Card */}
-      <Card className="relative overflow-hidden bg-gradient-to-br from-[#701a75] to-[#3b0764] border-border">
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#701a75] to-[#3b0764] border-border">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#a855f7]/10 rounded-full blur-3xl" />
 
         <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-gradient-to-r from-[#e879f9] to-[#c026d3] bg-clip-text text-transparent text-2xl">
+          <CardTitle className="font-bold bg-linear-to-r from-[#e879f9] to-[#c026d3] bg-clip-text text-transparent text-2xl">
             {"رده‌بندی هیروها"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -59,7 +59,7 @@ export function FeatureCards() {
             {["Angela", "Yi Sun...", "Cici", "Alice", "Natan"].map((hero, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
                 <Avatar className="h-12 w-12 border-2 border-[#c026d3]/50">
-                  <AvatarFallback className="bg-gradient-to-br from-[#c026d3] to-[#86198f] text-white text-xs">
+                  <AvatarFallback className="bg-linear-to-br from-[#c026d3] to-[#86198f] text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
@@ -75,11 +75,11 @@ export function FeatureCards() {
       </Card>
 
       {/* Matchup Prediction Card */}
-      <Card className="relative overflow-hidden bg-gradient-to-br from-[#0f766e] to-[#134e4a] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#14b8a6]/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#0f766e] to-[#134e4a] border-border">
+        <div className="absolute top-0 right-0 w-48 h-48 bg-teal/10 rounded-full blur-3xl" />
 
         <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-gradient-to-r from-[#5eead4] to-[#2dd4bf] bg-clip-text text-transparent text-2xl">
+          <CardTitle className="font-bold bg-linear-to-r from-[#5eead4] to-[#2dd4bf] bg-clip-text text-transparent text-2xl">
             {"پیش‌بینی مسابقه"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -102,16 +102,16 @@ export function FeatureCards() {
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#14b8a6] hover:bg-[#0d9488]">تحلیل مسابقه  </Button>
+          <Button className="w-full bg-teal hover:bg-[#0d9488]">تحلیل مسابقه  </Button>
         </CardFooter>
       </Card>
 
       {/* Hero Statistics Card */}
-      <Card className="relative overflow-hidden bg-gradient-to-br from-[#1e293b] to-[#0f172a] border-border">
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e293b] to-[#0f172a] border-border">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#f97316]/10 rounded-full blur-3xl" />
 
         <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-gradient-to-r from-[#fb923c] to-[#f97316] bg-clip-text text-transparent text-2xl">
+          <CardTitle className="font-bold bg-linear-to-r from-[#fb923c] to-[#f97316] bg-clip-text text-transparent text-2xl">
             {"آمار هیروها"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">{"عملکرد دقیق قهرمان‌ها را بررسی کنید."}</CardDescription>
@@ -137,18 +137,18 @@ export function FeatureCards() {
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-gradient-to-r from-[#fb923c] to-[#f97316] hover:opacity-90">
+          <Button className="w-full bg-linear-to-r from-[#fb923c] to-[#f97316] hover:opacity-90">
             مشاهده همه آمارها
           </Button>
         </CardFooter>
       </Card>
 
       {/* Item Builds Card */}
-      <Card className="relative overflow-hidden bg-gradient-to-br from-[#4c1d95] to-[#2e1065] border-border">
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#4c1d95] to-[#2e1065] border-border">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#a855f7]/10 rounded-full blur-3xl" />
 
         <CardHeader className="relative z-10">
-          <CardTitle className="text-3xl font-bold bg-gradient-to-r from-[#d8b4fe] to-[#c084fc] bg-clip-text text-transparent">
+          <CardTitle className="text-3xl font-bold bg-linear-to-r from-[#d8b4fe] to-[#c084fc] bg-clip-text text-transparent">
             {"بیلد آیتم‌ها"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -161,7 +161,7 @@ export function FeatureCards() {
             {Array.from({ length: 10 }).map((_, i) => (
               <div
                 key={i}
-                className="aspect-square rounded-lg bg-gradient-to-br from-[#7c3aed] to-[#5b21b6] border border-[#7c3aed]/50"
+                className="aspect-square rounded-lg bg-linear-to-br from-[#7c3aed] to-[#5b21b6] border border-[#7c3aed]/50"
               />
             ))}
           </div>
@@ -173,11 +173,11 @@ export function FeatureCards() {
       </Card>
 
       {/* Hero Synergy Card */}
-      <Card className="relative overflow-hidden bg-gradient-to-br from-[#065f46] to-[#064e3b] border-border">
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#065f46] to-[#064e3b] border-border">
         <div className="absolute top-0 right-0 w-48 h-48 bg-[#10b981]/10 rounded-full blur-3xl" />
 
         <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-gradient-to-r from-[#6ee7b7] to-[#34d399] bg-clip-text text-transparent text-2xl">
+          <CardTitle className="font-bold bg-linear-to-r from-[#6ee7b7] to-[#34d399] bg-clip-text text-transparent text-2xl">
             {"ترکیب(هم افزایی) هیروها"}
           </CardTitle>
           <CardDescription className="text-muted-foreground">
@@ -190,7 +190,7 @@ export function FeatureCards() {
             {["Granger", "Hanabi", "Vexana", "Bane", "Alucard"].map((hero, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
                 <Avatar className="h-12 w-12 border-2 border-[#10b981]/50">
-                  <AvatarFallback className="bg-gradient-to-br from-[#10b981] to-[#059669] text-white text-xs">
+                  <AvatarFallback className="bg-linear-to-br from-[#10b981] to-[#059669] text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
