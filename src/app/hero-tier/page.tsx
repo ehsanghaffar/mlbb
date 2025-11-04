@@ -214,7 +214,7 @@ export default function HeroTierPage() {
                                   >
                                     <div className="relative w-full aspect-square bg-black/30 rounded-lg overflow-hidden">
                                       <Image
-                                        src={hero.img_src || "/placeholder.svg"}
+                                        src={hero.img_src || "./placeholder.svg"}
                                         alt={hero.hero_name}
                                         fill
                                         className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"

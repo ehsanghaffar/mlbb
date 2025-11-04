@@ -10,7 +10,7 @@ export function HeroSection() {
         </p>
       </div>
 
-      <div className="flex flex-col justify-center gap-4 lg:gap-6 flex-row items-center">
+      <div className="flex flex-col justify-center gap-4 lg:gap-6 lg:flex-row items-center">
         <a
           href="/counter-picks"
           className="text-foreground/80 hover:text-foreground transition-colors font-medium text-sm"
