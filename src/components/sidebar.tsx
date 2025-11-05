@@ -84,8 +84,8 @@ export function Sidebar() {
 
   return (
     <>
-      <Button
-        variant="ghost"
+      {/* <Button
+        variant="default"
         size="icon"
         onClick={() => setIsOpen(!isOpen)}
         className="lg:hidden fixed top-4 left-4 z-50"
@@ -94,14 +94,14 @@ export function Sidebar() {
         }
       >
         <Menu className="h-5 w-5" />
-      </Button>
+      </Button> */}
 
-      {isOpen && (
+      {/* {isOpen && (
         <div
           className="lg:hidden fixed inset-0 bg-background/50 z-40"
           onClick={() => setIsOpen(false)}
         />
-      )}
+      )} */}
 
       <aside
         className={cn(

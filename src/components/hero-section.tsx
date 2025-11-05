@@ -15,21 +15,25 @@ export function HeroSection() {
       <div className="flex flex-col justify-center gap-4 lg:gap-2 lg:flex-row items-center">
         <Button
           variant="secondary"
+          className="w-full lg:w-auto"
         >
           ضدپیک‌ها
         </Button>
         <Button
           variant="secondary"
+          className="w-full lg:w-auto"
         >
           رده‌بندی هیروها
         </Button>
         <Button
           variant="secondary"
+          className="w-full lg:w-auto"
         >
           بیلد آیتم‌ها
         </Button>
         <Button
           variant="secondary"
+          className="w-full lg:w-auto"
         >
           آمار هیروها
         </Button>
