@@ -1,0 +1,28 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Hero {
+  id            Int      @id @default(autoincrement())
+  heroId        Int      @unique @map("hero_id")
+  heroName      String   @map("hero_name")
+  imgSrc        String   @map("img_src")
+  role          String   // Stored as JSON string
+  lane          String   // Stored as JSON string
+  speciality    String   // Stored as JSON string
+  tier          String
+  previousTier  String   @map("previous_tier")
+  score         Float
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@map("heroes")
+}
