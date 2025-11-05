@@ -45,4 +45,3 @@ next-env.d.ts
 prisma/*.db
 prisma/*.db-journal
 prisma/migrations/migration_lock.toml
-hero-tier.json
