@@ -105,7 +105,7 @@ export function Sidebar() {
 
       <aside
         className={cn(
-          "fixed lg:sticky top-0 right-0 h-screen bg-sidebar border-l border-border z-40 transition-transform duration-300",
+          "fixed lg:sticky hidden top-0 right-0 h-screen bg-sidebar border-l border-border z-40 transition-transform duration-300",
           isOpen
             ? "translate-x-0"
             : "translate-x-full lg:translate-x-0",
