@@ -2,6 +2,8 @@
 
 A comprehensive web application for Mobile Legends: Bang Bang players featuring hero guides, tier lists, counter picks, and strategic tools to improve your gameplay.
 
+> **🚀 NEW:** Database integration with Prisma + SQLite! See [START_HERE.md](./START_HERE.md) for quick setup.
+
 [![Next.js](https://img.shields.io/badge/Next.js-16.0-black?logo=next.js)](https://nextjs.org/)
 [![React](https://img.shields.io/badge/React-19.2-blue?logo=react)](https://reactjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue?logo=typescript)](https://www.typescriptlang.org/)
@@ -45,6 +47,20 @@ npm install
 yarn install
 ```
 
+1. **Set up the database**
+
+```bash
+# Automated setup (recommended)
+./scripts/setup-db.sh
+
+# Or manual setup
+pnpm prisma:generate
+pnpm prisma:migrate
+pnpm prisma:seed
+```
+
+See [DATABASE_SETUP.md](./DATABASE_SETUP.md) for detailed database configuration.
+
 1. **Run the development server**
 
 ```bash
@@ -62,10 +78,17 @@ Navigate to [http://localhost:3000](http://localhost:3000) to see the applicatio
 ## 📁 Project Structure
 
 ```text
+├── prisma/
+│   ├── schema.prisma          # Database schema
+│   ├── seed.ts                # Database seeding
+│   ├── dev.db                 # SQLite database (after setup)
+│   └── README.md              # Prisma documentation
 ├── src/
 │   ├── app/                    # Next.js app directory
 │   │   ├── api/               # API routes
 │   │   │   └── heroes/        # Hero-related endpoints
+│   │   │       ├── route.ts  # CRUD operations
+│   │   │       ├── [id]/     # Single hero operations
 │   │   │       └── tier/      # Tier list data
 │   │   ├── hero-tier/         # Hero tier list page
 │   │   ├── layout.tsx         # Root layout
@@ -78,8 +101,13 @@ Navigate to [http://localhost:3000](http://localhost:3000) to see the applicatio
 │   │   ├── tier-card.tsx     # Tier display component
 │   │   └── ...               # Other components
 │   ├── lib/                   # Utility functions
+│   │   ├── prisma.ts         # Prisma client singleton
+│   │   └── utils.ts          # General utilities
 │   └── types/                 # TypeScript type definitions
+├── scripts/
+│   └── setup-db.sh            # Database setup script
 ├── public/                    # Static assets
+├── DATABASE_SETUP.md          # Database setup guide
 └── package.json              # Dependencies and scripts
 ```
 
@@ -90,6 +118,11 @@ Navigate to [http://localhost:3000](http://localhost:3000) to see the applicatio
 - **Next.js 16.0** - React framework with App Router
 - **React 19.2** - UI library
 - **TypeScript 5** - Type-safe JavaScript
+
+### Database
+
+- **Prisma 6.18** - Next-generation ORM
+- **SQLite** - Embedded database (development)
 
 ### Styling
 
