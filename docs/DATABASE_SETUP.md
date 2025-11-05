@@ -10,9 +10,9 @@ This project now uses **Prisma ORM** with **SQLite** for data persistence. All h
 
 Run the setup script:
 
-```bash
+\`\`\`bash
 ./scripts/setup-db.sh
-```
+\`\`\`
 
 This will:
 
@@ -28,38 +28,38 @@ Follow these steps:
 
 If not already installed:
 
-```bash
+\`\`\`bash
 pnpm install
-```
+\`\`\`
 
 #### 2. Generate Prisma Client
 
-```bash
+\`\`\`bash
 pnpm prisma:generate
 # or
 npx prisma generate
-```
+\`\`\`
 
 #### 3. Run Database Migrations
 
-```bash
+\`\`\`bash
 pnpm prisma:migrate
 # or
 npx prisma migrate dev --name init
-```
+\`\`\`
 
 #### 4. Seed the Database
 
-```bash
+\`\`\`bash
 pnpm install -D tsx
 pnpm prisma:seed
 # or
 npx tsx prisma/seed.ts
-```
+\`\`\`
 
 ## Project Structure
 
-```
+\`\`\`
 ├── prisma/
 │   ├── schema.prisma      # Database schema definition
 │   ├── seed.ts            # Database seeding script
@@ -76,13 +76,13 @@ npx tsx prisma/seed.ts
 │               └── tier/route.ts      # GET heroes sorted by tier
 └── scripts/
     └── setup-db.sh        # Automated setup script
-```
+\`\`\`
 
 ## Database Schema
 
 ### Hero Model
 
-```prisma
+\`\`\`prisma
 model Hero {
   id            Int      @id @default(autoincrement())
   heroId        Int      @unique
@@ -97,7 +97,7 @@ model Hero {
   createdAt     DateTime @default(now())
   updatedAt     DateTime @updatedAt
 }
-```
+\`\`\`
 
 ## API Endpoints
 
@@ -110,23 +110,23 @@ Get all heroes with optional filtering
 - `lane` - Filter by lane (e.g., Jungle, Exp Lane)
 
 **Example:**
-```bash
+\`\`\`bash
 curl http://localhost:3000/api/heroes?tier=SS&role=Assassin
-```
+\`\`\`
 
 ### GET /api/heroes/[id]
 Get a single hero by hero_id
 
 **Example:**
-```bash
+\`\`\`bash
 curl http://localhost:3000/api/heroes/55
-```
+\`\`\`
 
 ### POST /api/heroes
 Create a new hero
 
 **Request Body:**
-```json
+\`\`\`json
 {
   "hero_id": 999,
   "hero_name": "New Hero",
@@ -138,35 +138,35 @@ Create a new hero
   "previous_tier": "A",
   "score": 850.5
 }
-```
+\`\`\`
 
 ### PUT /api/heroes/[id]
 Update an existing hero
 
 **Request Body (all fields optional):**
-```json
+\`\`\`json
 {
   "tier": "SS",
   "score": 950.5,
   "previous_tier": "S"
 }
-```
+\`\`\`
 
 ### DELETE /api/heroes/[id]
 Delete a hero
 
 **Example:**
-```bash
+\`\`\`bash
 curl -X DELETE http://localhost:3000/api/heroes/999
-```
+\`\`\`
 
 ### GET /api/heroes/tier
 Get all heroes sorted by tier and score (backward compatible endpoint)
 
 **Example:**
-```bash
+\`\`\`bash
 curl http://localhost:3000/api/heroes/tier
-```
+\`\`\`
 
 ## Development Tools
 
@@ -174,11 +174,11 @@ curl http://localhost:3000/api/heroes/tier
 
 View and edit your database visually:
 
-```bash
+\`\`\`bash
 pnpm prisma:studio
 # or
 npx prisma studio
-```
+\`\`\`
 
 Opens at: `http://localhost:5555`
 
@@ -186,25 +186,25 @@ Opens at: `http://localhost:5555`
 
 ⚠️ **Warning: This will delete all data!**
 
-```bash
+\`\`\`bash
 npx prisma migrate reset
-```
+\`\`\`
 
 ### Create New Migration
 
 After modifying `prisma/schema.prisma`:
 
-```bash
+\`\`\`bash
 npx prisma migrate dev --name your_migration_name
-```
+\`\`\`
 
 ## Environment Variables
 
 The `.env` file contains:
 
-```env
+\`\`\`env
 DATABASE_URL="file:./dev.db"
-```
+\`\`\`
 
 This points to the SQLite database file in the `prisma` directory.
 
@@ -213,16 +213,16 @@ This points to the SQLite database file in the `prisma` directory.
 ### "PrismaClient not generated" error
 
 Run:
-```bash
+\`\`\`bash
 pnpm prisma:generate
-```
+\`\`\`
 
 ### Migration errors
 
 Reset and recreate the database:
-```bash
+\`\`\`bash
 npx prisma migrate reset
-```
+\`\`\`
 
 ### Database locked error
 
@@ -231,9 +231,9 @@ Make sure no other process (like Prisma Studio) is accessing the database.
 ### Seed script not running
 
 Install tsx as a dev dependency:
-```bash
+\`\`\`bash
 pnpm install -D tsx
-```
+\`\`\`
 
 ## Migration from Hardcoded Data
 
@@ -256,16 +256,16 @@ For production deployment:
 
 ### Example PostgreSQL Configuration
 
-```prisma
+\`\`\`prisma
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-```
+\`\`\`
 
-```env
+\`\`\`env
 DATABASE_URL="postgresql://user:password@host:5432/database?schema=public"
-```
+\`\`\`
 
 ## Additional Resources
 

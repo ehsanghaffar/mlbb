@@ -8,20 +8,20 @@ Prisma ORM with SQLite has been successfully integrated into your Next.js applic
 
 ### Dependencies Added
 
-```json
+\`\`\`json
 {
   "dependencies": {
     "@prisma/client": "^6.18.0",
     "prisma": "^6.18.0"
   }
 }
-```
+\`\`\`
 
 **Note:** You still need to install `tsx` for the seeding script:
 
-```bash
+\`\`\`bash
 pnpm add -D tsx
-```
+\`\`\`
 
 ## 📁 Files Created
 
@@ -137,38 +137,38 @@ pnpm add -D tsx
 
 ### 1. Install tsx
 
-```bash
+\`\`\`bash
 pnpm add -D tsx
-```
+\`\`\`
 
 ### 2. Generate Prisma Client
 
-```bash
+\`\`\`bash
 pnpm prisma:generate
-```
+\`\`\`
 
 ### 3. Seed the Database
 
-```bash
+\`\`\`bash
 pnpm prisma:seed
-```
+\`\`\`
 
 ### 4. Verify Everything Works
 
-```bash
+\`\`\`bash
 # Option 1: View data in Prisma Studio
 pnpm prisma:studio
 
 # Option 2: Start dev server and test API
 pnpm dev
 # Then visit: http://localhost:3000/api/heroes/tier
-```
+\`\`\`
 
 ## 📡 New API Capabilities
 
 ### Query Filtering
 
-```bash
+\`\`\`bash
 # Get all SS tier heroes
 GET /api/heroes?tier=SS
 
@@ -180,11 +180,11 @@ GET /api/heroes?lane=Jungle
 
 # Combine filters
 GET /api/heroes?tier=SS&role=Assassin&lane=Jungle
-```
+\`\`\`
 
 ### CRUD Operations
 
-```bash
+\`\`\`bash
 # Create hero
 POST /api/heroes
 Content-Type: application/json
@@ -204,11 +204,11 @@ Content-Type: application/json
 
 # Delete hero
 DELETE /api/heroes/999
-```
+\`\`\`
 
 ## 🔧 Available Commands
 
-```bash
+\`\`\`bash
 # Database
 pnpm prisma:generate    # Generate Prisma Client
 pnpm prisma:migrate     # Run migrations
@@ -219,7 +219,7 @@ pnpm prisma:seed        # Seed database
 pnpm dev                # Start dev server
 pnpm build              # Build for production
 pnpm start              # Start production server
-```
+\`\`\`
 
 ## 📊 Data Migration
 

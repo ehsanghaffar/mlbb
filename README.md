@@ -32,24 +32,24 @@ A comprehensive web application for Mobile Legends: Bang Bang players featuring 
 
 1. **Clone the repository**
 
-```bash
+\`\`\`bash
 git clone <repository-url>
 cd next-16
-```
+\`\`\`
 
 1. **Install dependencies**
 
-```bash
+\`\`\`bash
 pnpm install
 # or
 npm install
 # or
 yarn install
-```
+\`\`\`
 
 1. **Set up the database**
 
-```bash
+\`\`\`bash
 # Automated setup (recommended)
 ./scripts/setup-db.sh
 
@@ -57,19 +57,19 @@ yarn install
 pnpm prisma:generate
 pnpm prisma:migrate
 pnpm prisma:seed
-```
+\`\`\`
 
 See [DATABASE_SETUP.md](./DATABASE_SETUP.md) for detailed database configuration.
 
 1. **Run the development server**
 
-```bash
+\`\`\`bash
 pnpm dev
 # or
 npm run dev
 # or
 yarn dev
-```
+\`\`\`
 
 1. **Open your browser**
 
@@ -77,7 +77,7 @@ Navigate to [http://localhost:3000](http://localhost:3000) to see the applicatio
 
 ## 📁 Project Structure
 
-```text
+\`\`\`text
 ├── prisma/
 │   ├── schema.prisma          # Database schema
 │   ├── seed.ts                # Database seeding
@@ -109,7 +109,7 @@ Navigate to [http://localhost:3000](http://localhost:3000) to see the applicatio
 ├── public/                    # Static assets
 ├── DATABASE_SETUP.md          # Database setup guide
 └── package.json              # Dependencies and scripts
-```
+\`\`\`
 
 ## 🛠️ Technology Stack
 

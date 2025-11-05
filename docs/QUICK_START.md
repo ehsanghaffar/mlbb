@@ -3,32 +3,32 @@
 ## Complete Setup in 3 Steps
 
 ### 1️⃣ Install tsx
-```bash
+\`\`\`bash
 pnpm add -D tsx
-```
+\`\`\`
 
 ### 2️⃣ Generate Prisma Client
-```bash
+\`\`\`bash
 pnpm prisma:generate
-```
+\`\`\`
 
 ### 3️⃣ Seed Database
-```bash
+\`\`\`bash
 pnpm prisma:seed
-```
+\`\`\`
 
 ## Verify Setup
 
 ### Check with Prisma Studio
-```bash
+\`\`\`bash
 pnpm prisma:studio
-```
+\`\`\`
 Opens at: http://localhost:5555
 
 ### Or Start Development Server
-```bash
+\`\`\`bash
 pnpm dev
-```
+\`\`\`
 Visit: http://localhost:3000/api/heroes/tier
 
 ## Common Commands

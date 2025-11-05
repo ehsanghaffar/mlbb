@@ -6,7 +6,7 @@ Your project now has **Prisma ORM with SQLite** integrated! The database is set 
 
 ## ⚡ Quick Setup (3 commands)
 
-```bash
+\`\`\`bash
 # 1. Install tsx for seeding
 pnpm add -D tsx
 
@@ -15,19 +15,19 @@ pnpm prisma:generate
 
 # 3. Seed the database with hero data
 pnpm prisma:seed
-```
+\`\`\`
 
 ## ✅ That's it!
 
 Now you can:
 
-```bash
+\`\`\`bash
 # View your data
 pnpm prisma:studio
 
 # Start developing
 pnpm dev
-```
+\`\`\`
 
 ## 📖 Need More Details?
 
@@ -47,14 +47,14 @@ pnpm dev
 
 ## 🔗 API Endpoints
 
-```bash
+\`\`\`bash
 GET  /api/heroes              # All heroes (with filters)
 GET  /api/heroes/[id]         # Single hero
 POST /api/heroes              # Create hero
 PUT  /api/heroes/[id]         # Update hero
 DELETE /api/heroes/[id]       # Delete hero
 GET  /api/heroes/tier         # Tier list (backward compatible)
-```
+\`\`\`
 
 ## 💡 Quick Commands
 

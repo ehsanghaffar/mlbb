@@ -8,61 +8,61 @@ Prisma has been successfully configured in your project, but you need to complet
 
 ### 1. Install tsx (required for seeding)
 
-```bash
+\`\`\`bash
 pnpm add -D tsx
-```
+\`\`\`
 
 ### 2. Generate Prisma Client
 
 This creates the TypeScript types and Prisma Client:
 
-```bash
+\`\`\`bash
 pnpm prisma:generate
-```
+\`\`\`
 
 Or directly:
 
-```bash
+\`\`\`bash
 npx prisma generate
-```
+\`\`\`
 
 ### 3. Verify Migration
 
 The database and tables have already been created. You can verify by checking:
 
-```bash
+\`\`\`bash
 ls -la prisma/dev.db
-```
+\`\`\`
 
 ### 4. Seed the Database
 
 Populate the database with initial hero data:
 
-```bash
+\`\`\`bash
 pnpm prisma:seed
-```
+\`\`\`
 
 Or directly:
 
-```bash
+\`\`\`bash
 npx tsx prisma/seed.ts
-```
+\`\`\`
 
 ### 5. Verify Setup
 
 Check if everything is working:
 
-```bash
+\`\`\`bash
 # Open Prisma Studio to view the data
 pnpm prisma:studio
 
 # Or start your development server
 pnpm dev
-```
+\`\`\`
 
 ## Quick Commands Reference
 
-```bash
+\`\`\`bash
 # Generate Prisma Client
 pnpm prisma:generate
 
@@ -74,7 +74,7 @@ pnpm prisma:seed
 
 # Open Prisma Studio (GUI)
 pnpm prisma:studio
-```
+\`\`\`
 
 ## Verification Checklist
 
@@ -101,13 +101,13 @@ pnpm prisma:studio
 
 If you encounter issues, you can reset the database:
 
-```bash
+\`\`\`bash
 # ⚠️ This will delete all data!
 npx prisma migrate reset
 
 # Then seed again
 pnpm prisma:seed
-```
+\`\`\`
 
 ## What Has Been Set Up
 
