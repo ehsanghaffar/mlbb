@@ -1,3 +1,5 @@
+import { Button } from "./ui/button";
+
 export function HeroSection() {
   return (
     <section className="text-center space-y-8 mb-12">
@@ -10,32 +12,27 @@ export function HeroSection() {
         </p>
       </div>
 
-      <div className="flex flex-col justify-center gap-4 lg:gap-6 lg:flex-row items-center">
-        <a
-          href="/counter-picks"
-          className="text-foreground/80 hover:text-foreground transition-colors font-medium text-sm"
+      <div className="flex flex-col justify-center gap-4 lg:gap-2 lg:flex-row items-center">
+        <Button
+          variant="secondary"
         >
           ضدپیک‌ها
-        </a>
-        <a
-          href="/hero-tiers"
-          className="text-foreground/80 hover:text-foreground transition-colors font-medium text-sm"
+        </Button>
+        <Button
+          variant="secondary"
         >
           رده‌بندی هیروها
-        </a>
-        <a
-          href="/item-builds"
-          className="text-foreground/80 hover:text-foreground transition-colors font-medium lg:text-base text-sm"
+        </Button>
+        <Button
+          variant="secondary"
         >
-          {"بیلد آیتم‌ها"}
-        </a>
-        <a
-          href="/hero-statistics"
-          className="text-foreground/80 hover:text-foreground transition-colors font-medium text-sm"
+          بیلد آیتم‌ها
+        </Button>
+        <Button
+          variant="secondary"
         >
           آمار هیروها
-        </a>
-
+        </Button>
       </div>
     </section>
   )

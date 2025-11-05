@@ -7,12 +7,12 @@ import Image from "next/image";
 import { Hero, TierData } from "@/types";
 
 const roleIcons: Record<string, string> = {
-  Tank: "🛡️",
-  Fighter: "⚔️",
-  Assassin: "🗡️",
-  Mage: "✨",
-  Marksman: "🏹",
-  Support: "🤝",
+  Tank: "/role-icons/Tank_Icon.webp",
+  Fighter: "/role-icons/Fighter_Icon.webp",
+  Assassin: "/role-icons/Assassin_Icon.webp",
+  Mage: "/role-icons/Mage_Icon.webp",
+  Marksman: "/role-icons/Marksman_Icon.webp",
+  Support: "/role-icons/Support_Icon.webp",
 };
 
 const laneIcons: Record<string, string> = {
@@ -64,9 +64,9 @@ const roleLabels: Record<string, string> = {
 };
 
 const laneLabels: Record<string, string> = {
-  "Gold Lane": "لاین گلد",
-  "Exp Lane": "لاین اکسپ",
-  "Mid Lane": "لاین مید",
+  "Gold Lane": " گلد",
+  "Exp Lane": "اکسپرینس",
+  "Mid Lane": "سمید",
   Roam: "رومر",
   Jungle: "جنگل",
 };
@@ -299,7 +299,7 @@ export default function HeroTierPage() {
                           {tier === "C" &&
                             "هیروهای قابل قبول - انتخاب‌های جایگزین"}
                         </h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 lg:grid-cols-6 xl:grid-cols-6 justify-items-stretch gap-3.5 px-px py-0">
+                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 lg:grid-cols-12 xl:grid-cols-10 justify-items-stretch gap-3.5 px-px py-0">
                           {heroesByTier[tier].map(
                             (hero) => (
                               <div
@@ -309,7 +309,7 @@ export default function HeroTierPage() {
                                 <div
                                   className={`relative overflow-hidden rounded-xl bg-charcoal border-2 ${tierColor.border} bg-opacity-50 group-hover:border-teal group-hover:bg-opacity-70 transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-lg p-2`}
                                 >
-                                  <div className="relative w-full aspect-square bg-black/30 rounded-lg overflow-hidden">
+                                  <div className="relative w-full aspect-square bg-black/30 rounded-lg">
                                     <Image
                                       src={
                                         hero.img_src ||
@@ -321,6 +321,25 @@ export default function HeroTierPage() {
                                       fill
                                       className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
                                     />
+                                    {/* add role icon */}
+                                    <div className="absolute -top-1 -right-1  bg-gray-900 rounded-full w-6 text-center flex items-center justify-center h-6">
+                                      {hero.role[0] && (
+                                        <Image
+                                          src={
+                                            roleIcons[
+                                              hero
+                                                .role[0]
+                                            ]
+                                          }
+                                          alt={
+                                            hero
+                                              .role[0]
+                                          }
+                                          width={16}
+                                          height={16}
+                                        />
+                                      )}
+                                    </div>
                                   </div>
                                   <div className="mt-3 text-center space-y-2">
                                     <p className="text-sm font-bold text-white truncate group-hover:text-teal transition-colors">
