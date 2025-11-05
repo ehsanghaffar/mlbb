@@ -1,7 +1,11 @@
 import { HeroSection } from "@/components/hero-section";
 import { FeatureCards } from "@/components/feature-cards";
+import { fetchHerosByTier } from "@/lib/actions/heros.actions";
 
-export default function Home() {
+export default async function Home() {
+
+  const metaHeros = await fetchHerosByTier("SS")
+
   return (
 
         <main className="flex-1">
@@ -9,7 +13,7 @@ export default function Home() {
             {/* Hero section with title and navigation */}
             <HeroSection />
 
-            <FeatureCards />
+            <FeatureCards metaHeros={metaHeros} />
           </div>
         </main>
   );
