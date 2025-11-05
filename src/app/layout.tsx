@@ -1,25 +1,42 @@
-import type React from "react"
-import type { Metadata } from "next"
-import { Vazirmatn } from "next/font/google"
-import "./globals.css"
+import type React from "react";
+import type { Metadata } from "next";
+import { Vazirmatn } from "next/font/google";
+import "./globals.css";
+import { Sidebar } from "@/components/sidebar";
+import { Header } from "@/components/header";
+import { Footer } from "@/components/footer";
 
-const vazirmatn = Vazirmatn({ subsets: ["arabic", "latin"] })
+const vazirmatn = Vazirmatn({
+  subsets: ["arabic", "latin"],
+});
 
 export const metadata: Metadata = {
-  title: "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی قهرمان‌ها",
-  description: "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین قهرمان‌ها را انتخاب کنید، تیم بسازید و در هر نبرد برنده شوید.",
-}
+  title:
+    "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی قهرمان‌ها",
+  description:
+    "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین قهرمان‌ها را انتخاب کنید، تیم بسازید و در هر نبرد برنده شوید.",
+};
 
 export default function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
   return (
     <html lang="fa" dir="rtl">
-      <body className={`${vazirmatn.className} font-sans antialiased`}>
-        {children}
+      <body
+        className={`${vazirmatn.className} font-sans antialiased`}
+      >
+        <div className="min-h-screen bg-rich-black text-pure-white flex">
+          <Sidebar />
+
+          <div className="flex-1 flex flex-col min-w-0">
+            <Header />
+            {children}
+            <Footer />
+          </div>
+        </div>
       </body>
     </html>
-  )
+  );
 }
