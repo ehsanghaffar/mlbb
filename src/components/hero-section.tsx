@@ -8,7 +8,7 @@ export function HeroSection() {
           به دنیای موبایل لجندز خوش اومدی!
         </h1>
         <p className="text-base text-foreground/90 lg:text-xl">
-        قهرمان‌هات رو هوشمندانه انتخاب کن، بیلد درست بساز و ترکیب تیم برنده‌ت رو پیدا کن.
+        هیروهای مناسب برای تیم خود را انتخاب کن، بیلدهای مناسب بساز و ترکیب تیم برنده را پیدا کن.
         </p>
       </div>
 
@@ -17,19 +17,19 @@ export function HeroSection() {
           variant="secondary"
           className="w-full lg:w-auto"
         >
-          ضدپیک‌ها
+کانتر هیروها
         </Button>
         <Button
           variant="secondary"
           className="w-full lg:w-auto"
         >
-          رده‌بندی هیروها
+          رده بندی هیروها
         </Button>
         <Button
           variant="secondary"
           className="w-full lg:w-auto"
         >
-          بیلد آیتم‌ها
+          بیلدهای آیتم‌ها
         </Button>
         <Button
           variant="secondary"
