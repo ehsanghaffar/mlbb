@@ -8,6 +8,7 @@ export const fetchHerosByTier = async (tier: string) => {
       throw new Error(`Error fetching heroes: ${response.statusText}`);
     }
     const data: TierData = await response.json();
+    console.log(data);
     return data.data
   } catch (error) {
     console.error("Error fetching heroes by tier:", error);
