@@ -5,6 +5,7 @@ import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Toaster } from "@/components/ui/sonner";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -62,6 +63,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </div>
+        <Toaster />
       </body>
     </html>
   );
