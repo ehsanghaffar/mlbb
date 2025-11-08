@@ -1,15 +1,8 @@
-"use client";
-
 import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import Link from "next/link";
+import { signIn } from "@/lib/auth";
 
 export function Header() {
   return (
@@ -17,16 +10,19 @@ export function Header() {
       <div className="h-16 flex items-center px-4 lg:px-6">
         <div className="flex w-full max-w-[1920px] mx-auto flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-              <Link href="/" className="flex flex-row gap-2 items-center">
-                <div className="h-8 w-8 rounded bg-linear-to-br from-info to-primary flex items-center justify-center">
-                  <span className="text-white font-bold text-sm">
-                    M
-                  </span>
-                </div>
-                <span className="text-sm font-medium text-foreground">
-                  MLBB Hub
+            <Link
+              href="/"
+              className="flex flex-row gap-2 items-center"
+            >
+              <div className="h-8 w-8 rounded bg-linear-to-br from-info to-primary flex items-center justify-center">
+                <span className="text-white font-bold text-sm">
+                  M
                 </span>
-              </Link>
+              </div>
+              <span className="text-sm font-medium text-foreground">
+                MLBB Hub
+              </span>
+            </Link>
           </div>
 
           <div className="flex items-center gap-3">
@@ -43,12 +39,19 @@ export function Header() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <Button
-              className="h-9 px-4 place-self-start"
-              disabled
+            <form
+              action={async () => {
+                "use server";
+                await signIn("google");
+              }}
             >
-              ورود
-            </Button>
+              <Button
+                className="h-9 px-4 place-self-start cursor-pointer"
+                type="submit"
+              >
+                ورود با گوگل
+              </Button>
+            </form>
           </div>
         </div>
       </div>
