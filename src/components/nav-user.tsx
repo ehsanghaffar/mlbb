@@ -34,7 +34,7 @@ export function NavUser({
               size="lg"
               className="bg-rich-black hover:bg-rich-black/90 focus-visible:ring-gray-900 dark:focus-visible:ring-destructive/40"
             >
-              <Avatar className="h-8 w-8 rounded-full">
+              <Avatar className="h-8 w-8 rounded-lg">
                 <AvatarImage src={user.image} alt={user.name} />
                 <AvatarFallback className="rounded-lg">CN</AvatarFallback>
               </Avatar>
@@ -66,7 +66,7 @@ export function NavUser({
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
             <DropdownMenuGroup>
-              <DropdownMenuItem>
+              <DropdownMenuItem className="p-2" disabled>
                 <UserCircle className="size-4" />
                 Account
               </DropdownMenuItem>
