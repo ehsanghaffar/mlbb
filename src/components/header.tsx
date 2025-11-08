@@ -2,9 +2,12 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { signIn } from "@/lib/auth";
+import { auth, signIn } from "@/lib/auth";
+import { NavUser } from "./nav-user";
 
-export function Header() {
+export async function Header() {
+  const session = await auth();
+
   return (
     <div className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="h-16 flex items-center px-4 lg:px-6">
@@ -39,19 +42,27 @@ export function Header() {
             </div>
           </div>
           <div className="flex items-center gap-3">
-            <form
-              action={async () => {
-                "use server";
-                await signIn("google");
-              }}
-            >
-              <Button
-                className="h-9 px-4 place-self-start cursor-pointer"
-                type="submit"
-              >
-                ورود با گوگل
-              </Button>
-            </form>
+            {session?.user ? (
+              <NavUser
+              // @ts-ignore
+              user={session.user} />
+            ) : (
+              <>
+                <form
+                  action={async () => {
+                    "use server";
+                    await signIn("google");
+                  }}
+                >
+                  <Button
+                    className="h-9 px-4 place-self-start cursor-pointer"
+                    type="submit"
+                  >
+                    ورود با گوگل
+                  </Button>
+                </form>
+              </>
+            )}
           </div>
         </div>
       </div>
