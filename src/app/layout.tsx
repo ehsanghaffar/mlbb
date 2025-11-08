@@ -5,6 +5,7 @@ import "./globals.css";
 import { Sidebar } from "@/components/sidebar";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
+import { Toaster } from "@/components/ui/sonner";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -37,7 +38,7 @@ export const metadata: Metadata = {
     title:
       "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
     description:
-      "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیرو ها را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
+      "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     url: "https://mlbbhub.ir",
     siteName: "MLBB Hub"
   }
@@ -62,6 +63,7 @@ export default function RootLayout({
             <Footer />
           </div>
         </div>
+        <Toaster />
       </body>
     </html>
   );

@@ -84,8 +84,8 @@ export function Sidebar() {
 
   return (
     <>
-      <Button
-        variant="ghost"
+      {/* <Button
+        variant="default"
         size="icon"
         onClick={() => setIsOpen(!isOpen)}
         className="lg:hidden fixed top-4 left-4 z-50"
@@ -94,18 +94,18 @@ export function Sidebar() {
         }
       >
         <Menu className="h-5 w-5" />
-      </Button>
+      </Button> */}
 
-      {isOpen && (
+      {/* {isOpen && (
         <div
           className="lg:hidden fixed inset-0 bg-background/50 z-40"
           onClick={() => setIsOpen(false)}
         />
-      )}
+      )} */}
 
       <aside
         className={cn(
-          "fixed lg:sticky top-0 right-0 h-screen bg-sidebar border-l border-border z-40 transition-transform duration-300",
+          "fixed lg:sticky hidden top-0 right-0 h-screen bg-sidebar border-l border-border z-40 transition-transform duration-300",
           isOpen
             ? "translate-x-0"
             : "translate-x-full lg:translate-x-0",

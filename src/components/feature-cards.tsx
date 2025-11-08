@@ -15,16 +15,17 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@/components/ui/avatar";
-import { Hero } from "@/types";
 import Link from "next/link";
-
-interface FeatureCardsProps {
-  metaHeros: Hero[];
-}
+import { HeroModel } from "@/types/prisma";
+import { use } from "react";
 
 export function FeatureCards({
   metaHeros,
-}: FeatureCardsProps) {
+}: {
+  metaHeros: Promise<HeroModel[]>;
+}) {
+  const allMetaHeros = use(metaHeros);
+
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* Hero Tier List Card */}
@@ -44,22 +45,22 @@ export function FeatureCards({
 
         <CardContent className="relative z-10">
           <div className="flex gap-2">
-            {metaHeros.map((hero, i) => (
+            {allMetaHeros.map((hero, i) => (
               <div
                 key={i}
                 className="flex flex-col items-center gap-1"
               >
                 <Avatar className="h-12 w-12 border-2 border-[#c026d3]/50">
                   <AvatarImage
-                    src={hero.img_src}
-                    alt={hero.hero_name}
+                    src={hero.imgSrc}
+                    alt={hero.heroName}
                   />
                   <AvatarFallback className="bg-linear-to-br from-[#c026d3] to-[#86198f] text-white text-xs">
-                    {hero.hero_name[0]}
+                    {hero.heroName[0]}
                   </AvatarFallback>
                 </Avatar>
                 <span className="text-[10px] text-muted-foreground">
-                  {hero.hero_name}
+                  {hero.heroName}
                 </span>
               </div>
             ))}
@@ -119,7 +120,10 @@ export function FeatureCards({
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#3b82f6] hover:bg-[#2563eb]" disabled>
+          <Button
+            className="w-full bg-[#3b82f6] hover:bg-[#2563eb]"
+            disabled
+          >
             امتحان ضدپیک
           </Button>
         </CardFooter>
@@ -161,7 +165,10 @@ export function FeatureCards({
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-teal hover:bg-[#0d9488]" disabled>
+          <Button
+            className="w-full bg-teal hover:bg-[#0d9488]"
+            disabled
+          >
             تحلیل مسابقه{" "}
           </Button>
         </CardFooter>
@@ -219,7 +226,10 @@ export function FeatureCards({
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-linear-to-r from-[#fb923c] to-[#f97316] hover:opacity-90" disabled>
+          <Button
+            className="w-full bg-linear-to-r from-[#fb923c] to-[#f97316] hover:opacity-90"
+            disabled
+          >
             مشاهده همه آمارها
           </Button>
         </CardFooter>
@@ -254,7 +264,10 @@ export function FeatureCards({
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#7c3aed] hover:bg-[#6d28d9]" disabled>
+          <Button
+            className="w-full bg-[#7c3aed] hover:bg-[#6d28d9]"
+            disabled
+          >
             بررسی بیلد آیتم‌ها
           </Button>
         </CardFooter>
@@ -302,7 +315,10 @@ export function FeatureCards({
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#10b981] hover:bg-[#059669]" disabled>
+          <Button
+            className="w-full bg-[#10b981] hover:bg-[#059669]"
+            disabled
+          >
             امتحان هم‌افزایی هیروها
           </Button>
         </CardFooter>
