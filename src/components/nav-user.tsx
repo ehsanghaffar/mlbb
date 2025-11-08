@@ -15,6 +15,7 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "./ui/button"
 import { LogOut, UserCircle, MoreVerticalIcon } from "lucide-react"
+import { signOut } from "@/lib/auth"
 
 export function NavUser({
   user,
@@ -71,7 +72,7 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem>
+            <DropdownMenuItem onClick={() => signOut()}>
               <LogOut className="size-4" />
               Log out
             </DropdownMenuItem>
