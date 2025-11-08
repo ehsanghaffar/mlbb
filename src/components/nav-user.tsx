@@ -45,7 +45,7 @@ export function NavUser({
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent
-            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg"
+            className="w-(--radix-dropdown-menu-trigger-width) min-w-56 rounded-lg ml-1"
             align="end"
             sideOffset={4}
             side="bottom"
@@ -72,8 +72,8 @@ export function NavUser({
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
-            <DropdownMenuItem >
-              <Button variant="ghost" className="p-0 m-0" onClick={() => signOut()}>
+            <DropdownMenuItem>
+              <Button variant="ghost" className="p-0 m-0 cursor-pointer" onClick={() => signOut()}>
               <LogOut className="size-4" />
               Log out
               </Button>
