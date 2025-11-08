@@ -1,15 +1,32 @@
 "use server"
-import { TierData } from "@/types";
+
+import prisma from "@/lib/prisma"
+
+export const fetchAllHeros = async () => {
+  try {
+    const heroes = await prisma.hero.findMany({
+      orderBy: [
+        { score: 'desc' }
+      ]
+    })
+    return heroes;
+  } catch (error) {
+    console.error("Error fetching all heroes:", error);
+    return [];
+  }
+}
 
 export const fetchHerosByTier = async (tier: string) => {
   try {
-    const response = await fetch(`${process.env.URL}/api/heroes?tier=${tier}`);
-    if (!response.ok) {
-      throw new Error(`Error fetching heroes: ${response.statusText}`);
-    }
-    const data: TierData = await response.json();
-    console.log(data);
-    return data.data
+    const heroes = await prisma.hero.findMany({
+      where: {
+        ...(tier && { tier }),
+      },
+      orderBy: [
+        { score: 'desc' }
+      ]
+    })
+    return heroes
   } catch (error) {
     console.error("Error fetching heroes by tier:", error);
     return [];
