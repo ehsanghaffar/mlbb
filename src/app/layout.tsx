@@ -53,6 +53,7 @@ export default function RootLayout({
     <html lang="fa" dir="rtl">
       <body
         className={`${vazirmatn.className} font-sans antialiased`}
+        suppressHydrationWarning
       >
         <div className="min-h-screen bg-rich-black text-pure-white flex">
           <Sidebar />
