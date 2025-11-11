@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import Link from "next/link";
 import { auth, signIn } from "@/lib/auth";
 import { NavUser } from "./nav-user";
+import Image from "next/image";
 
 export async function Header() {
   const session = await auth();
@@ -17,19 +18,20 @@ export async function Header() {
               href="/"
               className="flex flex-row gap-2 items-center"
             >
-              <div className="h-8 w-8 rounded bg-linear-to-br from-info to-primary flex items-center justify-center">
-                <span className="text-white font-bold text-sm">
-                  M
-                </span>
-              </div>
+                <Image
+                  src="/mlbbhub-white.png"
+                  alt="MLBB Hub"
+                  width={50}
+                  height={50}
+                />
               <span className="text-sm font-medium text-foreground">
                 MLBB Hub
               </span>
             </Link>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="relative">
+          <div className=" items-center gap-3">
+            <div className="hidden md:flex relative">
               <Input
                 type="text"
                 placeholder="جستجوی هیرو..."
