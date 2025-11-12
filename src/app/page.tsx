@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero-section";
 import { FeatureCards } from "@/components/feature-cards";
 import { fetchHerosByTier } from "@/lib/actions/heros.actions";
 import { Suspense } from "react";
+import { LoadingSkeleton } from "@/components/loading-skeleton";
 
 export default async function Home() {
   const metaHeros = fetchHerosByTier("SS");
@@ -11,7 +12,7 @@ export default async function Home() {
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-12 space-y-12">
         <HeroSection />
         <Suspense
-          fallback={<div>Loading...</div>}
+          fallback={<LoadingSkeleton variant="card" count={6} />}
         >
           <FeatureCards metaHeros={metaHeros} />
         </Suspense>

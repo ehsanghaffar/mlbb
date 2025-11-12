@@ -10,14 +10,13 @@
   },
   "scripts": {
     "build": "next build",
-    "build:deploy": "pnpm prisma:generate && pnpm prisma:migrate && pnpm build && pnpm prisma:seed",
+    "start": "next start",
     "dev": "next dev",
     "lint": "eslint",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
     "prisma:seed": "tsx prisma/seed.ts",
-    "prisma:studio": "prisma studio",
-    "start": "next start"
+    "build:deploy": "pnpm prisma:generate && pnpm build"
   },
   "dependencies": {
     "@auth/core": "latest",

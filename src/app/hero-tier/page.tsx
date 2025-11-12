@@ -7,6 +7,8 @@ import Image from "next/image";
 import { fetchAllHeros } from "@/lib/actions/heros.actions";
 import { toast } from "sonner";
 import { HeroModel } from "@/types/prisma";
+import { LoadingSkeleton } from "@/components/loading-skeleton";
+
 
 const roleIcons: Record<string, string> = {
   Tank: "/role-icons/Tank_Icon.webp",
@@ -17,10 +19,7 @@ const roleIcons: Record<string, string> = {
   Support: "/role-icons/Support_Icon.webp",
 };
 
-const tierColors: Record<
-  string,
-  { bg: string; text: string; border: string }
-> = {
+const tierColors: Record<string, { bg: string; text: string; border: string }> = {
   SS: {
     bg: "bg-purple-600",
     text: "text-purple-100",
@@ -66,14 +65,10 @@ const laneLabels: Record<string, string> = {
 };
 
 export default function HeroTierPage() {
-  const [heroes, setHeroes] = useState<
-    HeroModel[]
-  >([]);
+  const [heroes, setHeroes] = useState<HeroModel[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedRole, setSelectedRole] =
-    useState<string | null>(null);
-  const [selectedLane, setSelectedLane] =
-    useState<string | null>(null);
+  const [selectedRole, setSelectedRole] = useState<string | null>(null);
+  const [selectedLane, setSelectedLane] = useState<string | null>(null);
 
   useEffect(() => {
     const loadHeroes = async () => {
@@ -82,9 +77,7 @@ export default function HeroTierPage() {
         const data = await fetchAllHeros();
         setHeroes(data);
       } catch (error) {
-        toast.error(
-          "خطا در بارگذاری داده‌های هیروها."
-        );
+        toast.error("خطا در بارگذاری داده‌های هیروها.");
       } finally {
         setLoading(false);
       }
@@ -93,40 +86,25 @@ export default function HeroTierPage() {
   }, []);
 
   const filteredHeroes = heroes.filter((hero) => {
-    if (
-      selectedRole &&
-      !hero.role.includes(selectedRole)
-    )
-      return false;
-    if (
-      selectedLane &&
-      !hero.lane.includes(selectedLane)
-    )
-      return false;
+    if (selectedRole && !hero.role.includes(selectedRole)) return false;
+    if (selectedLane && !hero.lane.includes(selectedLane)) return false;
     return true;
   });
 
-  const heroesByTier = filteredHeroes.reduce(
-    (acc, hero) => {
-      if (!acc[hero.tier]) {
-        acc[hero.tier] = [];
-      }
-      acc[hero.tier].push(hero);
-      return acc;
-    },
-    {} as Record<string, HeroModel[]>
-  );
+  const heroesByTier = filteredHeroes.reduce((acc, hero) => {
+    if (!acc[hero.tier]) {
+      acc[hero.tier] = [];
+    }
+    acc[hero.tier].push(hero);
+    return acc;
+  }, {} as Record<string, HeroModel[]>);
 
-  const allRoles = Array.from(
-    new Set(
-      heroes.flatMap((h) => JSON.parse(h.role))
-    )
-  );
-  const allLanes = Array.from(
-    new Set(
-      heroes.flatMap((h) => JSON.parse(h.lane))
-    )
-  );
+  const allRoles = Array.from(new Set(heroes.flatMap((h) => JSON.parse(h.role))));
+  const allLanes = Array.from(new Set(heroes.flatMap((h) => JSON.parse(h.lane))));
+
+  if (loading) {
+    return <LoadingSkeleton variant="hero-tier" />;
+  }
 
   return (
     <main className="flex-1">
@@ -137,11 +115,8 @@ export default function HeroTierPage() {
             {"فهرست رده‌بندی هیروها"}
           </h1>
           <p className="text-silver/80 text-base">
-            این صفحه فهرستی از هیروها را بر اساس
-            رتبه‌بندی فعلی آن‌ها نمایش می‌دهد.
-            می‌توانید هیروها را بر اساس نقش و لاین
-            فیلتر کنید تا انتخاب‌های مناسب‌تری
-            پیدا کنید.
+            این صفحه فهرستی از هیروها را بر اساس رتبه‌بندی فعلی آن‌ها نمایش می‌دهد. می‌توانید هیروها
+            را بر اساس نقش و لاین فیلتر کنید تا انتخاب‌های مناسب‌تری پیدا کنید.
           </p>
         </div>
 
@@ -149,19 +124,11 @@ export default function HeroTierPage() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Role Filter */}
           <Card className="bg-charcoal border-white/10 p-6">
-            <h3 className="text-sm font-semibold text-silver mb-4">
-              فیلتر بر اساس نقش
-            </h3>
+            <h3 className="text-sm font-semibold text-silver mb-4">فیلتر بر اساس نقش</h3>
             <div className="flex flex-wrap gap-2">
               <Button
-                onClick={() =>
-                  setSelectedRole(null)
-                }
-                variant={
-                  selectedRole === null
-                    ? "default"
-                    : "outline"
-                }
+                onClick={() => setSelectedRole(null)}
+                variant={selectedRole === null ? "default" : "outline"}
                 size="sm"
                 className="rounded-lg"
               >
@@ -170,14 +137,8 @@ export default function HeroTierPage() {
               {allRoles.map((role) => (
                 <Button
                   key={role}
-                  onClick={() =>
-                    setSelectedRole(role)
-                  }
-                  variant={
-                    selectedRole === role
-                      ? "default"
-                      : "outline"
-                  }
+                  onClick={() => setSelectedRole(role)}
+                  variant={selectedRole === role ? "default" : "outline"}
                   size="sm"
                   className="rounded-lg"
                 >
@@ -189,19 +150,11 @@ export default function HeroTierPage() {
 
           {/* Lane Filter */}
           <Card className="bg-charcoal border-white/10 p-6">
-            <h3 className="text-sm font-semibold text-silver mb-4">
-              فیلتر بر اساس لاین{" "}
-            </h3>
+            <h3 className="text-sm font-semibold text-silver mb-4">فیلتر بر اساس لاین </h3>
             <div className="flex flex-wrap gap-2">
               <Button
-                onClick={() =>
-                  setSelectedLane(null)
-                }
-                variant={
-                  selectedLane === null
-                    ? "default"
-                    : "outline"
-                }
+                onClick={() => setSelectedLane(null)}
+                variant={selectedLane === null ? "default" : "outline"}
                 size="sm"
                 className="rounded-lg"
               >
@@ -210,14 +163,8 @@ export default function HeroTierPage() {
               {allLanes.map((lane) => (
                 <Button
                   key={lane}
-                  onClick={() =>
-                    setSelectedLane(lane)
-                  }
-                  variant={
-                    selectedLane === lane
-                      ? "default"
-                      : "outline"
-                  }
+                  onClick={() => setSelectedLane(lane)}
+                  variant={selectedLane === lane ? "default" : "outline"}
                   size="sm"
                   className="rounded-lg"
                 >
@@ -228,32 +175,17 @@ export default function HeroTierPage() {
           </Card>
         </div>
         {/* Tier Sections */}
-        {loading ? (
-          <div className="flex items-center justify-center py-12">
-            <p className="text-silver/60">
-              در حال بارگذاری داده‌های هیروهای...
-            </p>
-          </div>
-        ) : (
           <div className="space-y-8">
             {["SS", "S", "A", "B", "C"]
-              .filter(
-                (tier) =>
-                  heroesByTier[tier]?.length > 0
-              )
+              .filter((tier) => heroesByTier[tier]?.length > 0)
               .map((tier) => {
-                const tierColor = tierColors[
-                  tier
-                ] || {
+                const tierColor = tierColors[tier] || {
                   bg: "bg-gray-600",
                   text: "text-gray-100",
                   border: "border-gray-400",
                 };
                 return (
-                  <Card
-                    key={tier}
-                    className="bg-charcoal border-white/10 overflow-hidden p-0"
-                  >
+                  <Card key={tier} className="bg-charcoal border-white/10 overflow-hidden p-0">
                     <div className="flex gap-4">
                       <div
                         className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-8 py-8 min-w-[120px] text-center relative overflow-hidden group shadow-lg`}
@@ -267,88 +199,53 @@ export default function HeroTierPage() {
                           <div className="text-xs mt-3 font-semibold opacity-90 tracking-widest">
                             سطح
                           </div>
-                          <div className="text-xs mt-1 opacity-75">
-                            رتبه‌بندی
-                          </div>
+                          <div className="text-xs mt-1 opacity-75">رتبه‌بندی</div>
                         </div>
                       </div>
 
                       {/* Hero Grid */}
                       <div className="flex-1 p-6">
                         <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                          <span
-                            className={`inline-block w-1 h-6 ${tierColor.bg} rounded`}
-                          ></span>
-                          {tier === "SS" &&
-                            "هیروهای متا - هیروهای بی‌رقیب"}
-                          {tier === "S" &&
-                            "هیروهای برتر - هیروهای مسلط"}
-                          {tier === "A" &&
-                            "هیروهای عالی - انتخاب‌های قوی"}
-                          {tier === "B" &&
-                            "هیروهای خوب - کارایی سازگار"}
-                          {tier === "C" &&
-                            "هیروهای قابل قبول - انتخاب‌های جایگزین"}
+                          <span className={`inline-block w-1 h-6 ${tierColor.bg} rounded`}></span>
+                          {tier === "SS" && "هیروهای متا - هیروهای بی‌رقیب"}
+                          {tier === "S" && "هیروهای برتر - هیروهای مسلط"}
+                          {tier === "A" && "هیروهای عالی - انتخاب‌های قوی"}
+                          {tier === "B" && "هیروهای خوب - کارایی سازگار"}
+                          {tier === "C" && "هیروهای قابل قبول - انتخاب‌های جایگزین"}
                         </h3>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 lg:grid-cols-12 xl:grid-cols-10 justify-items-stretch gap-3.5 px-px py-0">
-                          {heroesByTier[tier].map(
-                            (hero) => (
+                          {heroesByTier[tier].map((hero) => (
+                            <div key={hero.heroId} className="group cursor-pointer">
                               <div
-                                key={hero.heroId}
-                                className="group cursor-pointer"
+                                className={`relative overflow-hidden rounded-xl bg-charcoal border-2 ${tierColor.border} bg-opacity-50 group-hover:border-teal group-hover:bg-opacity-70 transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-lg p-2`}
                               >
-                                <div
-                                  className={`relative overflow-hidden rounded-xl bg-charcoal border-2 ${tierColor.border} bg-opacity-50 group-hover:border-teal group-hover:bg-opacity-70 transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-lg p-2`}
-                                >
-                                  <div className="relative w-full aspect-square bg-black/30 rounded-lg">
-                                    <Image
-                                      src={
-                                        hero.imgSrc ||
-                                        "./placeholder.svg"
-                                      }
-                                      alt={
-                                        hero.heroName
-                                      }
-                                      fill
-                                      className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
-                                    />
-                                    {/* add role icon */}
-                                    <div className="absolute -top-1 -right-1  bg-gray-900 rounded-full w-6 text-center flex items-center justify-center h-6">
-                                      {hero
-                                        .role[0] && (
-                                        <Image
-                                          src={
-                                            roleIcons[
-                                              JSON.parse(
-                                                hero.role
-                                              )[0]
-                                            ]
-                                          }
-                                          alt={
-                                            hero
-                                              .role[0]
-                                          }
-                                          width={
-                                            16
-                                          }
-                                          height={
-                                            16
-                                          }
-                                        />
-                                      )}
-                                    </div>
-                                  </div>
-                                  <div className="mt-3 text-center space-y-2">
-                                    <p className="text-sm font-bold text-white truncate group-hover:text-teal transition-colors">
-                                      {
-                                        hero.heroName
-                                      }
-                                    </p>
+                                <div className="relative w-full aspect-square bg-black/30 rounded-lg">
+                                  <Image
+                                    src={hero.imgSrc || "./placeholder.svg"}
+                                    alt={hero.heroName}
+                                    fill
+                                    className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
+                                  />
+                                  {/* add role icon */}
+                                  <div className="absolute -top-1 -right-1  bg-gray-900 rounded-full w-6 text-center flex items-center justify-center h-6">
+                                    {hero.role[0] && (
+                                      <Image
+                                        src={roleIcons[JSON.parse(hero.role)[0]]}
+                                        alt={hero.role[0]}
+                                        width={16}
+                                        height={16}
+                                      />
+                                    )}
                                   </div>
                                 </div>
+                                <div className="mt-3 text-center space-y-2">
+                                  <p className="text-sm font-bold text-white truncate group-hover:text-teal transition-colors">
+                                    {hero.heroName}
+                                  </p>
+                                </div>
                               </div>
-                            )
-                          )}
+                            </div>
+                          ))}
                         </div>
                       </div>
                     </div>
@@ -356,7 +253,6 @@ export default function HeroTierPage() {
                 );
               })}
           </div>
-        )}
       </div>
     </main>
   );
