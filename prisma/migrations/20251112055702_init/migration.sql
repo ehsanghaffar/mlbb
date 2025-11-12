@@ -1,6 +1,6 @@
 -- CreateTable
 CREATE TABLE "heroes" (
-    "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+    "id" SERIAL NOT NULL,
     "hero_id" INTEGER NOT NULL,
     "hero_name" TEXT NOT NULL,
     "img_src" TEXT NOT NULL,
@@ -9,9 +9,11 @@ CREATE TABLE "heroes" (
     "speciality" TEXT NOT NULL,
     "tier" TEXT NOT NULL,
     "previous_tier" TEXT NOT NULL,
-    "score" REAL NOT NULL,
-    "created_at" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" DATETIME NOT NULL
+    "score" DOUBLE PRECISION NOT NULL,
+    "created_at" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMP(3) NOT NULL,
+
+    CONSTRAINT "heroes_pkey" PRIMARY KEY ("id")
 );
 
 -- CreateIndex
