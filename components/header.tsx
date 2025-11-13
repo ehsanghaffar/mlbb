@@ -2,9 +2,9 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { auth, signIn } from "@/lib/auth";
 import { NavUser } from "./nav-user";
 import Image from "next/image";
+import { auth } from "@/lib/auth";
 
 export async function Header() {
   const session = await auth();

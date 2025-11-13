@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Image from "next/image";
-import { HeroModel } from "@/types/prisma";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
 import { Hero, TierData } from "@/types";
 
@@ -244,7 +243,7 @@ export default function HeroTierPage() {
                                   {/* add role icon */}
                                   <div className="absolute -top-1 -right-1  bg-gray-900 rounded-full w-6 text-center flex items-center justify-center h-6">
                                       <Image
-                                        src={hero.role[0] || ""}
+                                        src={roleIcons[hero.role[0]]}
                                         alt={hero.role[0]}
                                         width={16}
                                         height={16}
