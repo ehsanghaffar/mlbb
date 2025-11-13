@@ -4,15 +4,16 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
+  /* Updated color palette - deep navy base with soft cyan/purple accents */
   /* Base color palette */
-  --rich-black: #0a0e27;
-  --charcoal: #1a1f3a;
+  --rich-black: #0f1729;
+  --charcoal: #1a2847;
   --pure-white: #ffffff;
   --silver: #c0c5d0;
-  --teal: #14b8a6;
-  --blue-accent: #2e5eaa;
-  --magenta-accent: #820263;
-  --cyan-accent: #44a1a0;
+  --teal: #06b6d4;
+  --blue-accent: #0ea5e9;
+  --magenta-accent: #a855f7;
+  --cyan-accent: #06d6d6;
 
   /* Semantic design tokens */
   --background: var(--rich-black);
@@ -27,8 +28,8 @@
   --secondary-foreground: var(--pure-white);
   --muted: var(--charcoal);
   --muted-foreground: var(--silver);
-  --accent: var(--teal);
-  --accent-foreground: var(--rich-black);
+  --accent: var(--magenta-accent);
+  --accent-foreground: var(--pure-white);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.985 0 0);
   --border: oklch(0.269 0 0);
@@ -46,10 +47,10 @@
   --sidebar-border: oklch(0.269 0 0);
   --sidebar-ring: var(--teal);
 
-  /* Added gaming-specific semantic tokens */
-  --hero-gradient-start: #44d9d5;
-  --hero-gradient-mid: #14b8a6;
-  --hero-gradient-end: #44d9d5;
+  /* Gaming-specific semantic tokens */
+  --hero-gradient-start: #06d6d6;
+  --hero-gradient-mid: #06b6d4;
+  --hero-gradient-end: #0ea5e9;
   --ally-team: #3b82f6;
   --ally-team-dark: #2563eb;
   --enemy-team: #ef4444;
@@ -65,14 +66,14 @@
   --font-sans: "Vazirmatn", "Vazirmatn Fallback", system-ui, -apple-system;
 
   /* Base colors */
-  --color-rich-black: #0a0e27;
-  --color-charcoal: #1a1f3a;
+  --color-rich-black: #0f1729;
+  --color-charcoal: #1a2847;
   --color-pure-white: #ffffff;
   --color-silver: #c0c5d0;
-  --color-teal: #14b8a6;
-  --color-blue-accent: #2e5eaa;
-  --color-magenta-accent: #820263;
-  --color-cyan-accent: #44a1a0;
+  --color-teal: #06b6d4;
+  --color-blue-accent: #0ea5e9;
+  --color-magenta-accent: #a855f7;
+  --color-cyan-accent: #06d6d6;
 
   /* Semantic tokens */
   --color-background: var(--background);
@@ -111,7 +112,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  /* Added gaming-specific tokens to theme */
+  /* Gaming-specific tokens */
   --color-hero-gradient-start: var(--hero-gradient-start);
   --color-hero-gradient-mid: var(--hero-gradient-mid);
   --color-hero-gradient-end: var(--hero-gradient-end);
@@ -135,14 +136,31 @@
   }
 }
 
-/* Custom glow effects for gaming aesthetic */
+/* Enhanced glow effects - more subtle and refined */
 @layer utilities {
   .glow-text-primary {
-    text-shadow: 0 0 20px rgba(20, 184, 166, 0.5), 0 0 40px rgba(20, 184, 166, 0.3);
+    text-shadow: 0 0 15px rgba(6, 182, 212, 0.4), 0 0 30px rgba(6, 182, 212, 0.2);
   }
 
   .glow-border-primary {
-    box-shadow: 0 0 20px rgba(20, 184, 166, 0.4), 0 0 40px rgba(20, 184, 166, 0.2), inset 0 0 20px
-      rgba(20, 184, 166, 0.1);
+    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3), 0 0 30px rgba(6, 182, 212, 0.15), inset 0 0 15px
+      rgba(6, 182, 212, 0.08);
+  }
+
+  /* Added soft shadow utilities for refined appearance */
+  .shadow-soft {
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+
+  .shadow-soft-lg {
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  }
+
+  .shadow-glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.2), 0 0 40px rgba(6, 182, 212, 0.1);
+  }
+
+  .shadow-glow-purple {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2), 0 0 40px rgba(168, 85, 247, 0.1);
   }
 }
