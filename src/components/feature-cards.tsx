@@ -30,8 +30,7 @@ export function FeatureCards({
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* Hero Tier List Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#701a75] to-[#3b0764] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#a855f7]/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden justify-between bg-linear-to-br from-[#701a75] to-[#3b0764] border-border">
 
         <CardHeader className="relative z-10">
           <CardTitle className="font-bold bg-linear-to-r from-[#e879f9] to-[#c026d3] bg-clip-text text-transparent text-2xl">
@@ -80,8 +79,7 @@ export function FeatureCards({
         </CardFooter>
       </Card>
       {/* Counter Pick Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e3a5f] to-[#0f1c2e] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#3b82f6]/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e3a5f] to-[#0f1c2e] border-border justify-between">
         <ComingSoonOverlay text="بزودی" description="پیشنهاد هیرو برای کانتر کردن هیرو دشمن" />
 
         <CardHeader className="relative z-10">
@@ -132,8 +130,7 @@ export function FeatureCards({
       </Card>
 
       {/* Matchup Prediction Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#0f766e] to-[#134e4a] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-teal/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#0f766e] to-[#134e4a] border-border justify-between">
         <ComingSoonOverlay text="بزودی" description="ترکیب تیم‌ها را تحلیل کنید" />
 
         <CardHeader className="relative z-10">
@@ -178,8 +175,7 @@ export function FeatureCards({
       </Card>
 
       {/* Hero Statistics Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e293b] to-[#0f172a] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#f97316]/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e293b] to-[#0f172a] border-border justify-between">
         <ComingSoonOverlay text="بزودی" description="عملکرد دقیق هیروها را بررسی کنید" />
 
         <CardHeader className="relative z-10">
@@ -240,8 +236,7 @@ export function FeatureCards({
       </Card>
 
       {/* Item Builds Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#4c1d95] to-[#2e1065] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#a855f7]/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#4c1d95] to-[#2e1065] border-border justify-between">
         <ComingSoonOverlay text="بزودی" description="بیلدهای بهینه برای هیرو را بسازید و بررسی کنید." />
 
         <CardHeader className="relative z-10">
@@ -279,8 +274,7 @@ export function FeatureCards({
       </Card>
 
       {/* Hero Synergy Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#065f46] to-[#064e3b] border-border">
-        <div className="absolute top-0 right-0 w-48 h-48 bg-[#10b981]/10 rounded-full blur-3xl" />
+      <Card className="relative overflow-hidden bg-linear-to-br from-[#065f46] to-[#064e3b] border-border justify-between">
         <ComingSoonOverlay text="بزودی" description="هیروهای مناسب برای ترکیب تیم خود را پیدا کنید." />
 
         <CardHeader className="relative z-10">
