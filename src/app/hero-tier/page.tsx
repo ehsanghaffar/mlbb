@@ -4,10 +4,9 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Image from "next/image";
-import { fetchAllHeros } from "@/lib/actions/heros.actions";
-import { toast } from "sonner";
 import { HeroModel } from "@/types/prisma";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
+import { Hero, TierData } from "@/types";
 
 
 const roleIcons: Record<string, string> = {
@@ -65,24 +64,33 @@ const laneLabels: Record<string, string> = {
 };
 
 export default function HeroTierPage() {
-  const [heroes, setHeroes] = useState<HeroModel[]>([]);
+  const [heroes, setHeroes] = useState<Hero[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
 
   useEffect(() => {
-    const loadHeroes = async () => {
+    const fetchHeroes = async () => {
       try {
-        setLoading(true);
-        const data = await fetchAllHeros();
-        setHeroes(data);
+        const response = await fetch(
+          "/api/heroes/tier"
+        );
+        const data: TierData =
+          await response.json();
+        if (data.success) {
+          setHeroes(data.data);
+        }
       } catch (error) {
-        toast.error("خطا در بارگذاری داده‌های هیروها.");
+        console.error(
+          "خطا در دریافت داده‌های هیروهای:",
+          error
+        );
       } finally {
         setLoading(false);
       }
     };
-    loadHeroes();
+
+    fetchHeroes();
   }, []);
 
   const filteredHeroes = heroes.filter((hero) => {
@@ -91,16 +99,23 @@ export default function HeroTierPage() {
     return true;
   });
 
-  const heroesByTier = filteredHeroes.reduce((acc, hero) => {
-    if (!acc[hero.tier]) {
-      acc[hero.tier] = [];
-    }
-    acc[hero.tier].push(hero);
-    return acc;
-  }, {} as Record<string, HeroModel[]>);
+    const heroesByTier = filteredHeroes.reduce(
+    (acc, hero) => {
+      if (!acc[hero.tier]) {
+        acc[hero.tier] = [];
+      }
+      acc[hero.tier].push(hero);
+      return acc;
+    },
+    {} as Record<string, Hero[]>
+  );
 
-  const allRoles = Array.from(new Set(heroes.flatMap((h) => JSON.parse(h.role))));
-  const allLanes = Array.from(new Set(heroes.flatMap((h) => JSON.parse(h.lane))));
+  const allRoles = Array.from(
+    new Set(heroes.flatMap((h) => h.role))
+  );
+  const allLanes = Array.from(
+    new Set(heroes.flatMap((h) => h.lane))
+  );
 
   if (loading) {
     return <LoadingSkeleton variant="hero-tier" />;
@@ -215,32 +230,30 @@ export default function HeroTierPage() {
                         </h3>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 lg:grid-cols-12 xl:grid-cols-10 justify-items-stretch gap-3.5 px-px py-0">
                           {heroesByTier[tier].map((hero) => (
-                            <div key={hero.heroId} className="group cursor-pointer">
+                            <div key={hero.hero_id} className="group cursor-pointer">
                               <div
                                 className={`relative overflow-hidden rounded-xl bg-charcoal border-2 ${tierColor.border} bg-opacity-50 group-hover:border-teal group-hover:bg-opacity-70 transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-lg p-2`}
                               >
                                 <div className="relative w-full aspect-square bg-black/30 rounded-lg">
                                   <Image
-                                    src={hero.imgSrc || "./placeholder.svg"}
-                                    alt={hero.heroName}
+                                    src={hero.img_src || "./placeholder.svg"}
+                                    alt={hero.hero_name}
                                     fill
                                     className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
                                   />
                                   {/* add role icon */}
                                   <div className="absolute -top-1 -right-1  bg-gray-900 rounded-full w-6 text-center flex items-center justify-center h-6">
-                                    {hero.role[0] && (
                                       <Image
-                                        src={roleIcons[JSON.parse(hero.role)[0]]}
+                                        src={hero.role[0] || ""}
                                         alt={hero.role[0]}
                                         width={16}
                                         height={16}
                                       />
-                                    )}
                                   </div>
                                 </div>
                                 <div className="mt-3 text-center space-y-2">
                                   <p className="text-sm font-bold text-white truncate group-hover:text-teal transition-colors">
-                                    {hero.heroName}
+                                    {hero.hero_name}
                                   </p>
                                 </div>
                               </div>

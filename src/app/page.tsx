@@ -1,11 +1,16 @@
 import { HeroSection } from "@/components/hero-section";
 import { FeatureCards } from "@/components/feature-cards";
-import { fetchHerosByTier } from "@/lib/actions/heros.actions";
 import { Suspense } from "react";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
-
+const URL = process.env.URL
 export default async function Home() {
-  const metaHeros = fetchHerosByTier("SS");
+
+
+  const response = await fetch(`${URL}/api/heroes/tier`)
+  const metaHeros = await response.json()
+  console.log(metaHeros);
+
+
 
   return (
     <main className="flex-1">
@@ -14,7 +19,7 @@ export default async function Home() {
         <Suspense
           fallback={<LoadingSkeleton variant="card" count={6} />}
         >
-          <FeatureCards metaHeros={metaHeros} />
+          <FeatureCards metaHeros={metaHeros.data} />
         </Suspense>
       </div>
     </main>

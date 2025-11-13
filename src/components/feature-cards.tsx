@@ -19,13 +19,13 @@ import Link from "next/link";
 import { HeroModel } from "@/types/prisma";
 import { use } from "react";
 import { ComingSoonOverlay } from "./coming-soon-overlay";
+import { Hero } from "@/types";
 
 export function FeatureCards({
   metaHeros,
 }: {
-  metaHeros: Promise<HeroModel[]>;
+  metaHeros: Hero[];
 }) {
-  const allMetaHeros = use(metaHeros);
 
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -46,22 +46,22 @@ export function FeatureCards({
 
         <CardContent className="relative z-10">
           <div className="flex gap-2">
-            {allMetaHeros.map((hero, i) => (
+            {metaHeros.map((hero, i) => (
               <div
                 key={i}
                 className="flex flex-col items-center gap-1"
               >
                 <Avatar className="h-12 w-12 border-2 border-[#c026d3]/50">
                   <AvatarImage
-                    src={hero.imgSrc}
-                    alt={hero.heroName}
+                    src={hero.img_src}
+                    alt={hero.hero_name}
                   />
                   <AvatarFallback className="bg-linear-to-br from-[#c026d3] to-[#86198f] text-white text-xs">
-                    {hero.heroName[0]}
+                    {hero.hero_name[0]}
                   </AvatarFallback>
                 </Avatar>
                 <span className="text-[10px] text-muted-foreground">
-                  {hero.heroName}
+                  {hero.hero_name}
                 </span>
               </div>
             ))}
