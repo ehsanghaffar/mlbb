@@ -22,27 +22,30 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
   return (
     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* Hero Tier List Card */}
-      <Card className="relative overflow-hidden justify-between bg-linear-to-br from-[#701a75] to-[#3b0764] border-border">
-        <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-linear-to-r from-[#e879f9] to-[#c026d3] bg-clip-text text-transparent text-2xl">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft group">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
             {"رده‌بندی هیروها"}
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
             {"متای فعلی و هیروهای برتر را بررسی کنید."}
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="relative z-10">
-          <div className="flex gap-2">
+        <CardContent className="relative z-10 pb-4">
+          <div className="flex gap-1 flex-wrap">
             {allMetaHeros.map((hero, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
-                <Avatar className="h-12 w-12 border-2 border-[#c026d3]/50">
+                <Avatar className="h-12 w-12 border-2 border-primary/30 shadow-glow-cyan">
                   <AvatarImage src={hero.imgSrc} alt={hero.heroName} />
-                  <AvatarFallback className="bg-linear-to-br from-[#c026d3] to-[#86198f] text-white text-xs">
+                  <AvatarFallback className="bg-linear-to-br from-cyan-600 to-cyan-900 text-white text-xs">
                     {hero.heroName[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground">{hero.heroName}</span>
+                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                  {hero.heroName}
+                </span>
               </div>
             ))}
           </div>
@@ -56,36 +59,43 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </Button>
         </CardFooter>
       </Card>
+
       {/* Counter Pick Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e3a5f] to-[#0f1c2e] border-border justify-between">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-accent/30 transition-colors shadow-soft">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl" />
         <ComingSoonOverlay text="بزودی" description="پیشنهاد هیرو برای کانتر کردن هیرو دشمن" />
 
-        <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-linear-to-r from-[#60a5fa] to-[#3b82f6] bg-clip-text text-transparent text-2xl">
-            {"ضدپیک (Counter Pick)"}
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-purple-300 to-purple-400 bg-clip-text text-transparent">
+            ضدپیک (Counter Pick)
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {"پیشنهاد هیرو برای کانتر کردن هیرو دشمن"}
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
+            پیشنهاد هیرو برای کانتر کردن هیرو دشمن
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="relative z-10">
-          <div className="flex gap-2">
+        <CardContent className="relative z-10 pb-4">
+          <div className="flex gap-2 flex-wrap">
             {["Granger", "Hanabi", "Vexana", "Bane", "Alucard"].map((hero, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
-                <Avatar className="h-12 w-12 border-2 border-[#3b82f6]/50">
-                  <AvatarFallback className="bg-linear-to-br from-[#3b82f6] to-[#1e40af] text-white text-xs">
+                <Avatar className="h-12 w-12 border-2 border-accent/30 shadow-glow-purple">
+                  <AvatarFallback className="bg-linear-to-br from-purple-600 to-purple-900 text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground">{hero}</span>
+                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                  {hero}
+                </span>
               </div>
             ))}
           </div>
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#3b82f6] hover:bg-[#2563eb]" disabled>
+          <Button
+            className="w-full bg-accent hover:bg-accent/80 text-accent-foreground rounded-lg text-sm font-medium transition-all"
+            disabled
+          >
             امتحان ضدپیک
           </Button>
         </CardFooter>
