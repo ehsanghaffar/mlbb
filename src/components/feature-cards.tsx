@@ -1,6 +1,4 @@
 "use client";
-
-import { Users } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -52,9 +50,58 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all">
+          <Button className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all"
+            asChild
+          >
             <Link href="/hero-tier" className="w-full">
-              {"مشاهده فهرست کامل"}
+              فهرست کامل
+            </Link>
+          </Button>
+        </CardFooter>
+      </Card>
+
+      {/* Blog  */}
+      <Card className="relative overflow-hidden justify-between bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
+
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
+            وبلاگ بازی
+          </CardTitle>
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
+            جدیدترین راهنماها، استراتژی‌ها و تحلیل‌های بازی
+          </CardDescription>
+        </CardHeader>
+
+        <CardContent className="relative z-10 pb-4">
+          <div className="flex items-center gap-3">
+            <Avatar className="h-10 w-10 border-2 border-primary/30 shadow-glow-cyan">
+              <AvatarImage
+                src="/gaming-avatar-1.jpg"
+                alt="mobile legends blog post"
+              />
+              <AvatarFallback className="bg-linear-to-br from-cyan-600 to-cyan-900 text-white text-xs">
+                B
+              </AvatarFallback>
+            </Avatar>
+            <div>
+              <h3 className="text-sm font-semibold text-foreground">
+                استراتژی‌های برتر برای رنک بالا
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                منتشر شده در 15 ژوئن 2025
+              </p>
+            </div>
+          </div>
+        </CardContent>
+
+        <CardFooter className="relative z-10">
+          <Button
+            className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all"
+            asChild
+          >
+            <Link href="/blog" className="w-full">
+            دیدن مقالات وبلاگ
             </Link>
           </Button>
         </CardFooter>
@@ -101,43 +148,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardFooter>
       </Card>
 
-      {/* Matchup Prediction Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft">
-        <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
-        <ComingSoonOverlay text="بزودی" description="ترکیب تیم‌ها را تحلیل کنید" />
 
-        <CardHeader className="relative z-10 pb-3">
-          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
-            پیش‌بینی مسابقه
-          </CardTitle>
-          <CardDescription className="text-muted-foreground text-xs md:text-sm">
-            ترکیب تیم‌ها را تحلیل کنید و برنده را پیش‌بینی کنید.
-          </CardDescription>
-        </CardHeader>
-
-        <CardContent className="relative z-10 pb-4">
-          <div className="flex items-center justify-center gap-4">
-            <div className="text-center">
-              <Users className="h-10 w-10 text-blue-400 mx-auto mb-2" />
-              <span className="text-xs text-blue-400 font-semibold">Team A</span>
-            </div>
-            <span className="text-xl font-bold text-muted-foreground/50">VS</span>
-            <div className="text-center">
-              <Users className="h-10 w-10 text-red-400 mx-auto mb-2" />
-              <span className="text-xs text-red-400 font-semibold">Team B</span>
-            </div>
-          </div>
-        </CardContent>
-
-        <CardFooter className="relative z-10">
-          <Button
-            className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all"
-            disabled
-          >
-            تحلیل مسابقه
-          </Button>
-        </CardFooter>
-      </Card>
 
       {/* Hero Statistics Card */}
       <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-amber-600/30 transition-colors shadow-soft">
