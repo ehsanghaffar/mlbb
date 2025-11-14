@@ -10,32 +10,34 @@ export async function Header() {
   const session = await auth();
 
   return (
-    <div className="sticky top-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
-      <div className="h-16 flex items-center px-4 lg:px-6">
+    <div className="sticky top-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
+      <div className="h-14 flex items-center px-4 lg:px-8">
         <div className="flex w-full max-w-[1920px] mx-auto flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 min-w-fit">
             <Link
               href="/"
-              className="flex flex-row gap-2 items-center"
+              className="flex flex-row gap-2 items-center hover:opacity-80 transition-opacity"
             >
-                <Image
-                  src="/mlbbhub-white.png"
-                  alt="MLBB Hub"
-                  width={50}
-                  height={50}
-                />
-              <span className="text-sm font-medium text-foreground">
+              <Image
+                src="/mlbbhub-white.png"
+                alt="MLBB Hub"
+                width={40}
+                height={40}
+                className="rounded-lg"
+              />
+              <span className="text-xs lg:text-sm font-semibold text-foreground hidden sm:inline">
                 MLBB Hub
               </span>
             </Link>
           </div>
 
-          <div className=" items-center gap-3">
-            <div className="hidden md:flex relative">
+          {/* Search Section - Center */}
+          <div className="flex-1 flex items-center justify-center px-4">
+            <div className="hidden md:flex relative w-full max-w-xs">
               <Input
                 type="text"
                 placeholder="جستجوی هیرو..."
-                className="h-9 w-20 md:w-64 px-4 pl-10  md:text-sm text-xs"
+                className="h-9 w-full px-4 pl-10 text-sm bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors rounded-lg"
                 dir="rtl"
               />
               <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
@@ -43,11 +45,14 @@ export async function Header() {
               </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
+
+          {/* Auth Button - Left aligned (RTL) */}
+          <div className="flex items-center gap-2 min-w-fit">
             {session?.user ? (
               <NavUser
-              // @ts-ignore
-              user={session.user} />
+                // @ts-ignore
+                user={session.user}
+              />
             ) : (
               <>
                 <form
@@ -57,8 +62,8 @@ export async function Header() {
                   }}
                 >
                   <Button
-                    className="h-9 px-4 place-self-start cursor-pointer"
-                    type="submit"
+                    className="h-9 px-4 text-xs lg:text-sm font-medium bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg transition-colors"
+                    type="button"
                   >
                     ورود با گوگل
                   </Button>
