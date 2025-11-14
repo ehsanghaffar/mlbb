@@ -49,7 +49,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardContent>
 
         <CardFooter className="relative z-10">
-                    <Button className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all">
+          <Button className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all">
             <Link href="/hero-tier" className="w-full">
               {"مشاهده فهرست کامل"}
             </Link>
