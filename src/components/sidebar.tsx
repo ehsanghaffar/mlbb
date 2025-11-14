@@ -84,61 +84,32 @@ export function Sidebar() {
 
   return (
     <>
-      {/* <Button
-        variant="default"
-        size="icon"
-        onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50"
-        aria-label={
-          isOpen ? "بستن منو" : "باز کردن منو"
-        }
-      >
-        <Menu className="h-5 w-5" />
-      </Button> */}
-
-      {/* {isOpen && (
-        <div
-          className="lg:hidden fixed inset-0 bg-background/50 z-40"
-          onClick={() => setIsOpen(false)}
-        />
-      )} */}
-
       <aside
         className={cn(
-          "fixed lg:sticky hidden top-0 right-0 h-screen bg-sidebar border-l border-border z-40 transition-transform duration-300",
-          isOpen
-            ? "translate-x-0"
-            : "translate-x-full lg:translate-x-0",
+          "fixed lg:sticky hidden top-0 right-0 h-screen bg-sidebar border-l border-white/5 z-40 transition-transform duration-300",
+          isOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0",
           isOpen ? "w-64" : "lg:w-0"
         )}
       >
         <div className="flex flex-col h-full">
-          <div className="flex items-center justify-between px-4 py-4 border-b border-border">
+          <div className="flex items-center justify-between px-4 py-4 border-b border-white/5">
             <Link
               href="/"
-              className="flex items-center gap-2 text-sidebar-foreground"
+              className="flex items-center gap-2 text-sidebar-foreground hover:opacity-80 transition-opacity"
             >
-              <div className="h-8 w-8 rounded bg-linear-to-br from-info to-primary flex items-center justify-center">
-                <span className="text-white font-bold text-sm">
-                  MH
-                </span>
+              <div className="h-8 w-8 rounded-lg bg-linear-to-br from-cyan-400 to-cyan-600 flex items-center justify-center">
+                <span className="text-white font-bold text-xs">MH</span>
               </div>
-              <span className="text-sm font-medium">
-                MLBB Hub
-              </span>
+              <span className="text-xs font-semibold">MLBB Hub</span>
             </Link>
             <Button
               variant="ghost"
               size="icon"
               onClick={() => setIsOpen(!isOpen)}
-              className="h-8 w-8"
+              className="h-8 w-8 hover:bg-white/10"
               aria-label="بستن منو"
             >
-              {isOpen ? (
-                <X className="h-5 w-5" />
-              ) : (
-                <Menu className="h-5 w-5" />
-              )}
+              {isOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
             </Button>
           </div>
 
@@ -146,7 +117,7 @@ export function Sidebar() {
             <nav className="space-y-6">
               {navigation.map((section) => (
                 <div key={section.title}>
-                  <h3 className="px-3 text-xs font-semibold text-muted-foreground/60 uppercase tracking-wider mb-2">
+                  <h3 className="px-3 text-xs font-semibold text-muted-foreground/50 uppercase tracking-widest mb-2">
                     {section.title}
                   </h3>
                   <div className="space-y-1">
@@ -155,20 +126,18 @@ export function Sidebar() {
                         key={item.name}
                         href={item.href}
                         className={cn(
-                          "flex items-center gap-2 px-3 py-2 rounded-lg text-sm transition-colors",
+                          "flex items-center gap-2 px-3 py-2 rounded-lg text-xs lg:text-sm transition-all",
                           // @ts-ignore
                           item.active
-                            ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                            : "text-muted-foreground hover:bg-muted hover:text-foreground"
+                            ? "bg-primary/10 text-primary font-medium border-r-2 border-primary"
+                            : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                         )}
                       >
                         <span
                           className={cn(
-                            "h-1.5 w-1.5 rounded-full",
+                            "h-1.5 w-1.5 rounded-full transition-all",
                             // @ts-ignore
-                            item.active
-                              ? "bg-primary"
-                              : "bg-transparent"
+                            item.active ? "bg-primary scale-100" : "bg-transparent scale-0"
                           )}
                         />
                         {item.name}

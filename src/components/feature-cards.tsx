@@ -102,77 +102,70 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
       </Card>
 
       {/* Matchup Prediction Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#0f766e] to-[#134e4a] border-border justify-between">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
         <ComingSoonOverlay text="بزودی" description="ترکیب تیم‌ها را تحلیل کنید" />
 
-        <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-linear-to-r from-[#5eead4] to-[#2dd4bf] bg-clip-text text-transparent text-2xl">
-            {"پیش‌بینی مسابقه"}
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
+            پیش‌بینی مسابقه
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {"ترکیب تیم‌ها را تحلیل کنید و برنده را پیش‌بینی کنید."}
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
+            ترکیب تیم‌ها را تحلیل کنید و برنده را پیش‌بینی کنید.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="relative z-10">
-          <div className="flex items-center justify-center gap-6">
+        <CardContent className="relative z-10 pb-4">
+          <div className="flex items-center justify-center gap-4">
             <div className="text-center">
-              <Users className="h-12 w-12 text-[#3b82f6] mx-auto mb-2" />
-              <span className="text-xs text-[#3b82f6] font-semibold">Team A</span>
+              <Users className="h-10 w-10 text-blue-400 mx-auto mb-2" />
+              <span className="text-xs text-blue-400 font-semibold">Team A</span>
             </div>
-            <span className="text-2xl font-bold text-muted-foreground">VS</span>
+            <span className="text-xl font-bold text-muted-foreground/50">VS</span>
             <div className="text-center">
-              <Users className="h-12 w-12 text-[#ef4444] mx-auto mb-2" />
-              <span className="text-xs text-[#ef4444] font-semibold">Team B</span>
+              <Users className="h-10 w-10 text-red-400 mx-auto mb-2" />
+              <span className="text-xs text-red-400 font-semibold">Team B</span>
             </div>
           </div>
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-teal hover:bg-[#0d9488]" disabled>
-            تحلیل مسابقه{" "}
+          <Button
+            className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all"
+            disabled
+          >
+            تحلیل مسابقه
           </Button>
         </CardFooter>
       </Card>
 
       {/* Hero Statistics Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#1e293b] to-[#0f172a] border-border justify-between">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-amber-600/30 transition-colors shadow-soft">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl" />
         <ComingSoonOverlay text="بزودی" description="عملکرد دقیق هیروها را بررسی کنید" />
 
-        <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-linear-to-r from-[#fb923c] to-[#f97316] bg-clip-text text-transparent text-2xl">
-            {"آمار هیروها"}
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-amber-300 to-amber-400 bg-clip-text text-transparent">
+            آمار هیروها
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {"عملکرد دقیق قهرمان‌ها را بررسی کنید."}
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
+            عملکرد دقیق قهرمان‌ها را بررسی کنید.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="relative z-10 space-y-2">
-          <div className="grid grid-cols-3 gap-2 text-xs font-semibold text-[#fb923c] pb-2 border-b border-border">
-            <span>{"هیرو"}</span>
-            <span>{"درصد برد"}</span>
-            <span>{"درصد پیک"}</span>
+        <CardContent className="relative z-10 space-y-3 pb-4">
+          <div className="grid grid-cols-3 gap-2 text-xs font-semibold text-amber-400 pb-3 border-b border-white/10">
+            <span>هیرو</span>
+            <span>درصد برد</span>
+            <span>درصد پیک</span>
           </div>
           {[
-            {
-              name: "Natan",
-              winRate: "57.04%",
-              pickRate: "1.30%",
-            },
-            {
-              name: "Irithel",
-              winRate: "56.39%",
-              pickRate: "1.12%",
-            },
-            {
-              name: "Lolita",
-              winRate: "55.87%",
-              pickRate: "0.24%",
-            },
+            { name: "Natan", winRate: "57.04%", pickRate: "1.30%" },
+            { name: "Irithel", winRate: "56.39%", pickRate: "1.12%" },
+            { name: "Lolita", winRate: "55.87%", pickRate: "0.24%" },
           ].map((hero, i) => (
             <div key={i} className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
-              <span className="text-foreground">{hero.name}</span>
+              <span className="text-foreground font-medium">{hero.name}</span>
               <span>{hero.winRate}</span>
               <span>{hero.pickRate}</span>
             </div>
@@ -181,7 +174,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
 
         <CardFooter className="relative z-10">
           <Button
-            className="w-full bg-linear-to-r from-[#fb923c] to-[#f97316] hover:opacity-90"
+            className="w-full bg-linear-to-r from-amber-600 to-amber-700 hover:opacity-90 text-white rounded-lg text-sm font-medium transition-all"
             disabled
           >
             مشاهده همه آمارها
@@ -190,72 +183,82 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
       </Card>
 
       {/* Item Builds Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#4c1d95] to-[#2e1065] border-border justify-between">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-indigo-600/30 transition-colors shadow-soft">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl" />
         <ComingSoonOverlay
           text="بزودی"
           description="بیلدهای بهینه برای هیرو را بسازید و بررسی کنید."
         />
 
-        <CardHeader className="relative z-10">
-          <CardTitle className="text-3xl font-bold bg-linear-to-r from-[#d8b4fe] to-[#c084fc] bg-clip-text text-transparent">
-            {"بیلد آیتم‌ها"}
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-indigo-300 to-indigo-400 bg-clip-text text-transparent">
+            بیلد آیتم‌ها
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {"بیلدهای بهینه برای هیرو را بسازید و بررسی کنید."}
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
+            بیلدهای بهینه برای هیرو را بسازید و بررسی کنید.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="relative z-10">
+        <CardContent className="relative z-10 pb-4">
           <div className="grid grid-cols-5 gap-2">
-            {Array.from({ length: 10 }).map((_, i) => (
+            {Array.from({ length: 5 }).map((_, i) => (
               <div
                 key={i}
-                className="aspect-square rounded-lg bg-linear-to-br from-[#7c3aed] to-[#5b21b6] border border-[#7c3aed]/50"
+                className="aspect-square rounded-lg bg-linear-to-br from-indigo-600/30 to-indigo-800/30 border border-indigo-500/20 hover:border-indigo-500/50 transition-colors"
               />
             ))}
           </div>
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#7c3aed] hover:bg-[#6d28d9]" disabled>
+          <Button
+            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-all"
+            disabled
+          >
             بررسی بیلد آیتم‌ها
           </Button>
         </CardFooter>
       </Card>
 
       {/* Hero Synergy Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-[#065f46] to-[#064e3b] border-border justify-between">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-emerald-600/30 transition-colors shadow-soft">
+        <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-500/5 rounded-full blur-3xl" />
         <ComingSoonOverlay
           text="بزودی"
           description="هیروهای مناسب برای ترکیب تیم خود را پیدا کنید."
         />
 
-        <CardHeader className="relative z-10">
-          <CardTitle className="font-bold bg-linear-to-r from-[#6ee7b7] to-[#34d399] bg-clip-text text-transparent text-2xl">
-            {"ترکیب(هم افزایی) هیروها"}
+        <CardHeader className="relative z-10 pb-3">
+          <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-emerald-300 to-emerald-400 bg-clip-text text-transparent">
+            ترکیب(هم افزایی) هیروها
           </CardTitle>
-          <CardDescription className="text-muted-foreground">
-            {"هیروهای مناسب برای ترکیب تیم خود را پیدا کنید."}
+          <CardDescription className="text-muted-foreground text-xs md:text-sm">
+            هیروهای مناسب برای ترکیب تیم خود را پیدا کنید.
           </CardDescription>
         </CardHeader>
 
-        <CardContent className="relative z-10">
-          <div className="flex gap-2">
+        <CardContent className="relative z-10 pb-4">
+          <div className="flex gap-2 flex-wrap">
             {["Granger", "Hanabi", "Vexana", "Bane", "Alucard"].map((hero, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
-                <Avatar className="h-12 w-12 border-2 border-[#10b981]/50">
-                  <AvatarFallback className="bg-linear-to-br from-[#10b981] to-[#059669] text-white text-xs">
+                <Avatar className="h-12 w-12 border-2 border-emerald-600/30 shadow-glow-cyan">
+                  <AvatarFallback className="bg-linear-to-br from-emerald-600 to-emerald-900 text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground">{hero}</span>
+                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                  {hero}
+                </span>
               </div>
             ))}
           </div>
         </CardContent>
 
         <CardFooter className="relative z-10">
-          <Button className="w-full bg-[#10b981] hover:bg-[#059669]" disabled>
+          <Button
+            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-medium transition-all"
+            disabled
+          >
             امتحان هم‌افزایی هیروها
           </Button>
         </CardFooter>
