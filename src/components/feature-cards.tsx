@@ -83,7 +83,9 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">{hero}</span>
+                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                  {hero}
+                </span>
               </div>
             ))}
           </div>
@@ -98,7 +100,6 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </Button>
         </CardFooter>
       </Card>
-
 
       {/* Matchup Prediction Card */}
       <Card className="relative overflow-hidden bg-linear-to-br from-[#0f766e] to-[#134e4a] border-border justify-between">

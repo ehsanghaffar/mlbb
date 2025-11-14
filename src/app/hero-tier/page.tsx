@@ -59,7 +59,7 @@ const roleLabels: Record<string, string> = {
 const laneLabels: Record<string, string> = {
   "Gold Lane": " گلد",
   "Exp Lane": "اکسپرینس",
-  "Mid Lane": "سمید",
+  "Mid Lane": "وسط",
   Roam: "رومر",
   Jungle: "جنگل",
 };
