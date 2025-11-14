@@ -11,33 +11,6 @@ export function HeroSection() {
         هیروهای مناسب برای تیم خود را انتخاب کن، بیلدهای مناسب بساز و ترکیب تیم برنده را پیدا کن.
         </p>
       </div>
-
-      <div className="flex flex-col justify-center gap-4 lg:gap-2 lg:flex-row items-center">
-        <Button
-          variant="secondary"
-          className="w-full lg:w-auto"
-        >
-کانتر هیروها
-        </Button>
-        <Button
-          variant="secondary"
-          className="w-full lg:w-auto"
-        >
-          رده بندی هیروها
-        </Button>
-        <Button
-          variant="secondary"
-          className="w-full lg:w-auto"
-        >
-          بیلدهای آیتم‌ها
-        </Button>
-        <Button
-          variant="secondary"
-          className="w-full lg:w-auto"
-        >
-          آمار هیروها
-        </Button>
-      </div>
     </section>
   )
 }
