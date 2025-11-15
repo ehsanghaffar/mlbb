@@ -63,21 +63,7 @@ const blogPosts = [
     category: "تحلیل متا",
     image: "/mlbb-meta-analysis.jpg",
     tags: ["متا", "تحلیل", "تیرلیست"],
-  },
-  {
-    id: "5",
-    title: "تکنیک‌های پیشرفته برای تیم‌ورک",
-    excerpt: "یاد بگیرید چگونه با تیم خود بهتر هماهنگی کنید و بازی‌های تیمی را برنده شوید.",
-    author: {
-      name: "لیلا عباسی",
-      image: "/gaming-avatar-5.jpg",
-    },
-    date: "۱۴۰۲/۱۰/۰۵",
-    readTime: "۱۱ دقیقه",
-    category: "تیم‌ورک",
-    image: "/mlbb-teamwork.jpg",
-    tags: ["تیم‌ورک", "تاکتیک", "هماهنگی"],
-  },
+  }
 ];
 
 export const metadata = {
