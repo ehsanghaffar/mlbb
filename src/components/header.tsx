@@ -21,8 +21,8 @@ export async function Header() {
               <Image
                 src="/mlbbhub-white.png"
                 alt="MLBB Hub"
-                width={40}
-                height={40}
+                width={50}
+                height={50}
                 className="rounded-lg"
               />
               <span className="text-xs lg:text-sm font-semibold text-foreground hidden sm:inline">
