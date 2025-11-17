@@ -49,3 +49,4 @@ generated
 .wakatime-project
 .env.local
 .env.development.local
+.localdata
