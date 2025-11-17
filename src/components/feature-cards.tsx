@@ -18,11 +18,13 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
   const allMetaHeros = use(metaHeros);
 
   return (
-    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <section className="space-y-4">
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
       {/* Hero Tier List Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft group">
+      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/40 hover:bg-slate-900/90 transition-all shadow-soft group">
         <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
-        <CardHeader className="relative z-10 pb-3">
+        <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
             {"رده‌بندی هیروها"}
           </CardTitle>
@@ -32,16 +34,16 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardHeader>
 
         <CardContent className="relative z-10 pb-4">
-          <div className="flex gap-1 flex-wrap">
+          <div className="flex gap-2 flex-wrap">
             {allMetaHeros.map((hero, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <Avatar className="h-12 w-12 border-2 border-primary/30 shadow-glow-cyan">
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <Avatar className="h-10 w-10 md:h-12 md:w-12 border-2 border-primary/30 shadow-glow-cyan transition-transform duration-200 group-hover:-translate-y-0.5">
                   <AvatarImage src={hero.imgSrc} alt={hero.heroName} />
                   <AvatarFallback className="bg-linear-to-br from-cyan-600 to-cyan-900 text-white text-xs">
                     {hero.heroName[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                <span className="text-[10px] md:text-[11px] text-muted-foreground text-center w-14 truncate">
                   {hero.heroName}
                 </span>
               </div>
@@ -49,8 +51,9 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </div>
         </CardContent>
 
-        <CardFooter className="relative z-10">
-          <Button className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all"
+        <CardFooter className="relative z-10 mt-auto">
+          <Button
+            className="w-full rounded-lg text-sm font-semibold transition-all bg-primary hover:bg-primary/90 text-primary-foreground shadow-soft hover:shadow-soft-lg"
             asChild
           >
             <Link href="/hero-tier" className="w-full">
@@ -61,10 +64,10 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
       </Card>
 
       {/* Blog  */}
-      <Card className="relative overflow-hidden justify-between bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft">
+      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/40 hover:bg-slate-900/90 transition-all shadow-soft">
         <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
 
-        <CardHeader className="relative z-10 pb-3">
+        <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
             وبلاگ بازی
           </CardTitle>
@@ -75,7 +78,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
 
         <CardContent className="relative z-10 pb-4">
           <div className="flex items-center gap-3">
-            <Avatar className="h-10 w-10 border-2 border-primary/30 shadow-glow-cyan">
+            <Avatar className="h-10 w-10 md:h-11 md:w-11 border-2 border-primary/30 shadow-glow-cyan">
               <AvatarImage
                 src="/gaming-avatar-1.jpg"
                 alt="mobile legends blog post"
@@ -85,7 +88,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
               </AvatarFallback>
             </Avatar>
             <div>
-              <h3 className="text-sm font-semibold text-foreground">
+              <h3 className="text-sm font-semibold text-foreground line-clamp-2">
                 استراتژی‌های برتر برای رنک بالا
               </h3>
               <p className="text-xs text-muted-foreground">
@@ -95,9 +98,9 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </div>
         </CardContent>
 
-        <CardFooter className="relative z-10">
+        <CardFooter className="relative z-10 mt-auto">
           <Button
-            className="w-full bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg text-sm font-medium transition-all"
+            className="w-full rounded-lg text-sm font-semibold transition-all bg-primary hover:bg-primary/90 text-primary-foreground shadow-soft hover:shadow-soft-lg"
             asChild
           >
             <Link href="/blog" className="w-full">
@@ -108,11 +111,11 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
       </Card>
 
       {/* Counter Pick Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-accent/30 transition-colors shadow-soft">
+      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-accent/40 hover:bg-slate-900/90 transition-all shadow-soft">
         <div className="absolute top-0 right-0 w-40 h-40 bg-accent/5 rounded-full blur-3xl" />
         <ComingSoonOverlay text="بزودی" description="پیشنهاد هیرو برای کانتر کردن هیرو دشمن" />
 
-        <CardHeader className="relative z-10 pb-3">
+        <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-purple-300 to-purple-400 bg-clip-text text-transparent">
             ضدپیک (Counter Pick)
           </CardTitle>
@@ -124,13 +127,13 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         <CardContent className="relative z-10 pb-4">
           <div className="flex gap-2 flex-wrap">
             {["Granger", "Hanabi", "Vexana", "Bane", "Alucard"].map((hero, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <Avatar className="h-12 w-12 border-2 border-accent/30 shadow-glow-purple">
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <Avatar className="h-10 w-10 md:h-12 md:w-12 border-2 border-accent/30 shadow-glow-purple transition-transform duration-200 group-hover:-translate-y-0.5">
                   <AvatarFallback className="bg-linear-to-br from-purple-600 to-purple-900 text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                <span className="text-[10px] md:text-[11px] text-muted-foreground text-center w-14 truncate">
                   {hero}
                 </span>
               </div>
@@ -138,9 +141,9 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </div>
         </CardContent>
 
-        <CardFooter className="relative z-10">
+        <CardFooter className="relative z-10 mt-auto">
           <Button
-            className="w-full bg-accent hover:bg-accent/80 text-accent-foreground rounded-lg text-sm font-medium transition-all"
+            className="w-full rounded-lg text-sm font-semibold transition-all bg-accent hover:bg-accent/90 text-accent-foreground shadow-soft hover:shadow-soft-lg"
             disabled
           >
             امتحان ضدپیک
@@ -151,11 +154,11 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
 
 
       {/* Hero Statistics Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-amber-600/30 transition-colors shadow-soft">
+      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-amber-500/40 hover:bg-slate-900/90 transition-all shadow-soft">
         <div className="absolute top-0 right-0 w-40 h-40 bg-amber-500/5 rounded-full blur-3xl" />
         <ComingSoonOverlay text="بزودی" description="عملکرد دقیق هیروها را بررسی کنید" />
 
-        <CardHeader className="relative z-10 pb-3">
+        <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-amber-300 to-amber-400 bg-clip-text text-transparent">
             آمار هیروها
           </CardTitle>
@@ -165,7 +168,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardHeader>
 
         <CardContent className="relative z-10 space-y-3 pb-4">
-          <div className="grid grid-cols-3 gap-2 text-xs font-semibold text-amber-400 pb-3 border-b border-white/10">
+          <div className="grid grid-cols-3 gap-2 text-[11px] md:text-xs font-semibold text-amber-400 pb-3 border-b border-white/10">
             <span>هیرو</span>
             <span>درصد برد</span>
             <span>درصد پیک</span>
@@ -175,17 +178,17 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
             { name: "Irithel", winRate: "56.39%", pickRate: "1.12%" },
             { name: "Lolita", winRate: "55.87%", pickRate: "0.24%" },
           ].map((hero, i) => (
-            <div key={i} className="grid grid-cols-3 gap-2 text-xs text-muted-foreground">
-              <span className="text-foreground font-medium">{hero.name}</span>
+            <div key={i} className="grid grid-cols-3 gap-2 text-[11px] md:text-xs text-muted-foreground">
+              <span className="text-foreground font-medium truncate">{hero.name}</span>
               <span>{hero.winRate}</span>
               <span>{hero.pickRate}</span>
             </div>
           ))}
         </CardContent>
 
-        <CardFooter className="relative z-10">
+        <CardFooter className="relative z-10 mt-auto">
           <Button
-            className="w-full bg-linear-to-r from-amber-600 to-amber-700 hover:opacity-90 text-white rounded-lg text-sm font-medium transition-all"
+            className="w-full rounded-lg text-sm font-semibold transition-all bg-linear-to-r from-amber-600 to-amber-700 hover:opacity-95 text-white shadow-soft hover:shadow-soft-lg"
             disabled
           >
             مشاهده همه آمارها
@@ -194,14 +197,14 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
       </Card>
 
       {/* Item Builds Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-indigo-600/30 transition-colors shadow-soft">
+      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-indigo-500/40 hover:bg-slate-900/90 transition-all shadow-soft">
         <div className="absolute top-0 right-0 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl" />
         <ComingSoonOverlay
           text="بزودی"
           description="بیلدهای بهینه برای هیرو را بسازید و بررسی کنید."
         />
 
-        <CardHeader className="relative z-10 pb-3">
+        <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-indigo-300 to-indigo-400 bg-clip-text text-transparent">
             بیلد آیتم‌ها
           </CardTitle>
@@ -221,9 +224,9 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </div>
         </CardContent>
 
-        <CardFooter className="relative z-10">
+        <CardFooter className="relative z-10 mt-auto">
           <Button
-            className="w-full bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-sm font-medium transition-all"
+            className="w-full rounded-lg text-sm font-semibold transition-all bg-indigo-600 hover:bg-indigo-700 text-white shadow-soft hover:shadow-soft-lg"
             disabled
           >
             بررسی بیلد آیتم‌ها
@@ -232,14 +235,14 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
       </Card>
 
       {/* Hero Synergy Card */}
-      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-emerald-600/30 transition-colors shadow-soft">
+      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-emerald-500/40 hover:bg-slate-900/90 transition-all shadow-soft">
         <div className="absolute top-0 right-0 w-40 h-40 bg-emerald-500/5 rounded-full blur-3xl" />
         <ComingSoonOverlay
           text="بزودی"
           description="هیروهای مناسب برای ترکیب تیم خود را پیدا کنید."
         />
 
-        <CardHeader className="relative z-10 pb-3">
+        <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-emerald-300 to-emerald-400 bg-clip-text text-transparent">
             ترکیب(هم افزایی) هیروها
           </CardTitle>
@@ -251,13 +254,13 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         <CardContent className="relative z-10 pb-4">
           <div className="flex gap-2 flex-wrap">
             {["Granger", "Hanabi", "Vexana", "Bane", "Alucard"].map((hero, i) => (
-              <div key={i} className="flex flex-col items-center gap-1">
-                <Avatar className="h-12 w-12 border-2 border-emerald-600/30 shadow-glow-cyan">
+              <div key={i} className="flex flex-col items-center gap-1.5">
+                <Avatar className="h-10 w-10 md:h-12 md:w-12 border-2 border-emerald-600/30 shadow-glow-cyan transition-transform duration-200 group-hover:-translate-y-0.5">
                   <AvatarFallback className="bg-linear-to-br from-emerald-600 to-emerald-900 text-white text-xs">
                     {hero[0]}
                   </AvatarFallback>
                 </Avatar>
-                <span className="text-[10px] text-muted-foreground text-center w-12 truncate">
+                <span className="text-[10px] md:text-[11px] text-muted-foreground text-center w-14 truncate">
                   {hero}
                 </span>
               </div>
@@ -265,15 +268,16 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </div>
         </CardContent>
 
-        <CardFooter className="relative z-10">
+        <CardFooter className="relative z-10 mt-auto">
           <Button
-            className="w-full bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-sm font-medium transition-all"
+            className="w-full rounded-lg text-sm font-semibold transition-all bg-emerald-600 hover:bg-emerald-700 text-white shadow-soft hover:shadow-soft-lg"
             disabled
           >
             امتحان هم‌افزایی هیروها
           </Button>
         </CardFooter>
       </Card>
-    </div>
+      </div>
+    </section>
   );
 }
