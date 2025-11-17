@@ -9,7 +9,7 @@ import Link from "next/link";
 const blogPosts = [
   {
     id: "1",
-    title: "استراتژی‌های برتر برای رنکد بالا",
+    title: "استراتژی‌های برتر برای رنک بالاتر",
     excerpt:
       "یاد بگیرید چگونه می‌توانید با تاکتیک‌های صحیح و انتخاب هیرو مناسب به رنک بالاتر برسید.",
     author: {
@@ -20,25 +20,25 @@ const blogPosts = [
     readTime: "۸ دقیقه",
     category: "استراتژی",
     image: "/mlbb-strategy-guide.jpg",
-    tags: ["استراتژی", "رنکد", "تاکتیک"],
+    tags: ["استراتژی", "رنک", "تاکتیک"],
   },
   {
     id: "2",
-    title: "معرفی هیروی جدید: نتان",
-    excerpt: "تمام قابلیت‌ها و تریکاها برای بهترین عملکرد با نتان را در این راهنمای جامع بخوانید.",
+    title: "معرفی هیروی جدید: آبسیدیا",
+    excerpt: "تمام قابلیت‌ها و تریکاها برای بهترین عملکرد با آبسیدیا را در این راهنمای جامع بخوانید.",
     author: {
       name: "سارا محمدی",
       image: "/gaming-avatar-2.jpg",
     },
     date: "۱۴۰۲/۱۰/۲۰",
-    readTime: "۱۲ دقیقه",
-    category: "هیروها",
-    image: "/mlbb-hero-natan.jpg",
-    tags: ["نتان", "معرفی", "راهنمای"],
+    readTime: "۵ دقیقه",
+    category: "هیرو",
+    image: "/mlbb-hero-absidia.webp",
+    tags: ["آبسیدیا", "معرفی", "راهنمای"],
   },
   {
     id: "3",
-    title: "بیلد آیتم بهینه برای هر نقش",
+    title: "بیلد آیتم بهینه برای هر هیرو",
     excerpt: "کشف کنید کدام ترکیب آیتم‌ها برای هر نقش در تیم شما بهترین عملکرد دارند.",
     author: {
       name: "علی رضایی",
@@ -47,22 +47,22 @@ const blogPosts = [
     date: "۱۴۰۲/۱۰/۱۵",
     readTime: "۱۵ دقیقه",
     category: "بیلد",
-    image: "/mlbb-item-builds.jpg",
-    tags: ["آیتم", "بیلد", "نقش‌ها"],
+    image: "/mlbb-item-builds.png",
+    tags: ["آیتم", "بیلد", "هیروها"],
   },
   {
     id: "4",
-    title: "تحلیل متا فعلی: دسامبر ۱۴۰۲",
-    excerpt: "بررسی کامل تیرلیست هیروها، هیروهای OP و استراتژی‌های بریندر جدید برای این ماه.",
+    title: "تحلیل متا فعلی: نوامبر ۲۰۲۵",
+    excerpt: "بررسی کامل تیرلیست هیروها، هیروهای مناسب برای این ماه.",
     author: {
       name: "محسن احمدی",
       image: "/gaming-avatar-4.jpg",
     },
-    date: "۱۴۰۲/۱۰/۱۰",
+    date: "۱۴۰۲/۱۱/۲۰",
     readTime: "۲۰ دقیقه",
     category: "تحلیل متا",
-    image: "/mlbb-meta-analysis.jpg",
-    tags: ["متا", "تحلیل", "تیرلیست"],
+    image: "/mlbb-meta-analysis.webp",
+    tags: ["متا", "تحلیل", "هیروها"],
   }
 ];
 
@@ -72,7 +72,7 @@ export const metadata = {
 };
 
 export default function BlogPage() {
-  const categories = ["همه", "استراتژی", "هیروها", "بیلد", "تحلیل متا", "تیم‌ورک"];
+  const categories = ["همه", "استراتژی", "هیرو", "بیلد", "تحلیل متا", "تیم‌ورک"];
 
   return (
     <main className="min-h-screen bg-background py-8 lg:py-12">
