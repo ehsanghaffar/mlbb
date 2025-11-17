@@ -1,14 +1,14 @@
 import { Button } from "@/components/ui/button"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { Card, CardContent } from "@/components/ui/card"
-import { Clock, User, Share2, ArrowRight } from 'lucide-react'
+import { Clock,Share2, ArrowRight } from 'lucide-react'
 import Link from "next/link"
 
 // Mock blog post data
 const blogPostsData: Record<string, any> = {
   "1": {
     id: "1",
-    title: "استراتژی‌های برتر برای رنکد بالا",
+    title: "استراتژی‌های برتر برای رنک بالاتر",
     excerpt: "یاد بگیرید چگونه می‌توانید با تاکتیک‌های صحیح و انتخاب هیرو مناسب به رنک بالاتر برسید.",
     author: {
       name: "احمد کاویانی",
@@ -20,10 +20,10 @@ const blogPostsData: Record<string, any> = {
     readTime: "۸ دقیقه",
     category: "استراتژی",
     image: "/mlbb-strategy-guide.jpg",
-    tags: ["استراتژی", "رنکد", "تاکتیک"],
+    tags: ["استراتژی", "رنک", "تاکتیک"],
     content: `
       <h2>مقدمه</h2>
-      <p>رنکد بالا رفتن در Mobile Legends نیاز به درک عمیق از بازی، انتخاب هیروی صحیح و تاکتیک‌های تیمی دارد. در این راهنمای جامع، تمام نکاتی را که برای رسیدن به رنک بالاتر نیاز دارید، خواهید یافت.</p>
+      <p>رنک بالا رفتن در Mobile Legends نیاز به درک عمیق از بازی، انتخاب هیروی صحیح و تاکتیک‌های تیمی دارد. در این راهنمای جامع، تمام نکاتی را که برای رسیدن به رنک بالاتر نیاز دارید، خواهید یافت.</p>
 
       <h2>1. انتخاب هیروی صحیح</h2>
       <p>اولین و مهم‌ترین قدم، انتخاب هیروی است که با آن احساس راحتی داشته باشید. به جای اینکه هر هفته یک هیروی جدید یاد بگیرید، بهتر است روی ۲-۳ هیرو متمرکز شوید و آن‌ها را کاملاً بشناسید.</p>
