@@ -108,29 +108,29 @@ export default function HeroTierPage() {
 
   return (
     <main className="flex-1">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-12 space-y-8">
+      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-10 md:py-12 space-y-8 md:space-y-10">
         {/* Title Section */}
         <div className="space-y-2">
-          <h1 className="font-bold text-teal glow-text-primary text-4xl">
+          <h1 className="font-bold text-teal glow-text-primary text-2xl md:text-3xl lg:text-4xl">
             {"فهرست رده‌بندی هیروها"}
           </h1>
-          <p className="text-silver/80 text-base">
+          <p className="text-silver/80 text-sm md:text-base max-w-2xl">
             این صفحه فهرستی از هیروها را بر اساس رتبه‌بندی فعلی آن‌ها نمایش می‌دهد. می‌توانید هیروها
             را بر اساس نقش و لاین فیلتر کنید تا انتخاب‌های مناسب‌تری پیدا کنید.
           </p>
         </div>
 
         {/* Filter Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
           {/* Role Filter */}
-          <Card className="bg-charcoal border-white/10 p-6">
-            <h3 className="text-sm font-semibold text-silver mb-4">فیلتر بر اساس نقش</h3>
+          <Card className="bg-charcoal border-white/10 p-5 md:p-6 space-y-4">
+            <h3 className="text-sm font-semibold text-silver">فیلتر بر اساس نقش</h3>
             <div className="flex flex-wrap gap-2">
               <Button
                 onClick={() => setSelectedRole(null)}
                 variant={selectedRole === null ? "default" : "outline"}
                 size="sm"
-                className="rounded-lg"
+                className="rounded-lg px-3"
               >
                 همه
               </Button>
@@ -140,7 +140,7 @@ export default function HeroTierPage() {
                   onClick={() => setSelectedRole(role)}
                   variant={selectedRole === role ? "default" : "outline"}
                   size="sm"
-                  className="rounded-lg"
+                  className="rounded-lg px-3"
                 >
                   {roleLabels[role] || role}
                 </Button>
@@ -149,14 +149,14 @@ export default function HeroTierPage() {
           </Card>
 
           {/* Lane Filter */}
-          <Card className="bg-charcoal border-white/10 p-6">
-            <h3 className="text-sm font-semibold text-silver mb-4">فیلتر بر اساس لاین </h3>
+          <Card className="bg-charcoal border-white/10 p-5 md:p-6 space-y-4">
+            <h3 className="text-sm font-semibold text-silver">فیلتر بر اساس لاین </h3>
             <div className="flex flex-wrap gap-2">
               <Button
                 onClick={() => setSelectedLane(null)}
                 variant={selectedLane === null ? "default" : "outline"}
                 size="sm"
-                className="rounded-lg"
+                className="rounded-lg px-3"
               >
                 همه
               </Button>
@@ -166,7 +166,7 @@ export default function HeroTierPage() {
                   onClick={() => setSelectedLane(lane)}
                   variant={selectedLane === lane ? "default" : "outline"}
                   size="sm"
-                  className="rounded-lg"
+                  className="rounded-lg px-3"
                 >
                   {laneLabels[lane] || lane}
                 </Button>
@@ -175,7 +175,7 @@ export default function HeroTierPage() {
           </Card>
         </div>
         {/* Tier Sections */}
-          <div className="space-y-8">
+          <div className="space-y-7 md:space-y-8">
             {["SS", "S", "A", "B", "C"]
               .filter((tier) => heroesByTier[tier]?.length > 0)
               .map((tier) => {
@@ -186,34 +186,34 @@ export default function HeroTierPage() {
                 };
                 return (
                   <Card key={tier} className="bg-charcoal border-white/10 overflow-hidden p-0">
-                    <div className="flex gap-4">
+                    <div className="flex flex-col sm:flex-row gap-4">
                       <div
-                        className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-8 py-8 min-w-[120px] text-center relative overflow-hidden group shadow-lg`}
+                        className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-6 py-5 sm:px-8 sm:py-8 min-w-full sm:min-w-[120px] text-center relative overflow-hidden group shadow-lg`}
                       >
                         {/* Gradient overlay effect */}
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity duration-300" />
                         <div className="relative z-10">
-                          <div className="text-6xl font-black tracking-wider drop-shadow-lg">
+                          <div className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-wider drop-shadow-lg">
                             {tier}
                           </div>
-                          <div className="text-xs mt-3 font-semibold opacity-90 tracking-widest">
+                          <div className="text-[10px] sm:text-xs mt-2 sm:mt-3 font-semibold opacity-90 tracking-widest">
                             سطح
                           </div>
-                          <div className="text-xs mt-1 opacity-75">رتبه‌بندی</div>
+                          <div className="text-[10px] sm:text-xs mt-1 opacity-75">رتبه‌بندی</div>
                         </div>
                       </div>
 
                       {/* Hero Grid */}
-                      <div className="flex-1 p-6">
-                        <h3 className="text-lg font-bold text-white mb-6 flex items-center gap-2">
-                          <span className={`inline-block w-1 h-6 ${tierColor.bg} rounded`}></span>
+                      <div className="flex-1 p-4 md:p-6">
+                        <h3 className="text-sm md:text-base lg:text-lg font-bold text-white mb-4 md:mb-6 flex items-center gap-2">
+                          <span className={`inline-block w-1 h-5 md:h-6 ${tierColor.bg} rounded`}></span>
                           {tier === "SS" && "هیروهای متا - هیروهای بی‌رقیب"}
                           {tier === "S" && "هیروهای برتر - هیروهای مسلط"}
                           {tier === "A" && "هیروهای عالی - انتخاب‌های قوی"}
                           {tier === "B" && "هیروهای خوب - کارایی سازگار"}
                           {tier === "C" && "هیروهای قابل قبول - انتخاب‌های جایگزین"}
                         </h3>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 lg:grid-cols-12 xl:grid-cols-10 justify-items-stretch gap-3.5 px-px py-0">
+                        <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 md:gap-3.5">
                           {heroesByTier[tier].map((hero) => (
                             <div key={hero.heroId} className="group cursor-pointer">
                               <div
@@ -227,7 +227,7 @@ export default function HeroTierPage() {
                                     className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
                                   />
                                   {/* add role icon */}
-                                  <div className="absolute -top-1 -right-1  bg-gray-900 rounded-full w-6 text-center flex items-center justify-center h-6">
+                                  <div className="absolute -top-1 -right-1 bg-gray-900 rounded-full w-6 h-6 flex items-center justify-center">
                                     {hero.role[0] && (
                                       <Image
                                         src={roleIcons[JSON.parse(hero.role)[0]]}
