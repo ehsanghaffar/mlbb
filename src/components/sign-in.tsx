@@ -9,7 +9,7 @@ export default function SignInButton() {
         await signIn("google");
       }}
     >
-      <Button className="cursor-pointer" variant="glass" type="submit">
+      <Button className="cursor-pointer" variant="secondary" type="submit">
         ورود با گوگل
       </Button>
     </form>
