@@ -4,48 +4,49 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Updated color palette - deep navy base with soft cyan/purple accents */
-  /* Base color palette */
-  --rich-black: #0f1729;
-  --charcoal: #1a2847;
+  /* Modern gaming color palette */
+  --rich-black: #0a0e27;
+  --deep-navy: #151c3b;
+  --glass-dark: #1a2847;
+  --charcoal: #252f4f;
   --pure-white: #ffffff;
   --silver: #c0c5d0;
-  --teal: #06b6d4;
-  --blue-accent: #0ea5e9;
-  --magenta-accent: #a855f7;
-  --cyan-accent: #06d6d6;
+  --cyan-bright: #00d9ff;
+  --cyan-primary: #06b6d4;
+  --purple-accent: #a855f7;
+  --blue-glow: #0ea5e9;
+  --slate-muted: #64748b;
 
-  /* Semantic design tokens */
+/* Semantic design tokens */
   --background: var(--rich-black);
   --foreground: var(--pure-white);
-  --card: var(--charcoal);
+  --card: var(--glass-dark);
   --card-foreground: var(--pure-white);
-  --popover: var(--charcoal);
+  --popover: var(--deep-navy);
   --popover-foreground: var(--pure-white);
-  --primary: var(--teal);
+  --primary: var(--cyan-primary);
   --primary-foreground: var(--rich-black);
   --secondary: var(--charcoal);
   --secondary-foreground: var(--pure-white);
   --muted: var(--charcoal);
-  --muted-foreground: var(--silver);
-  --accent: var(--magenta-accent);
+  --muted-foreground: var(--slate-muted);
+  --accent: var(--purple-accent);
   --accent-foreground: var(--pure-white);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.985 0 0);
-  --border: oklch(0.269 0 0);
-  --input: var(--charcoal);
-  --ring: var(--teal);
-  --radius: 0.75rem;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.05);
+  --input: var(--glass-dark);
+  --ring: var(--cyan-bright);
+  --radius: 1rem;
 
   /* Sidebar tokens */
   --sidebar: var(--rich-black);
   --sidebar-foreground: var(--pure-white);
-  --sidebar-primary: var(--teal);
+  --sidebar-primary: var(--cyan-primary);
   --sidebar-primary-foreground: var(--rich-black);
   --sidebar-accent: var(--charcoal);
   --sidebar-accent-foreground: var(--pure-white);
-  --sidebar-border: oklch(0.269 0 0);
-  --sidebar-ring: var(--teal);
+  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-ring: var(--cyan-bright);
 
   /* Gaming-specific semantic tokens */
   --hero-gradient-start: #06d6d6;
@@ -83,15 +84,17 @@
 @theme inline {
   --font-sans: "Vazirmatn", "Vazirmatn Fallback", system-ui, -apple-system;
 
-  /* Base colors */
-  --color-rich-black: #0f1729;
-  --color-charcoal: #1a2847;
+  --color-rich-black: #0a0e27;
+  --color-deep-navy: #151c3b;
+  --color-glass-dark: #1a2847;
+  --color-charcoal: #252f4f;
   --color-pure-white: #ffffff;
   --color-silver: #c0c5d0;
-  --color-teal: #06b6d4;
-  --color-blue-accent: #0ea5e9;
-  --color-magenta-accent: #a855f7;
-  --color-cyan-accent: #06d6d6;
+  --color-cyan-bright: #00d9ff;
+  --color-cyan-primary: #06b6d4;
+  --color-purple-accent: #a855f7;
+  --color-blue-glow: #0ea5e9;
+  --color-slate-muted: #64748b;
 
   /* Semantic tokens */
   --color-background: var(--background);
@@ -154,44 +157,44 @@
   }
 }
 
-/* Enhanced glow effects - more subtle and refined */
-@layer utilities {
-  .glow-text-primary {
-    text-shadow: 0 0 15px rgba(6, 182, 212, 0.4), 0 0 30px rgba(6, 182, 212, 0.2);
+@layer components {
+  .gradient-text-cyan {
+    @apply bg-gradient-to-r from-cyan-300 via-cyan-400 to-cyan-500 bg-clip-text text-transparent;
   }
 
-  .glow-border-primary {
-    box-shadow: 0 0 15px rgba(6, 182, 212, 0.3), 0 0 30px rgba(6, 182, 212, 0.15), inset 0 0 15px
-      rgba(6, 182, 212, 0.08);
+  .gradient-text-purple {
+    @apply bg-gradient-to-r from-purple-300 via-purple-400 to-purple-500 bg-clip-text text-transparent;
   }
 
-  /* Added soft shadow utilities for refined appearance */
+  .gradient-text-mix {
+    @apply bg-gradient-to-r from-cyan-400 to-purple-400 bg-clip-text text-transparent;
+  }
+
   .shadow-soft {
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
   }
 
   .shadow-soft-lg {
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
   }
 
-  .shadow-glow-cyan {
-    box-shadow: 0 0 20px rgba(6, 182, 212, 0.2), 0 0 40px rgba(6, 182, 212, 0.1);
+  .shadow-soft-xl {
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
   }
 
-  .shadow-glow-purple {
-    box-shadow: 0 0 20px rgba(168, 85, 247, 0.2), 0 0 40px rgba(168, 85, 247, 0.1);
+  .glow-cyan {
+    box-shadow: 0 0 20px rgba(6, 182, 212, 0.3), 0 0 40px rgba(6, 182, 212, 0.15);
   }
 
-  .glass-bg {
-    /* Low opacity gradient background - Apple standard */
-    background-image: var(--glass-bg);
-    background-color: transparent;
-    /* Moderate backdrop blur - Apple standard (20px) */
-    backdrop-filter: blur(var(--blur)) saturate(180%);
-    -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
-    /* Very subtle white border - Apple standard */
-    border: 0.5px solid var(--glass-border);
-    /* Minimal shadow with subtle inner glow - Apple standard */
-    box-shadow: var(--glass-shadow);
+  .glow-cyan-sm {
+    box-shadow: 0 0 12px rgba(6, 182, 212, 0.2);
+  }
+
+  .glow-purple {
+    box-shadow: 0 0 20px rgba(168, 85, 247, 0.3), 0 0 40px rgba(168, 85, 247, 0.15);
+  }
+
+  .glow-text-cyan {
+    text-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
   }
 }

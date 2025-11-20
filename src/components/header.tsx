@@ -2,7 +2,7 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { auth} from "@/lib/auth";
+import { auth } from "@/lib/auth";
 import { NavUser } from "./nav-user";
 import Image from "next/image";
 import SignInButton from "./sign-in";
@@ -11,8 +11,8 @@ export async function Header() {
   const session = await auth();
 
   return (
-    <div className="sticky top-0 z-50 border-b border-white/5 bg-background/80 backdrop-blur-md">
-      <div className="h-14 flex items-center px-4 lg:px-8">
+    <div className="sticky top-0 z-50 bg-white/5 backdrop-blur-xl border-b border-white/10">
+      <div className="h-16 flex items-center px-4 lg:px-8">
         <div className="flex w-full max-w-[1920px] mx-auto flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2 min-w-fit">
             <Link
