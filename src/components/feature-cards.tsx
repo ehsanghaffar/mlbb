@@ -20,9 +20,10 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
   return (
     <section className="space-y-4">
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr">
+      {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-6 auto-rows-fr"> */}
+      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
       {/* Hero Tier List Card */}
-      <Card className="relative flex flex-col overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/40 hover:bg-slate-900/90 transition-all shadow-soft group">
+      <Card className="relative overflow-hidden bg-linear-to-br from-slate-900 via-slate-900 to-slate-950 border-white/10 hover:border-primary/30 transition-colors shadow-soft group">
         <div className="absolute top-0 right-0 w-40 h-40 bg-primary/5 rounded-full blur-3xl" />
         <CardHeader className="relative z-10 pb-3 space-y-1.5">
           <CardTitle className="font-bold text-lg md:text-xl bg-linear-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">
@@ -34,10 +35,10 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardHeader>
 
         <CardContent className="relative z-10 pb-4">
-          <div className="flex gap-2 flex-wrap">
-            {allMetaHeros.slice(0, 4).map((hero, i) => (
+          <div className="flex gap-2 overflow-x-auto snap-x">
+            {allMetaHeros.slice(0, 8).map((hero, i) => (
               <div key={(hero as any).id ?? i} className="flex flex-col items-center gap-1.5">
-                <Avatar className="h-10 w-10 md:h-12 md:w-12 border-2 border-primary/30 shadow-glow-cyan transition-transform duration-200 group-hover:-translate-y-0.5">
+                <Avatar className="h-14 w-14 md:h-14 md:w-14 border-2 border-primary/30">
                   <AvatarImage src={hero.imgSrc} alt={hero.heroName} />
                   <AvatarFallback className="bg-linear-to-br from-cyan-600 to-cyan-900 text-white text-xs">
                     {hero.heroName[0]}
@@ -77,8 +78,8 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </CardHeader>
 
         <CardContent className="relative z-10 pb-4">
-          <div className="flex items-center gap-3">
-            <Avatar className="h-10 w-10 md:h-11 md:w-11 border-2 border-primary/30 shadow-glow-cyan">
+          <div className="flex items-center gap-4">
+            <Avatar className="h-10 w-10 md:h-14 md:w-14 border-2 border-primary/30 shadow-glow-cyan">
               <AvatarImage
                 src="/gaming-avatar-1.jpg"
                 alt="mobile legends blog post"
@@ -88,7 +89,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
               </AvatarFallback>
             </Avatar>
             <div>
-              <h3 className="text-sm font-semibold text-foreground line-clamp-2">
+              <h3 className="text-sm font-semibold text-foreground line-clamp-2 leading-8">
                 استراتژی‌های برتر برای رنک بالا
               </h3>
               <p className="text-xs text-muted-foreground">
