@@ -188,18 +188,17 @@ export default function HeroTierPage() {
                   <Card key={tier} className="bg-charcoal border-white/10 overflow-hidden p-0">
                     <div className="flex flex-col sm:flex-row gap-4">
                       <div
-                        className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-6 py-5 sm:px-8 sm:py-8 min-w-full sm:min-w-[120px] text-center relative overflow-hidden group shadow-lg`}
+                        className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-3 py-3 sm:px-4 sm:py-4 min-w-full sm:min-w-[120px] text-center relative overflow-hidden group shadow-lg`}
                       >
                         {/* Gradient overlay effect */}
                         <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity duration-300" />
-                        <div className="relative z-10">
-                          <div className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-wider drop-shadow-lg">
+                        <div className="relative z-10 flex flex-row sm:flex-col md:flex-col items-center gap-2">
+                          <div className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-wider drop-shadow-lg">
                             {tier}
                           </div>
-                          <div className="text-[10px] sm:text-xs mt-2 sm:mt-3 font-semibold opacity-90 tracking-widest">
-                            سطح
+                          <div className="text-xs sm:text-base sm:mt-3 font-semibold opacity-90 tracking-widest">
+                            سطح رده‌بندی
                           </div>
-                          <div className="text-[10px] sm:text-xs mt-1 opacity-75">رتبه‌بندی</div>
                         </div>
                       </div>
 
