@@ -1,8 +1,9 @@
 
 
 import { signIn } from "@/lib/auth"
+import { Button } from "./ui/button"
 
-export default function SignIn() {
+export default function SignInButton() {
   return (
     <form
       action={async () => {
@@ -10,7 +11,7 @@ export default function SignIn() {
         await signIn("google")
       }}
     >
-      <button type="submit">Signin with Google</button>
+      <Button variant="glass" type="submit">ورود با گوگل</Button>
     </form>
   )
 }

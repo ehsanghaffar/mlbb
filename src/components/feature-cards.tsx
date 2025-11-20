@@ -35,8 +35,8 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
 
         <CardContent className="relative z-10 pb-4">
           <div className="flex gap-2 flex-wrap">
-            {allMetaHeros.map((hero, i) => (
-              <div key={i} className="flex flex-col items-center gap-1.5">
+            {allMetaHeros.slice(0, 4).map((hero, i) => (
+              <div key={(hero as any).id ?? i} className="flex flex-col items-center gap-1.5">
                 <Avatar className="h-10 w-10 md:h-12 md:w-12 border-2 border-primary/30 shadow-glow-cyan transition-transform duration-200 group-hover:-translate-y-0.5">
                   <AvatarImage src={hero.imgSrc} alt={hero.heroName} />
                   <AvatarFallback className="bg-linear-to-br from-cyan-600 to-cyan-900 text-white text-xs">

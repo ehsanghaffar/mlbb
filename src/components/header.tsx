@@ -2,9 +2,10 @@ import { Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import Link from "next/link";
-import { auth, signIn } from "@/lib/auth";
+import { auth} from "@/lib/auth";
 import { NavUser } from "./nav-user";
 import Image from "next/image";
+import SignInButton from "./sign-in";
 
 export async function Header() {
   const session = await auth();
@@ -54,21 +55,7 @@ export async function Header() {
                 user={session.user}
               />
             ) : (
-              <>
-                <form
-                  action={async () => {
-                    "use server";
-                    await signIn("google");
-                  }}
-                >
-                  <Button
-                    className="h-9 px-4 text-xs lg:text-sm font-medium bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg transition-colors"
-                    type="button"
-                  >
-                    ورود با گوگل
-                  </Button>
-                </form>
-              </>
+              <SignInButton />
             )}
           </div>
         </div>
