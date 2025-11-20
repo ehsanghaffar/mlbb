@@ -8,6 +8,7 @@ import { fetchAllHeros } from "@/lib/actions/heros.actions";
 import { toast } from "sonner";
 import { HeroModel } from "@/types/prisma";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
+import { HeroTierFilters } from "@/components/hero-tier-filters";
 
 
 const roleIcons: Record<string, string> = {
@@ -121,59 +122,16 @@ export default function HeroTierPage() {
         </div>
 
         {/* Filter Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
-          {/* Role Filter */}
-          <Card className="bg-charcoal border-white/10 p-5 md:p-6 space-y-4">
-            <h3 className="text-sm font-semibold text-silver">فیلتر بر اساس نقش</h3>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                onClick={() => setSelectedRole(null)}
-                variant={selectedRole === null ? "default" : "outline"}
-                size="sm"
-                className="rounded-lg px-3"
-              >
-                همه
-              </Button>
-              {allRoles.map((role) => (
-                <Button
-                  key={role}
-                  onClick={() => setSelectedRole(role)}
-                  variant={selectedRole === role ? "default" : "outline"}
-                  size="sm"
-                  className="rounded-lg px-3"
-                >
-                  {roleLabels[role] || role}
-                </Button>
-              ))}
-            </div>
-          </Card>
-
-          {/* Lane Filter */}
-          <Card className="bg-charcoal border-white/10 p-5 md:p-6 space-y-4">
-            <h3 className="text-sm font-semibold text-silver">فیلتر بر اساس لاین </h3>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                onClick={() => setSelectedLane(null)}
-                variant={selectedLane === null ? "default" : "outline"}
-                size="sm"
-                className="rounded-lg px-3"
-              >
-                همه
-              </Button>
-              {allLanes.map((lane) => (
-                <Button
-                  key={lane}
-                  onClick={() => setSelectedLane(lane)}
-                  variant={selectedLane === lane ? "default" : "outline"}
-                  size="sm"
-                  className="rounded-lg px-3"
-                >
-                  {laneLabels[lane] || lane}
-                </Button>
-              ))}
-            </div>
-          </Card>
-        </div>
+        <HeroTierFilters
+          roles={allRoles}
+          lanes={allLanes}
+          selectedRole={selectedRole}
+          selectedLane={selectedLane}
+          onRoleChange={setSelectedRole}
+          onLaneChange={setSelectedLane}
+          roleLabels={roleLabels}
+          laneLabels={laneLabels}
+        />
         {/* Tier Sections */}
           <div className="space-y-7 md:space-y-8">
             {["SS", "S", "A", "B", "C"]
