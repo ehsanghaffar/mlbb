@@ -12,6 +12,7 @@ const vazirmatn = Vazirmatn({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mlbbhub.ir"),
   title:
     "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
   description:
@@ -34,14 +35,50 @@ export const metadata: Metadata = {
       url: "https://ehsanghaffarii.ir",
     },
   ],
+  creator: "Ehsan Ghaffar",
+  publisher: "Ehsan Ghaffar",
+  alternates: {
+    canonical: "https://mlbbhub.ir",
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+    },
+  },
   openGraph: {
+    type: "website",
+    locale: "fa_IR",
     title:
       "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
     description:
       "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     url: "https://mlbbhub.ir",
-    siteName: "MLBB Hub"
-  }
+    siteName: "MLBB Hub",
+    images: [
+      {
+        url: "https://mlbbhub.ir/mlbbhub.png",
+        width: 1200,
+        height: 630,
+        alt: "مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
+      },
+      {
+        url: "https://mlbbhub.ir/mlbbhub.png",
+        width: 1200,
+        height: 630,
+        alt: "مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
+      }
+    ]
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
+    description: "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
+    images: ["https://mlbbhub.ir/mlbbhub.png"],
+    creator: "Ehsan Ghaffar",
+  },
 };
 
 export default function RootLayout({

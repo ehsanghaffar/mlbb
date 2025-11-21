@@ -165,7 +165,3 @@ For questions or issues:
 - [React Documentation](https://react.dev)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [Mobile Legends: Bang Bang Official Site](https://m.mobilelegends.com)
-
----
-
-Built with ❤️ for the Mobile Legends community
