@@ -2,7 +2,6 @@
 // If you delete this file, remove `setupFilesAfterEnv` from `jest.config.js`
 
 // Make jest available globally for mocks
-const { jest } = require('@jest/globals')
 global.jest = jest
 
 // Mock Next.js router
