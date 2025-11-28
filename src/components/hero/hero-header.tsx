@@ -10,12 +10,15 @@ interface HeroHeaderProps {
 export function HeroHeader({ hero }: HeroHeaderProps) {
   return (
     <div className="relative overflow-hidden rounded-xl bg-charcoal/80 border border-white/10 p-6 shadow-soft backdrop-blur-sm">
-      <Button asChild variant="customsecondary" className="absolute top-6 left-6 w-fit shadow-md">
+      <Button
+        asChild
+        className="absolute bottom-auto top-4 left-4 bg-background/10 shadow-xs hover:bg-background/40 "
+      >
         <Link href="/hero-tier">
-          <span className="text-sm text-primary hover:text-primary/80 transition-colors">
+          <span className="text-sm text-white font-semibold text-shadow-neutral-900 text-shadow-xs">
             لیست هیروها
           </span>
-          <ArrowLeft className="h-4 w-4 mr-1" />
+          <ArrowLeft color="white" className="size-4" />
         </Link>
       </Button>
       <div className="flex flex-col md:flex-row items-start gap-6">
@@ -64,16 +67,28 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
               <div className="space-y-2 text-sm">
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-medium min-w-20">نقش‌ها:</span>
-                  <span className="text-foreground">{hero.role?.toString()}</span>
+                  <span className="text-primary font-medium min-w-20">
+                    نقش‌ها:
+                  </span>
+                  <span className="text-foreground">
+                    {hero.role?.toString()}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-medium min-w-20">مسیر‌ها:</span>
-                  <span className="text-foreground">{hero.lane?.toString()}</span>
+                  <span className="text-primary font-medium min-w-20">
+                    مسیر‌ها:
+                  </span>
+                  <span className="text-foreground">
+                    {hero.lane?.toString()}
+                  </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-medium min-w-20">ویژگی‌ها:</span>
-                  <span className="text-foreground">{hero.speciality?.toString()}</span>
+                  <span className="text-primary font-medium min-w-20">
+                    ویژگی‌ها:
+                  </span>
+                  <span className="text-foreground">
+                    {hero.speciality?.toString()}
+                  </span>
                 </div>
               </div>
             </div>
