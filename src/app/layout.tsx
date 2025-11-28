@@ -14,7 +14,7 @@ const vazirmatn = Vazirmatn({
 export const metadata: Metadata = {
   metadataBase: new URL("https://mlbbhub.ir"),
   title:
-    "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
+    "MLBB Hub | مرجع فارسی موبایل لجندز",
   description:
     "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیرو ها را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
   keywords: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fa_IR",
     title:
-      "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
+      "MLBB Hub | مرجع فارسی موبایل لجندز",
     description:
       "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     url: "https://mlbbhub.ir",
@@ -74,7 +74,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "MLBB Hub | مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
+    title: "MLBB Hub | مرجع فارسی موبایل لجندز",
     description: "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     images: ["https://mlbbhub.ir/mlbbhub.png"],
     creator: "Ehsan Ghaffar",

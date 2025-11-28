@@ -27,59 +27,59 @@ export function Sidebar() {
           name: "رده بندی هیروها",
           href: "/hero-tier",
         },
-        {
-          name: "آمار هیروها",
-          href: "/hero-statistics",
-        },
-        {
-          name: "کانتر پیک",
-          href: "/counter-pick",
-        },
-        {
-          name: "هم‌افزایی هیروها",
-          href: "/hero-synergy",
-        },
-        { name: "مچ‌آپ", href: "/matchup" },
+        // {
+        //   name: "آمار هیروها",
+        //   href: "/hero-statistics",
+        // },
+        // {
+        //   name: "کانتر پیک",
+        //   href: "/counter-pick",
+        // },
+        // {
+        //   name: "هم‌افزایی هیروها",
+        //   href: "/hero-synergy",
+        // },
+        // { name: "مچ‌آپ", href: "/matchup" },
       ],
     },
-    {
-      title: "آیتم‌ها",
-      items: [
-        {
-          name: "لیست آیتم‌ها",
-          href: "/item-list",
-        },
-        {
-          name: "بیلد آیتم",
-          href: "/item-build",
-        },
-        { name: "قابلیت ها", href: "/emblem" },
-      ],
-    },
-    {
-      title: "ابزارها",
-      items: [
-        {
-          name: "درفت‌‌ مستر",
-          href: "/draft-master",
-        },
-      ],
-    },
-    {
-      title: "انجمن",
-      items: [
-        { name: "بحث‌ها", href: "/discussions" },
-        { name: "راهنماها", href: "/guides" },
-        { name: "تورنومنت", href: "/tournament" },
-      ],
-    },
-    {
-      title: "بیشتر",
-      items: [
-        { name: "حمایت مالی", href: "/donate" },
-        { name: "درباره", href: "/about" },
-      ],
-    },
+    // {
+    //   title: "آیتم‌ها",
+    //   items: [
+    //     {
+    //       name: "لیست آیتم‌ها",
+    //       href: "/item-list",
+    //     },
+    //     {
+    //       name: "بیلد آیتم",
+    //       href: "/item-build",
+    //     },
+    //     { name: "قابلیت ها", href: "/emblem" },
+    //   ],
+    // },
+    // {
+    //   title: "ابزارها",
+    //   items: [
+    //     {
+    //       name: "درفت‌‌ مستر",
+    //       href: "/draft-master",
+    //     },
+    //   ],
+    // },
+    // {
+    //   title: "انجمن",
+    //   items: [
+    //     { name: "بحث‌ها", href: "/discussions" },
+    //     { name: "راهنماها", href: "/guides" },
+    //     { name: "تورنومنت", href: "/tournament" },
+    //   ],
+    // },
+    // {
+    //   title: "بیشتر",
+    //   items: [
+    //     { name: "حمایت مالی", href: "/donate" },
+    //     { name: "درباره", href: "/about" },
+    //   ],
+    // },
   ];
 
   return (
