@@ -10,12 +10,12 @@ import {
 import { Button } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Link from "next/link";
-import { HeroModel } from "@/types/prisma";
 import { use } from "react";
 import { ComingSoonOverlay } from "./coming-soon-overlay";
 import { Newspaper, Zap } from "lucide-react";
+import { Hero } from "../../generated/prisma/client";
 
-export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> }) {
+export function FeatureCards({ metaHeros }: { metaHeros: Promise<Hero[]> }) {
   const allMetaHeros = use(metaHeros);
 
   return (
@@ -24,28 +24,32 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         {/* Hero Tier List Card */}
         <Card className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl hover:border-cyan-500/30 transition-all duration-300 group overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl group-hover:blur-3xl transition-all" />
-                 <CardHeader className="relative z-10">
-          <div className="flex items-start justify-between">
-            <div>
-              <CardTitle className="text-xl md:text-2xl font-bold gradient-text-cyan">رده‌بندی هیروها</CardTitle>
-              <CardDescription className="text-muted-foreground text-sm mt-2">متای فعلی و هیروهای برتر</CardDescription>
+          <CardHeader className="relative z-10">
+            <div className="flex items-start justify-between">
+              <div>
+                <CardTitle className="text-xl md:text-2xl font-bold gradient-text-cyan">
+                  رده‌بندی هیروها
+                </CardTitle>
+                <CardDescription className="text-muted-foreground text-sm mt-2">
+                  متای فعلی و هیروهای برتر
+                </CardDescription>
+              </div>
+              <Zap className="h-6 w-6 text-cyan-400 shrink-0" />
             </div>
-            <Zap className="h-6 w-6 text-cyan-400 shrink-0" />
-          </div>
-        </CardHeader>
+          </CardHeader>
 
           <CardContent className="relative z-10 pb-4">
             <div className="flex gap-2 overflow-x-auto snap-x">
               {allMetaHeros.slice(0, 8).map((hero, i) => (
                 <div key={(hero as any).id ?? i} className="flex flex-col items-center gap-1.5">
                   <Avatar className="h-14 w-14 md:h-14 md:w-14 border-2 border-primary/30">
-                    <AvatarImage src={hero.imgSrc} alt={hero.heroName} />
+                    <AvatarImage src={hero.img_src} alt={hero.hero_name} />
                     <AvatarFallback className="bg-linear-to-br from-cyan-600 to-cyan-900 text-white text-xs">
-                      {hero.heroName[0]}
+                      {hero.hero_name[0]}
                     </AvatarFallback>
                   </Avatar>
                   <span className="text-[10px] md:text-[11px] text-muted-foreground text-center w-14 truncate">
-                    {hero.heroName}
+                    {hero.hero_name}
                   </span>
                 </div>
               ))}
@@ -65,21 +69,22 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
         </Card>
 
         {/* Blog  */}
-              <Card className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl hover:border-blue-500/30 transition-all duration-300 group overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl group-hover:blur-3xl transition-all" />
+        <Card className="bg-white/5 backdrop-blur-xl border border-white/10 rounded-xl hover:border-blue-500/30 transition-all duration-300 group overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-32 h-32 bg-blue-500/5 rounded-full blur-2xl group-hover:blur-3xl transition-all" />
 
           <CardHeader className="relative z-10">
-          <div className="flex items-start justify-between">
-            <div>
-              <CardTitle className="text-xl md:text-2xl font-bold text-blue-300">وبلاگ MLBB Hub
-</CardTitle>
-              <CardDescription className="text-muted-foreground text-sm mt-2">
-                جدیدترین راهنماها، استراتژی‌ها و تحلیل‌های بازی
-              </CardDescription>
+            <div className="flex items-start justify-between">
+              <div>
+                <CardTitle className="text-xl md:text-2xl font-bold text-blue-300">
+                  وبلاگ MLBB Hub
+                </CardTitle>
+                <CardDescription className="text-muted-foreground text-sm mt-2">
+                  جدیدترین راهنماها، استراتژی‌ها و تحلیل‌های بازی
+                </CardDescription>
+              </div>
+              <Newspaper className="h-6 w-6 text-blue-400 shrink-0" />
             </div>
-            <Newspaper className="h-6 w-6 text-blue-400 shrink-0" />
-          </div>
-        </CardHeader>
+          </CardHeader>
 
           <CardContent className="relative z-10 pb-4">
             <div className="flex items-center gap-4">
@@ -99,9 +104,7 @@ export function FeatureCards({ metaHeros }: { metaHeros: Promise<HeroModel[]> })
           </CardContent>
 
           <CardFooter className="relative z-10 mt-auto">
-             <Button
-            className="w-full h-11 bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-accent-foreground rounded-lg font-semibold transition-all shadow-soft hover:shadow-soft-lg"
-          >
+            <Button className="w-full h-11 bg-linear-to-r from-blue-500 to-blue-600 hover:from-blue-600 hover:to-blue-700 text-accent-foreground rounded-lg font-semibold transition-all shadow-soft hover:shadow-soft-lg">
               <Link href="/blog" className="w-full">
                 دیدن مقالات وبلاگ
               </Link>

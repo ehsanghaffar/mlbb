@@ -3,13 +3,7 @@
 import type React from "react";
 
 import { useState } from "react";
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -19,8 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import type { HeroDetail, CounterHero } from "@/types";
-import { Plus, Swords, Users } from "lucide-react";
+import { Swords, Users } from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -32,11 +25,13 @@ import {
 } from "../ui/item";
 import { Avatar, AvatarImage, AvatarFallback } from "@radix-ui/react-avatar";
 import { Progress } from "../ui/progress";
-import { ProgressIndicator } from "@radix-ui/react-progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import { Hero, Relation, RelationType } from "../../../generated/prisma/client";
 
 interface HeroMatchupsProps {
-  hero: HeroDetail;
+  hero: Hero & {
+    relations: Relation[];
+  };
 }
 
 type Tab = "جزئیات" | "ساختار" | "مقابله";
@@ -50,93 +45,92 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
   const [showAllWeak, setShowAllWeak] = useState(false);
   const [showAllSynergies, setShowAllSynergies] = useState(false);
 
-  // Mock synergy data (in real app, this would come from hero data)
-  const synergies: CounterHero[] = hero.counters.slice(0, 8).map((h) => ({
-    ...h,
-    weighted_score: Math.random() * 3,
-  }));
-
   const displayedCounters = showAllCounters
-    ? hero.counters
-    : hero.counters.slice(0, 3);
+    ? hero.relations.filter((relation) => relation.type === RelationType.counters)
+    : hero.relations.filter((relation) => relation.type === RelationType.counters).slice(0, 3);
   const displayedWeak = showAllWeak
-    ? hero.weakAgainst
-    : hero.weakAgainst.slice(0, 3);
+    ? hero.relations.filter((relation) => relation.type === RelationType.weak_against)
+    : hero.relations.filter((relation) => relation.type === RelationType.weak_against).slice(0, 3);
   const displayedSynergies = showAllSynergies
-    ? synergies
-    : synergies.slice(0, 3);
+    ? hero.relations.filter((relation) => relation.type === RelationType.synergies)
+    : hero.relations.filter((relation) => relation.type === RelationType.synergies).slice(0, 3);
 
   return (
-      <Tabs defaultValue="مقابله" dir="rtl">
-        <TabsList className="rounded-md space-x-3">
-          <TabsTrigger value="مقابله">مقابله</TabsTrigger>
-          <TabsTrigger value="جزئیات">جزئیات</TabsTrigger>
-          <TabsTrigger value="ساختار">ساختار</TabsTrigger>
-        </TabsList>
-        <TabsContent value="مقابله">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-            {/* Counters Column */}
-            <MatchupColumn
-              title="مقابله"
-              icon={<Swords className="h-4 w-4" />}
-              heroes={displayedCounters}
-              type="counter"
-              sortValue={counterSort}
-              onSortChange={setCounterSort}
-              showAll={showAllCounters}
-              onToggleShowAll={() => setShowAllCounters(!showAllCounters)}
-              hasMore={hero.counters.length > 5}
-            />
+    <Tabs defaultValue="مقابله" dir="rtl">
+      <TabsList className="rounded-md space-x-3">
+        <TabsTrigger value="مقابله">مقابله</TabsTrigger>
+        <TabsTrigger value="جزئیات">جزئیات</TabsTrigger>
+        <TabsTrigger value="ساختار">ساختار</TabsTrigger>
+      </TabsList>
+      <TabsContent value="مقابله">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          {/* Counters Column */}
+          <MatchupColumn
+            title="کانترها"
+            icon={<Swords className="h-4 w-4" />}
+            heroes={displayedCounters}
+            type="counter"
+            sortValue={counterSort}
+            onSortChange={setCounterSort}
+            showAll={showAllCounters}
+            onToggleShowAll={() => setShowAllCounters(!showAllCounters)}
+            hasMore={
+              hero.relations.filter((relation) => relation.type === RelationType.counters).length >
+              5
+            }
+          />
 
-            {/* Weak Against Column */}
-            <MatchupColumn
-              title="مقابله به سمت ضعیف"
-              icon={<Swords className="h-4 w-4 rotate-180" />}
-              heroes={displayedWeak}
-              type="weak"
-              sortValue={weakSort}
-              onSortChange={setWeakSort}
-              showAll={showAllWeak}
-              onToggleShowAll={() => setShowAllWeak(!showAllWeak)}
-              hasMore={hero.weakAgainst.length > 5}
-            />
+          {/* Weak Against Column */}
+          <MatchupColumn
+            title="ضعیف در برابر"
+            icon={<Swords className="h-4 w-4 rotate-180" />}
+            heroes={displayedWeak}
+            type="weak"
+            sortValue={weakSort}
+            onSortChange={setWeakSort}
+            showAll={showAllWeak}
+            onToggleShowAll={() => setShowAllWeak(!showAllWeak)}
+            hasMore={
+              hero.relations.filter((relation) => relation.type === RelationType.weak_against)
+                .length > 5
+            }
+          />
 
-            {/* Synergies Column */}
-            <MatchupColumn
-              title="همکاری"
-              icon={<Users className="h-4 w-4" />}
-              heroes={displayedSynergies}
-              type="synergy"
-              sortValue={synergySort}
-              onSortChange={setSynergySort}
-              showAll={showAllSynergies}
-              onToggleShowAll={() => setShowAllSynergies(!showAllSynergies)}
-              hasMore={synergies.length > 5}
-            />
-          </div>
-        </TabsContent>
-        <TabsContent value="جزئیات">
-          <Card className="bg-charcoal/80 border-white/10 p-8">
-            <p className="text-center text-muted-foreground">
-              جزئیات هیرو به زودی...
-            </p>
-          </Card>
-        </TabsContent>
-        <TabsContent value="ساختار">
-          <Card className="bg-charcoal/80 border-white/10 p-8">
-            <p className="text-center text-muted-foreground">
-              ساختار هیرو به زودی...
-            </p>
-          </Card>
-        </TabsContent>
-      </Tabs>
+          {/* Synergies Column */}
+          <MatchupColumn
+            title="هم‌افزایی‌ها"
+            icon={<Users className="h-4 w-4" />}
+            heroes={displayedSynergies}
+            type="synergy"
+            sortValue={synergySort}
+            onSortChange={setSynergySort}
+            showAll={showAllSynergies}
+            onToggleShowAll={() => setShowAllSynergies(!showAllSynergies)}
+            hasMore={
+              hero.relations.filter((relation) => relation.type === RelationType.synergies).length >
+              5
+            }
+          />
+        </div>
+      </TabsContent>
+      <TabsContent value="جزئیات">
+        <Card className="bg-charcoal/80 border-white/10 p-8">
+          <p className="text-center text-muted-foreground">جزئیات هیرو به زودی...</p>
+        </Card>
+      </TabsContent>
+      <TabsContent value="ساختار">
+        <Card className="bg-charcoal/80 border-white/10 p-8">
+          <p className="text-center text-muted-foreground">ساختار هیرو به زودی...</p>
+        </Card>
+      </TabsContent>
+    </Tabs>
   );
 }
 
 interface MatchupColumnProps {
   title: string;
   icon: React.ReactNode;
-  heroes: CounterHero[];
+  heroes: Relation[];
   type: "counter" | "weak" | "synergy";
   sortValue: string;
   onSortChange: (value: string) => void;
@@ -156,6 +150,8 @@ function MatchupColumn({
   onToggleShowAll,
   hasMore,
 }: MatchupColumnProps) {
+  console.log(heroes);
+
   const getTypeColors = () => {
     switch (type) {
       case "counter":
@@ -229,9 +225,7 @@ function MatchupColumn({
             <div className={cn("p-1.5 rounded", colors.iconBg)}>
               <div className={colors.iconColor}>{icon}</div>
             </div>
-            <CardTitle className="text-base font-bold text-foreground">
-              {title}
-            </CardTitle>
+            <CardTitle className="text-base font-bold text-foreground">{title}</CardTitle>
           </div>
           <Select dir="rtl" value={sortValue} onValueChange={onSortChange}>
             <SelectTrigger className="w-[140px] h-8 text-xs bg-background/50 border-white/10">
@@ -267,7 +261,7 @@ function MatchupColumn({
                   src={hero.img_src || "/placeholder.svg"}
                   className="rounded-full object-cover border border-white/20"
                 />
-                <AvatarFallback>{hero.hero_name[0]}</AvatarFallback>
+                <AvatarFallback>{hero.hero_name.charAt(0)}</AvatarFallback>
               </Avatar>
             </ItemMedia>
             <ItemContent>
@@ -278,14 +272,14 @@ function MatchupColumn({
               <div
                 className={cn(
                   "px-1.5 py-0.5 rounded text-[10px] font-bold text-white",
-                  colors.tierBg(hero.tier)
+                  colors.tierBg(hero.tier as string)
                 )}
               >
                 {hero.tier}
               </div>
             </ItemActions>
             <ItemFooter>
-              <Progress value={(hero.weighted_score / 10) * 100} />
+              <Progress value={(hero.weighted_score! / 10) * 100} />
             </ItemFooter>
           </Item>
         ))}
