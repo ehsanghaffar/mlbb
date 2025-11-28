@@ -3,10 +3,10 @@ export interface HeroDto {
   hero_name: string;
   channel_id: number;
   img_src: string;
-  role: Role[];
-  lane: Lane[];
-  speciality: Speciality[];
-  tier: Tier;
+  role: string[];
+  lane: string[];
+  speciality: string[];
+  tier: string;
   previous_tier: Tier;
   score: number;
   statistics: HeroStatisticDto[];
@@ -15,11 +15,29 @@ export interface HeroDto {
   synergies: HeroCounterDto[];
   skills: HeroSkillDto[];
 }
+export interface RoleDto {
+  id: number;
+  role: Role;
+  heroId: number;
+}
 
+export interface LaneDto {
+  id: number;
+  lane: Lane;
+  heroId: number;
+}
+
+export type PartialHeroDto = Partial<HeroDto>;
+export type PartialHeroDtoHeroDto = Omit<HeroDto, 'role' | 'lane' | 'speciality' | 'tier'> & {
+  role: Role[];
+  lane: Lane[];
+  speciality: Speciality[];
+  tier: Tier;
+};
 export interface HeroCounterDto {
   type?: CounterType;
   id: number;
-  hero_name: string;
+  hero_name?: string;
   img_src: string;
   role: Role[];
   lane: Lane[];
@@ -75,6 +93,7 @@ export enum Tier {
 export enum CounterType {
   Counters = "counters",
   WeakAgainst = "weak_against",
+  Synergies = "synergies",
 }
 
 export interface HeroSkillDto {

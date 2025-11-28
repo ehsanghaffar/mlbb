@@ -1,10 +1,10 @@
-import type { HeroDetail } from "@/types";
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { Button } from "../ui/button";
+import { Hero } from "../../../generated/prisma/client";
 
 interface HeroHeaderProps {
-  hero: HeroDetail;
+  hero: Hero;
 }
 
 export function HeroHeader({ hero }: HeroHeaderProps) {
@@ -12,7 +12,9 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
     <div className="relative overflow-hidden rounded-xl bg-charcoal/80 border border-white/10 p-6 shadow-soft backdrop-blur-sm">
       <Button asChild variant="customsecondary" className="absolute top-6 left-6 w-fit shadow-md">
         <Link href="/hero-tier">
-          <span className="text-sm text-primary hover:text-primary/80 transition-colors">لیست هیروها</span>
+          <span className="text-sm text-primary hover:text-primary/80 transition-colors">
+            لیست هیروها
+          </span>
           <ArrowLeft className="h-4 w-4 mr-1" />
         </Link>
       </Button>
@@ -21,7 +23,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
           <div className="absolute -inset-1 bg-linear-to-br from-cyan-500/30 via-blue-500/30 to-purple-600/30 rounded-full opacity-60 blur-lg" />
           <img
             src={hero.img_src || "/placeholder.svg"}
-            alt={hero.hero_name}
+            alt={hero.hero_name || "Hero Image"}
             className="relative h-32 w-32 md:h-40 md:w-40 rounded-full border-2 border-white/20 object-cover shadow-2xl"
           />
           <div
@@ -62,28 +64,16 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
               <div className="space-y-2 text-sm">
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-medium min-w-[80px]">
-                    نقش‌ها:
-                  </span>
-                  <span className="text-foreground">
-                    {hero.role?.join(", ")}
-                  </span>
+                  <span className="text-primary font-medium min-w-20">نقش‌ها:</span>
+                  <span className="text-foreground">{hero.role?.toString()}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-medium min-w-[80px]">
-                    مسیر‌ها:
-                  </span>
-                  <span className="text-foreground">
-                    {hero.lane?.join(", ")}
-                  </span>
+                  <span className="text-primary font-medium min-w-20">مسیر‌ها:</span>
+                  <span className="text-foreground">{hero.lane?.toString()}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-primary font-medium min-w-[80px]">
-                    ویژگی‌ها:
-                  </span>
-                  <span className="text-foreground">
-                    {hero.speciality?.join(", ")}
-                  </span>
+                  <span className="text-primary font-medium min-w-20">ویژگی‌ها:</span>
+                  <span className="text-foreground">{hero.speciality?.toString()}</span>
                 </div>
               </div>
             </div>
