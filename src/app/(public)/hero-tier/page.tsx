@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
 import Link from "next/link";
 import { Hero } from "../../../../generated/prisma/client";
+import { ArrowLeft, Home } from "lucide-react";
 
 const roleIcons: Record<string, string> = {
   Tank: "/role-icons/Tank_Icon.webp",
@@ -135,14 +136,26 @@ export default function HeroTierPage() {
     <main className="flex-1">
       <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-10 md:py-12 space-y-8 md:space-y-10">
         {/* Title Section */}
-        <div className="space-y-2">
-          <h1 className="font-bold text-teal glow-text-primary text-2xl md:text-3xl lg:text-4xl">
-            {"فهرست رده‌بندی هیروها"}
-          </h1>
-          <p className="text-silver/80 text-sm md:text-base max-w-2xl">
-            این صفحه فهرستی از هیروها را بر اساس رتبه‌بندی فعلی آن‌ها نمایش می‌دهد. می‌توانید هیروها
-            را بر اساس نقش و لاین فیلتر کنید تا انتخاب‌های مناسب‌تری پیدا کنید.
-          </p>
+        <div className="flex flex-row items-start justify-between gap-4 mb-6">
+          <div className="flex-1 space-y-2">
+            <h1 className="font-bold text-teal glow-text-primary text-xl md:text-4xl lg:text-4xl">
+              رده بندی هیروها
+            </h1>
+            <p className="text-silver/80 text-xs md:text-base max-w-2xl">
+              این صفحه فهرستی از هیروها را بر اساس رتبه‌بندی فعلی آن‌ها نمایش می‌دهد. می‌توانید
+              هیروها را بر اساس نقش و لاین فیلتر کنید تا انتخاب‌های مناسب‌تری پیدا کنید.
+            </p>
+          </div>
+          <div>
+            <Button variant="customsecondary" className="" asChild>
+              <Link href="/">
+                <span  className="flex items-center gap-2">
+                  بازگشت به خانه
+                </span>
+                <ArrowLeft className="size-4" />
+              </Link>
+            </Button>
+          </div>
         </div>
         <div className="flex flex-col lg:flex-row space-y-3 lg:space-y-0 lg:space-x-4 mb-4">
           <div className="relative border border-gray-700 rounded-lg bg-charcoal/30">

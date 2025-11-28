@@ -7,7 +7,7 @@ export function Footer() {
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
           <div>
-            <h3 className="font-black text-cyan-400 mb-3">درباره</h3>
+            <h3 className="font-black text-cyan-400 mb-3">درباره MLBB Hub</h3>
             <p className="text-sm text-silver/60">
               MLBB Hub یک منبع جامع برای بازیکنان Mobile Legends: Bang Bang است که اطلاعات، راهنماها و اخبار به‌روز را ارائه می‌دهد.
             </p>

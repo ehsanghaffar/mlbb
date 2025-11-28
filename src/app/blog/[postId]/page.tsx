@@ -202,7 +202,7 @@ export default async function BlogPostPage({ params }: { params: { postId: strin
             {/* Newsletter Signup */}
             <Card className="border-white/10 bg-linear-to-br from-charcoal to-charcoal shadow-soft">
               <CardContent className="p-6">
-                <h3 className="font-bold text-foreground mb-3">نوشته‌های جدید</h3>
+                <h4 className="font-bold text-foreground mb-3">نوشته‌های جدید</h4>
                 <p className="text-xs text-muted-foreground mb-4">
                   درآگاه‌تر بمانید و جدیدترین راهنماها را اول دریافت کنید.
                 </p>
