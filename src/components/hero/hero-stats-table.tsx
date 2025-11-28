@@ -3,7 +3,13 @@
 import type React from "react";
 
 import { useState } from "react";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -46,14 +52,26 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
   const [showAllSynergies, setShowAllSynergies] = useState(false);
 
   const displayedCounters = showAllCounters
-    ? hero.relations.filter((relation) => relation.type === RelationType.counters)
-    : hero.relations.filter((relation) => relation.type === RelationType.counters).slice(0, 3);
+    ? hero.relations.filter(
+        (relation) => relation.type === RelationType.counters
+      )
+    : hero.relations
+        .filter((relation) => relation.type === RelationType.counters)
+        .slice(0, 3);
   const displayedWeak = showAllWeak
-    ? hero.relations.filter((relation) => relation.type === RelationType.weak_against)
-    : hero.relations.filter((relation) => relation.type === RelationType.weak_against).slice(0, 3);
+    ? hero.relations.filter(
+        (relation) => relation.type === RelationType.weak_against
+      )
+    : hero.relations
+        .filter((relation) => relation.type === RelationType.weak_against)
+        .slice(0, 3);
   const displayedSynergies = showAllSynergies
-    ? hero.relations.filter((relation) => relation.type === RelationType.synergies)
-    : hero.relations.filter((relation) => relation.type === RelationType.synergies).slice(0, 3);
+    ? hero.relations.filter(
+        (relation) => relation.type === RelationType.synergies
+      )
+    : hero.relations
+        .filter((relation) => relation.type === RelationType.synergies)
+        .slice(0, 3);
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
@@ -75,8 +93,9 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
             showAll={showAllCounters}
             onToggleShowAll={() => setShowAllCounters(!showAllCounters)}
             hasMore={
-              hero.relations.filter((relation) => relation.type === RelationType.counters).length >
-              5
+              hero.relations.filter(
+                (relation) => relation.type === RelationType.counters
+              ).length > 5
             }
           />
 
@@ -91,8 +110,9 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
             showAll={showAllWeak}
             onToggleShowAll={() => setShowAllWeak(!showAllWeak)}
             hasMore={
-              hero.relations.filter((relation) => relation.type === RelationType.weak_against)
-                .length > 5
+              hero.relations.filter(
+                (relation) => relation.type === RelationType.weak_against
+              ).length > 5
             }
           />
 
@@ -107,20 +127,25 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
             showAll={showAllSynergies}
             onToggleShowAll={() => setShowAllSynergies(!showAllSynergies)}
             hasMore={
-              hero.relations.filter((relation) => relation.type === RelationType.synergies).length >
-              5
+              hero.relations.filter(
+                (relation) => relation.type === RelationType.synergies
+              ).length > 5
             }
           />
         </div>
       </TabsContent>
       <TabsContent value="جزئیات">
         <Card className="bg-charcoal/80 border-white/10 p-8">
-          <p className="text-center text-muted-foreground">جزئیات هیرو به زودی...</p>
+          <p className="text-center text-muted-foreground">
+            جزئیات هیرو به زودی...
+          </p>
         </Card>
       </TabsContent>
       <TabsContent value="ساختار">
         <Card className="bg-charcoal/80 border-white/10 p-8">
-          <p className="text-center text-muted-foreground">ساختار هیرو به زودی...</p>
+          <p className="text-center text-muted-foreground">
+            ساختار هیرو به زودی...
+          </p>
         </Card>
       </TabsContent>
     </Tabs>
@@ -150,8 +175,6 @@ function MatchupColumn({
   onToggleShowAll,
   hasMore,
 }: MatchupColumnProps) {
-  console.log(heroes);
-
   const getTypeColors = () => {
     switch (type) {
       case "counter":
@@ -225,7 +248,9 @@ function MatchupColumn({
             <div className={cn("p-1.5 rounded", colors.iconBg)}>
               <div className={colors.iconColor}>{icon}</div>
             </div>
-            <CardTitle className="text-base font-bold text-foreground">{title}</CardTitle>
+            <CardTitle className="text-base font-bold text-foreground">
+              {title}
+            </CardTitle>
           </div>
           <Select dir="rtl" value={sortValue} onValueChange={onSortChange}>
             <SelectTrigger className="w-[140px] h-8 text-xs bg-background/50 border-white/10">
