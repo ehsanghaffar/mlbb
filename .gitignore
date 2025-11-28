@@ -50,3 +50,4 @@ generated
 .env.local
 .env.development.local
 .localdata
+prisma/data

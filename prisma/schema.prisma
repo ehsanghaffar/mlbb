@@ -12,18 +12,70 @@ datasource db {
 }
 
 model Hero {
-  id            Int      @id @default(autoincrement())
-  heroId        Int      @unique @map("hero_id")
-  heroName      String   @map("hero_name")
-  imgSrc        String   @map("img_src")
-  role          String   // Stored as JSON string
-  lane          String   // Stored as JSON string
-  speciality    String   // Stored as JSON string
+  id            Int          @id
+  hero_name     String
+  channel_id    Int
+  img_src       String
   tier          String
-  previousTier  String   @map("previous_tier")
+  previous_tier String?
   score         Float
-  createdAt     DateTime @default(now()) @map("created_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
 
-  @@map("heroes")
+  role          Json
+  lane          Json
+  speciality    Json
+
+  statistics    Statistic[]
+  relations     Relation[]   @relation("HeroRelations")
+  skills        Skill[]
+}
+
+model Statistic {
+  id             Int       @id @default(autoincrement())
+  hero_id        Int
+  pick_rate      Float
+  win_rate       Float
+  ban_rate       Float
+  rank_name      String
+  rank_id        Int
+  timeframe_name String
+  timeframe_id   Int
+  created_at     DateTime
+
+  hero           Hero      @relation(fields: [hero_id], references: [id])
+}
+
+model Relation {
+  id              Int       @id @default(autoincrement())
+  hero_id         Int
+  related_hero_id Int
+  type            RelationType
+  tier            String
+  weighted_score  Float
+  hero_name       String
+  img_src         String
+  role            Json
+  lane            Json
+  speciality      Json
+
+  hero            Hero      @relation("HeroRelations", fields: [hero_id], references: [id])
+}
+
+enum RelationType {
+  counters
+  weak_against
+  synergies
+}
+
+model Skill {
+  id                Int      @id @default(autoincrement())
+  hero_id           Int
+  skill_key         String
+  skill_name        String
+  skill_type        String?
+  skill_description String
+  skill_image_path  String
+  skill_scaling     Json?
+  skill_effects     Json?
+
+  hero              Hero     @relation(fields: [hero_id], references: [id])
 }
