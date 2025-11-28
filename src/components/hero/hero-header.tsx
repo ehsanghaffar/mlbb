@@ -12,7 +12,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
     <div className="relative overflow-hidden rounded-xl bg-charcoal/80 border border-white/10 p-6 shadow-soft backdrop-blur-sm">
       <Button
         asChild
-        className="absolute bottom-auto top-4 left-4 bg-background/10 shadow-xs hover:bg-background/40 "
+        className="absolute bottom-auto top-4 left-4 sm:w-auto rounded-lg border border-white/15 bg-background/40 px-5 py-2.5 text-foreground/90 shadow-xs hover:border-primary/40 hover:bg-white/5 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background"
       >
         <Link href="/hero-tier">
           <span className="text-sm text-white font-semibold text-shadow-neutral-900 text-shadow-xs">

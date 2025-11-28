@@ -79,9 +79,9 @@ export default function BlogPage() {
       <div className="max-w-6xl mx-auto px-4 lg:px-8">
         {/* Header Section */}
         <div className="mb-12">
-          <h1 className="text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
+          <h2 className="text-4xl lg:text-5xl font-bold text-foreground mb-4 text-balance">
             وبلاگ MLBB Hub
-          </h1>
+          </h2>
           <p className="text-lg text-muted-foreground mb-8 text-pretty">
             جدیدترین راهنماها، استراتژی‌ها و تحلیل‌های بازی Mobile Legends: Bang Bang
           </p>

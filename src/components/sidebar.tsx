@@ -117,9 +117,9 @@ export function Sidebar() {
             <nav className="space-y-6">
               {navigation.map((section) => (
                 <div key={section.title}>
-                  <h3 className="px-3 text-xs font-semibold text-muted-foreground/50 uppercase tracking-widest mb-2">
+                  <h2 className="px-3 text-xs font-semibold text-muted-foreground/50 uppercase tracking-widest mb-2">
                     {section.title}
-                  </h3>
+                  </h2>
                   <div className="space-y-1">
                     {section.items.map((item) => (
                       <Link
