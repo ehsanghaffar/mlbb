@@ -6,6 +6,7 @@ import { Sidebar } from "@/components/sidebar";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/sonner";
+import { Analytics } from "@vercel/analytics/next"
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -102,6 +103,7 @@ export default function RootLayout({
           </div>
         </div>
         <Toaster />
+        <Analytics />
       </body>
     </html>
   );
