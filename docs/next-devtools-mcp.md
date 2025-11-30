@@ -1,21 +1,20 @@
-**Next-DevTools MCP**
+# Next DevTools MCP — Project Guide
 
-- **Purpose:**: Short guide for enabling and using the Next.js DevTools Model Context Protocol (MCP) server (`next-devtools-mcp`) in this repository.
-- **Location:**: `docs/next-devtools-mcp.md`
-- **Upstream references:**: https://nextjs.org/docs/app/guides/mcp and https://github.com/vercel/next-devtools-mcp
+This document explains how to enable and use the Next.js DevTools MCP server (next-devtools-mcp) with this repository (`mlbb-hub`). It collects the most relevant steps from the official Next.js MCP guide and the `next-devtools-mcp` repository, and shows how the MCP server is already configured for this project.
 
-**Overview:**
+**Why use it**
+- Allows MCP-compatible coding agents to access runtime diagnostics, routes, server actions, and logs for faster, context-aware development.
+- Provides development automation tools: Next.js 16 upgrades, Cache Components guidance, and Playwright-based checks.
 
-`next-devtools-mcp` is a lightweight MCP server that bridges coding agents (MCP clients) to a Next.js development server. It enables agents to query runtime diagnostics, routes, build/runtime errors, server actions, and to run higher-level automation helpers (e.g., migration codemods and Playwright-based browser checks).
+**File:** `docs/next-devtools-mcp.md`
 
-This document summarizes how to enable and use the MCP server locally and includes a short list of recent repository commits to help context-aware agents reference recent changes.
+---
 
-**Quick Start**
+## Quick summary for this repo
+- This project already includes an MCP configuration at the repository root: `.mcp.json`.
+- The default configuration runs the published `next-devtools-mcp` package via `npx`.
 
-- Requirements: Next.js 16+ is recommended for full runtime features. Node.js v20.x or later is recommended for `next-devtools-mcp` development.
-- Add the MCP server to your MCP client configuration (example below) so agents can start it automatically.
-
-Example `.mcp.json` config (root of repo):
+Example (this repo's `.mcp.json`):
 
 ```json
 {
@@ -28,49 +27,56 @@ Example `.mcp.json` config (root of repo):
 }
 ```
 
-How to use:
-- Start your Next.js dev server (for this repo):
+This configuration instructs your MCP client (or compatible coding agent environment) to run `next-devtools-mcp` automatically.
+
+---
+
+## Quick start (developer)
+1. Ensure Node.js (recommended v20.x or newer) and your package manager are installed.
+2. Start the Next.js dev server in this repo:
 
 ```bash
+# from repository root
 npm run dev
+# or if you prefer pnpm
+pnpm dev
 ```
 
-- Ensure your MCP client is configured to start `next-devtools-mcp` (see `.mcp.json` example). Once both the dev server and MCP server are running, coding agents can discover the Next.js server and use the available tools.
+3. Start the MCP server (if your tooling doesn't auto-run `.mcp.json`). The `.mcp.json` config will usually be picked up by your MCP client, but you can run it manually:
 
-**Primary MCP tools provided**
+```bash
+npx -y next-devtools-mcp@latest
+```
 
-- `init` — Initialize Next.js DevTools MCP context for agents (recommended to call at the start of a session).
-- `nextjs_docs` — Search or fetch official Next.js docs programmatically.
-- `nextjs_index` — Discover running Next.js dev servers and available runtime tools.
-- `nextjs_call` — Execute a specific runtime tool against a given server (port + tool name).
-- `get_errors` — Retrieve build/runtime/type errors currently visible in dev server.
-- `get_logs` — Get the path to development logs (terminal/browser console output).
-- `get_page_metadata` — Query metadata about pages and routes.
-- `get_server_action_by_id` — Locate Server Actions by ID.
-- `browser_eval` — Run Playwright-based browser checks and capture console messages/screenshots.
-- `upgrade_nextjs_16` — Assist migrating older Next.js apps to Next.js 16 with codemods.
-- `enable_cache_components` — Helpers for enabling & configuring Cache Components.
+4. Use your MCP-compatible coding agent or the provided MCP tools. Example agent prompts:
+- `Next Devtools, show me the structure of my routes`
+- `Next Devtools, what errors are in my Next.js application?`
+- `Next Devtools, show me server actions and where they are defined`
 
-Refer to upstream docs for full details and examples: https://nextjs.org/docs/app/guides/mcp and https://github.com/vercel/next-devtools-mcp
+---
 
-**Privacy & Telemetry (notes)**
+## How it works (short)
+- Next.js 16+ exposes a built-in MCP endpoint at `/_next/mcp` on the dev server.
+- `next-devtools-mcp` discovers running Next.js dev servers, connects to their MCP endpoints, and provides a set of tools that coding agents can call (e.g., `nextjs_index`, `nextjs_call`, `nextjs_docs`, `browser_eval`).
+- Agents use `nextjs_index` to discover servers and `nextjs_call` to execute specific tools against a running server.
 
-- `next-devtools-mcp` collects anonymous telemetry about tool usage and errors. It does not collect your project file contents, secrets, or API keys.
-- To opt-out locally set the environment variable: `export NEXT_TELEMETRY_DISABLED=1`.
+---
 
-**Troubleshooting**
+## Tools and capabilities available to agents
+- `get_project_metadata` — project path and dev server URL
+- `get_errors` — build and runtime errors with source-mapped traces
+- `get_page_metadata` — routes, pages, and components contributing to a page
+- `get_logs` — path to development log file (contains browser console + server output)
+- `get_server_action_by_id` — find Server Action source locations
+- `nextjs_docs` — search or fetch Next.js docs via MCP-backed docs index
+- `browser_eval` — run Playwright-based checks for page verification
+- `upgrade_nextjs_16` & `enable_cache_components` — automation helpers
 
-- If the MCP server does not connect:
-  - Verify the Next.js dev server is running (`npm run dev`).
-  - Restart the dev server after adding MCP config.
-  - For Next.js <16, use `upgrade_nextjs_16` tool or follow the Next.js upgrade docs.
-- If you see module-not-found errors for the MCP server, clear the npx cache and restart the MCP client so it re-installs a fresh copy of `next-devtools-mcp`.
+---
 
-**Local development of `next-devtools-mcp`**
-
-1. Clone `vercel/next-devtools-mcp` locally.
-2. `pnpm install && pnpm build`
-3. Configure your MCP client to use the local server binary, for example:
+## Repo-specific notes
+- The presence of `.mcp.json` at the repo root means many MCP clients will auto-launch `next-devtools-mcp` when the agent starts in this project.
+- If you want to use a local clone of `next-devtools-mcp` for development, change the `.mcp.json` entry to point to the local `dist/index.js` (see the upstream README):
 
 ```json
 {
@@ -83,30 +89,44 @@ Refer to upstream docs for full details and examples: https://nextjs.org/docs/ap
 }
 ```
 
-**Examples of agent prompts**
-
-- "Next Devtools, what errors are in my Next.js application?"
-- "Next Devtools, show me the structure of my routes"
-- "Next Devtools, what's in the development server logs?"
-
-**Recent commits (most recent 5)**
-
-- [837f6a2] chore: commit staged changes (assistant) — 2025-11-30 — https://github.com/ehsanghaffar/mlbb-hub/commit/837f6a286c459c84779232c7a9c0ef0d99b69a21
-- [70ce1ea] Update metadata and remove unused components — 2025-11-28 — https://github.com/ehsanghaffar/mlbb-hub/commit/70ce1eac44245a51b0f6359af9fbd3088d6bbbcc
-- [500f760] Update hero section titles and add navigation button — 2025-11-28 — https://github.com/ehsanghaffar/mlbb-hub/commit/500f76099306f0427ca1f53e3566a030c5988e81
-- [703231f] Add heroes layout and update styles and components — 2025-11-28 — https://github.com/ehsanghaffar/mlbb-hub/commit/703231fa6b7aba67ad0d3433e6088b4ad263fd80
-- [fec94a7] Remove hero API routes and related logic — 2025-11-28 — https://github.com/ehsanghaffar/mlbb-hub/commit/fec94a7502bbaba56844f0450b05f9e15696ef9f
-
-**Links & references**
-
-- Next.js MCP guide: https://nextjs.org/docs/app/guides/mcp
-- Next DevTools MCP repo: https://github.com/vercel/next-devtools-mcp
-- Package: https://www.npmjs.com/package/next-devtools-mcp
+Replace `/absolute/path/to/next-devtools-mcp` with the path to your local clone.
 
 ---
 
-If you want, I can:
+## Troubleshooting
+- "No server info found":
+  - Ensure the Next.js dev server is running (`npm run dev`).
+  - Restart `next-devtools-mcp` if it was started before the dev server.
+  - Confirm the dev server is on the expected port (default 3000) and accessible.
+- Module not found during `next-devtools-mcp` runs:
+  - Clear the `npx` cache and re-run the MCP server.
+  - For local development, ensure you built `next-devtools-mcp` (`pnpm build`) and pointed `.mcp.json` correctly.
 
-- Add the `.mcp.json` sample to this repository (create file at repo root).
-- Auto-start `next-devtools-mcp` in your developer environment (instructions or helper script).
-- Commit and push this file now.
+---
+
+## Privacy & telemetry
+By default `next-devtools-mcp` may collect anonymous telemetry to help improve the tool. To opt out locally:
+
+```bash
+export NEXT_TELEMETRY_DISABLED=1
+# add to ~/.zshrc or ~/.bashrc to make it permanent
+```
+
+You can also remove local telemetry data at `~/.next-devtools-mcp/`.
+
+---
+
+## Useful links
+- Next.js MCP guide: https://nextjs.org/docs/app/guides/mcp
+- next-devtools-mcp repo: https://github.com/vercel/next-devtools-mcp
+- npm package: https://www.npmjs.com/package/next-devtools-mcp
+
+---
+
+## Next steps (optional)
+- Commit this file to the repo (`docs/next-devtools-mcp.md`).
+- If you want I can open a small PR with the new doc and/or commit & push it for you.
+
+---
+
+If you'd like, I can now commit and push this file to the `main` branch, or open a pull request instead. Which would you prefer?
