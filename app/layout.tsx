@@ -41,7 +41,8 @@ export const metadata: Metadata = {
       "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     url: "https://mlbbhub.ir",
     siteName: "MLBB Hub"
-  }
+  },
+    generator: 'v0.app'
 };
 
 export default function RootLayout({
