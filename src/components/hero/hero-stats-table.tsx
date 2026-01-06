@@ -45,12 +45,12 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
-      <TabsList className="w-full gap-2 rounded-xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-sm">
+      <TabsList className="w-full h-12 gap-2 rounded-xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-sm">
         <TabsTrigger
           value="مقابله"
           className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-cyan-500/10 data-[state=active]:text-cyan-400 data-[state=active]:border data-[state=active]:border-cyan-500/30 hover:bg-white/5"
         >
-          <Swords className="me-2 h-4 w-4" />
+          <Swords className="me-2 size-4" />
           مقابله
         </TabsTrigger>
         <TabsTrigger
@@ -71,7 +71,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           {/* Counters Column */}
           <MatchupColumn
             title="کانترها"
-            icon={<Swords className="h-4 w-4" />}
+            icon={<Swords className="size-4" />}
             heroes={hero.counters}
             type="counter"
             sortValue={counterSort}
@@ -84,7 +84,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           {/* Weak Against Column */}
           <MatchupColumn
             title="ضعیف در برابر"
-            icon={<Swords className="h-4 w-4 rotate-180" />}
+            icon={<Swords className="size-4 rotate-180" />}
             heroes={hero.weakAgainst}
             type="weak"
             sortValue={weakSort}
@@ -97,7 +97,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           {/* Synergies Column */}
           <MatchupColumn
             title="هم‌افزایی‌ها"
-            icon={<Users className="h-4 w-4" />}
+            icon={<Users className="size-4" />}
             heroes={hero.synergies}
             type="synergy"
             sortValue={synergySort}
