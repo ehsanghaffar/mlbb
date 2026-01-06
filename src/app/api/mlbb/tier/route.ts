@@ -4,9 +4,10 @@ import { NextResponse } from 'next/server';
 
 
 const  MLBB_IO_API = process.env.MLBB_IO_API;
+const MLBB_X_CLIENT_SECRET = process.env.MLBB_X_CLIENT_SECRET;
 const headers = {
   'Content-Type': 'application/json',
-  'X-Client-Secret': '259009191be734535393edc59e865dce'
+  'X-Client-Secret': MLBB_X_CLIENT_SECRET || '',
 }
 export async function GET() {
   try {
