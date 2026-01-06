@@ -5,7 +5,7 @@ import { Home, Search } from "lucide-react";
 export default function NotFound() {
   return (
     <main className="flex-1">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-12">
+      <div className="max-w-350 mx-auto px-4 lg:px-8 py-12">
         <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8">
           {/* 404 Visual */}
           <div className="relative">
