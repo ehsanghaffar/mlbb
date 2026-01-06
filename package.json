@@ -1,7 +1,7 @@
 {
   "name": "mlbbhub",
   "description": "MLBB Hub is a comprehensive web application designed to enhance the gaming experience for Mobile Legends: Bang Bang players. It offers a variety of features including hero guides, build recommendations, and real-time updates on game events. The platform aims to provide players with the tools and information they need to improve their gameplay and stay informed about the latest developments in the Mobile Legends community.",
-  "version": "0.1.0",
+  "version": "0.0.1",
   "private": true,
   "author": {
     "email": "ghafari.5000@gmail.com",
