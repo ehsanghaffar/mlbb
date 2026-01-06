@@ -45,12 +45,28 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
-      <TabsList className="rounded-md space-x-3">
-        <TabsTrigger value="مقابله">مقابله</TabsTrigger>
-        <TabsTrigger value="جزئیات">جزئیات</TabsTrigger>
-        <TabsTrigger value="ساختار">ساختار</TabsTrigger>
+      <TabsList className="w-full gap-2 rounded-xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-sm">
+        <TabsTrigger
+          value="مقابله"
+          className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-cyan-500/10 data-[state=active]:text-cyan-400 data-[state=active]:border data-[state=active]:border-cyan-500/30 hover:bg-white/5"
+        >
+          <Swords className="me-2 h-4 w-4" />
+          مقابله
+        </TabsTrigger>
+        <TabsTrigger
+          value="جزئیات"
+          className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-purple-500/10 data-[state=active]:text-purple-400 data-[state=active]:border data-[state=active]:border-purple-500/30 hover:bg-white/5"
+        >
+          جزئیات
+        </TabsTrigger>
+        <TabsTrigger
+          value="ساختار"
+          className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-amber-500/10 data-[state=active]:text-amber-400 data-[state=active]:border data-[state=active]:border-amber-500/30 hover:bg-white/5"
+        >
+          ساختار
+        </TabsTrigger>
       </TabsList>
-      <TabsContent value="مقابله">
+      <TabsContent value="مقابله" className="mt-6">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* Counters Column */}
           <MatchupColumn
@@ -92,14 +108,26 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           />
         </div>
       </TabsContent>
-      <TabsContent value="جزئیات">
-        <Card className="bg-charcoal/80 border-white/10 p-8">
-          <p className="text-center text-muted-foreground">جزئیات هیرو به زودی...</p>
+      <TabsContent value="جزئیات" className="mt-6">
+        <Card className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+          <div className="flex flex-col items-center justify-center py-8">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-500/10">
+              <span className="text-3xl">📊</span>
+            </div>
+            <p className="text-lg font-medium text-white">جزئیات هیرو</p>
+            <p className="text-center text-muted-foreground">به زودی...</p>
+          </div>
         </Card>
       </TabsContent>
-      <TabsContent value="ساختار">
-        <Card className="bg-charcoal/80 border-white/10 p-8">
-          <p className="text-center text-muted-foreground">ساختار هیرو به زودی...</p>
+      <TabsContent value="ساختار" className="mt-6">
+        <Card className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+          <div className="flex flex-col items-center justify-center py-8">
+            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10">
+              <span className="text-3xl">🛡️</span>
+            </div>
+            <p className="text-lg font-medium text-white">ساختار هیرو</p>
+            <p className="text-center text-muted-foreground">به زودی...</p>
+          </div>
         </Card>
       </TabsContent>
     </Tabs>
@@ -194,28 +222,34 @@ function MatchupColumn({
   const colors = getTypeColors();
 
   return (
-    <Card className="bg-charcoal/80 border-white/10 shadow-soft overflow-hidden p-2 py-6">
+    <Card className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-0 backdrop-blur-sm transition-all duration-300 hover:border-white/20">
+      {/* Background glow */}
+      <div className={cn(
+        "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+        type === "counter" ? "bg-emerald-500/5" : type === "weak" ? "bg-red-500/5" : "bg-purple-500/5"
+      )} />
+
       {/* Header */}
-      <CardHeader>
+      <CardHeader className="relative border-b border-white/10 p-4">
         <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className={cn("p-1.5 rounded", colors.iconBg)}>
+          <div className="flex items-center gap-3">
+            <div className={cn("flex h-10 w-10 items-center justify-center rounded-xl", colors.iconBg)}>
               <div className={colors.iconColor}>{icon}</div>
             </div>
-            <CardTitle className="text-base font-bold text-foreground">{title}</CardTitle>
+            <CardTitle className="text-base font-bold text-white">{title}</CardTitle>
           </div>
           <Select dir="rtl" value={sortValue} onValueChange={onSortChange}>
-            <SelectTrigger className="w-35 h-8 text-xs bg-background/50 border-white/10">
+            <SelectTrigger className="h-9 w-36 rounded-lg border-white/10 bg-white/5 text-xs backdrop-blur-sm hover:bg-white/10">
               <SelectValue placeholder="بر اساس امتیاز" />
             </SelectTrigger>
-            <SelectContent className="bg-charcoal border-white/10">
-              <SelectItem value="score" className="text-silver hover:text-teal">
+            <SelectContent className="rounded-xl border-white/10 bg-slate-900/95 backdrop-blur-xl">
+              <SelectItem value="score" className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10">
                 بر اساس امتیاز
               </SelectItem>
-              <SelectItem value="name" className="text-silver hover:text-teal">
+              <SelectItem value="name" className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10">
                 بر اساس نام
               </SelectItem>
-              <SelectItem value="tier" className="text-silver hover:text-teal">
+              <SelectItem value="tier" className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10">
                 بر اساس سطح
               </SelectItem>
             </SelectContent>
@@ -224,31 +258,31 @@ function MatchupColumn({
       </CardHeader>
 
       {/* Hero List */}
-      <CardContent className="space-y-1 p-1.5">
+      <CardContent className="relative space-y-2 p-3">
         {heroes.map((hero) => (
           <Item
             size="sm"
             key={hero.id}
             variant="outline"
-            className="bg-background/50 hover:bg-background/70"
+            className="rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-white/20 hover:bg-white/10"
           >
             <ItemMedia>
-              <Avatar className="size-14">
+              <Avatar className="size-12">
                 <AvatarImage
                   src={hero.img_src || "/placeholder.svg"}
-                  className="rounded-full object-cover border border-white/20"
+                  className="rounded-lg object-cover border border-white/10"
                 />
-                <AvatarFallback>{hero.hero_name.charAt(0)}</AvatarFallback>
+                <AvatarFallback className="rounded-lg bg-white/10 text-white">{hero.hero_name.charAt(0)}</AvatarFallback>
               </Avatar>
             </ItemMedia>
             <ItemContent>
-              <ItemTitle>{hero.hero_name}</ItemTitle>
-              <ItemDescription>امتیاز: {hero.weighted_score}</ItemDescription>
+              <ItemTitle className="text-white">{hero.hero_name}</ItemTitle>
+              <ItemDescription className="text-white/60">امتیاز: {hero.weighted_score}</ItemDescription>
             </ItemContent>
             <ItemActions>
               <div
                 className={cn(
-                  "px-1.5 py-0.5 rounded text-[10px] font-bold text-white",
+                  "rounded-md px-2 py-1 text-xs font-bold text-white shadow-sm",
                   colors.tierBg(hero.tier as string)
                 )}
               >
@@ -256,7 +290,7 @@ function MatchupColumn({
               </div>
             </ItemActions>
             <ItemFooter>
-              <Progress value={(hero.weighted_score! / 10) * 100} />
+              <Progress value={(hero.weighted_score! / 10) * 100} className="h-1.5" />
             </ItemFooter>
           </Item>
         ))}
@@ -264,10 +298,10 @@ function MatchupColumn({
 
       {/* Show All Button */}
       {hasMore && (
-        <CardFooter>
+        <CardFooter className="border-t border-white/10 p-3">
           <Button
             variant="outline"
-            className="w-full text-primary hover:text-primary/80 hover:bg-primary/10 cursor-pointer"
+            className="w-full rounded-xl border-white/10 bg-white/5 text-white/80 transition-all hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-cyan-400"
             onClick={onToggleShowAll}
           >
             {showAll ? "نمایش کمتر" : "نمایش همه"}

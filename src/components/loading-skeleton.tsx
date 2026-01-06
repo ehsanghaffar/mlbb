@@ -26,13 +26,18 @@ export function LoadingSkeleton({
   if (variant === "page") {
     return (
       <div className={cn("max-w-350 mx-auto px-4 lg:px-8 py-12 space-y-8", className)}>
-        <div className="space-y-2">
-          <Skeleton className="h-10 w-80 bg-charcoal/50" />
-          <Skeleton className="h-5 w-full max-w-2xl bg-charcoal/50" />
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <Skeleton className="h-10 w-10 rounded-xl bg-white/5" />
+            <Skeleton className="h-8 w-48 rounded-lg bg-white/5" />
+          </div>
+          <Skeleton className="h-5 w-full max-w-2xl rounded-lg bg-white/5" />
         </div>
         <div className="space-y-4">
           {Array.from({ length: count }).map((_, i) => (
-            <Skeleton key={i} className="h-32 w-full bg-charcoal/50" />
+            <div key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6">
+              <Skeleton className="h-24 w-full rounded-xl bg-white/5" />
+            </div>
           ))}
         </div>
         {showSpinner && <LoadingSpinner message={message} submessage={submessage} />}
@@ -44,15 +49,17 @@ export function LoadingSkeleton({
     return (
       <div className={cn("grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6", className)}>
         {Array.from({ length: count }).map((_, i) => (
-          <Card key={i} className="bg-charcoal border-white/10 p-6 space-y-2">
-            <Skeleton className="h-6 w-3/4 bg-rich-black/50" />
-            <Skeleton className="h-4 w-full bg-rich-black/50" />
+          <Card key={i} className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+            {/* Shimmer effect */}
+            <div className="pointer-events-none absolute inset-0 -translate-x-full animate-[shimmer_2s_infinite] bg-linear-to-r from-transparent via-white/5 to-transparent" />
+            <Skeleton className="h-6 w-3/4 rounded-lg bg-white/5" />
+            <Skeleton className="mt-2 h-4 w-full rounded-lg bg-white/5" />
             <div className="flex gap-2 pt-4">
               {Array.from({ length: 5 }).map((_, j) => (
-                <Skeleton key={j} className="h-12 w-12 rounded-full bg-rich-black/50" />
+                <Skeleton key={j} className="h-12 w-12 rounded-xl bg-white/5" />
               ))}
             </div>
-            <Skeleton className="h-10 w-full bg-rich-black/50 rounded-lg" />
+            <Skeleton className="mt-4 h-10 w-full rounded-xl bg-white/5" />
           </Card>
         ))}
       </div>
@@ -61,15 +68,16 @@ export function LoadingSkeleton({
 
   if (variant === "list") {
     return (
-      <div className={cn("space-y-4", className)}>
+      <div className={cn("space-y-3", className)}>
         {Array.from({ length: count }).map((_, i) => (
-          <Card key={i} className="bg-charcoal border-white/10 p-4">
+          <Card key={i} className="rounded-xl border border-white/10 bg-white/5 p-4 backdrop-blur-sm">
             <div className="flex items-center gap-4">
-              <Skeleton className="h-16 w-16 rounded-lg bg-rich-black/50" />
+              <Skeleton className="h-14 w-14 rounded-xl bg-white/5" />
               <div className="flex-1 space-y-2">
-                <Skeleton className="h-4 w-3/4 bg-rich-black/50" />
-                <Skeleton className="h-3 w-1/2 bg-rich-black/50" />
+                <Skeleton className="h-4 w-3/4 rounded-lg bg-white/5" />
+                <Skeleton className="h-3 w-1/2 rounded-lg bg-white/5" />
               </div>
+              <Skeleton className="h-8 w-20 rounded-lg bg-white/5" />
             </div>
           </Card>
         ))}
@@ -86,9 +94,9 @@ export function LoadingSkeleton({
         )}
       >
         {Array.from({ length: count }).map((_, i) => (
-          <div key={i} className="space-y-2">
-            <Skeleton className="w-full aspect-square rounded-xl bg-charcoal/50" />
-            <Skeleton className="h-4 w-3/4 mx-auto bg-charcoal/50" />
+          <div key={i} className="group relative overflow-hidden rounded-xl border border-white/10 bg-white/5 p-3">
+            <Skeleton className="aspect-square w-full rounded-lg bg-white/5" />
+            <Skeleton className="mt-2 h-4 w-3/4 mx-auto rounded-lg bg-white/5" />
           </div>
         ))}
       </div>
@@ -106,14 +114,28 @@ function LoadingSpinner({
   submessage: string;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center py-8 space-y-4">
+    <div className="flex flex-col items-center justify-center py-8 space-y-6">
       <div className="relative">
-        <div className="w-16 h-16 border-4 border-charcoal rounded-full animate-spin border-t-teal shadow-lg shadow-teal/20" />
-        <div className="absolute inset-0 w-16 h-16 border-4 border-transparent rounded-full animate-ping border-t-teal/30" />
+        {/* Outer glow ring */}
+        <div className="absolute inset-0 rounded-full bg-cyan-500/20 blur-xl animate-pulse" />
+
+        {/* Spinning ring */}
+        <div className="relative w-16 h-16">
+          <div className="absolute inset-0 rounded-full border-4 border-white/10" />
+          <div className="absolute inset-0 rounded-full border-4 border-transparent border-t-cyan-400 animate-spin" />
+        </div>
+
+        {/* Center icon */}
+        <div className="absolute inset-0 flex items-center justify-center">
+          <div className="h-8 w-8 rounded-lg bg-cyan-500/10 flex items-center justify-center">
+            <span className="text-cyan-400 animate-pulse">✨</span>
+          </div>
+        </div>
       </div>
-      <div className="text-center space-y-2">
-        <p className="text-sm font-medium text-teal animate-pulse">{message}</p>
-        <p className="text-xs text-silver/60">{submessage}</p>
+
+      <div className="text-center space-y-1.5">
+        <p className="text-sm font-medium text-white">{message}</p>
+        <p className="text-xs text-white/50">{submessage}</p>
       </div>
     </div>
   );
@@ -121,22 +143,34 @@ function LoadingSpinner({
 
 function HeroTierLoading() {
   return (
-    <main className="flex-1">
-      <div className="max-w-350 mx-auto px-4 lg:px-8 py-12 space-y-8">
-        {/* Title Section Skeleton */}
-        <div className="space-y-2">
-          <Skeleton className="h-10 w-80 bg-charcoal/50" />
-          <Skeleton className="h-5 w-full max-w-2xl bg-charcoal/50" />
+    <main className="flex-1 relative overflow-hidden">
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden">
+        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-500/5 blur-[150px] animate-pulse" />
+        <div className="absolute right-1/4 bottom-0 h-96 w-96 rounded-full bg-purple-500/5 blur-[150px] animate-pulse" />
+      </div>
+
+      <div className="relative max-w-350 mx-auto px-4 lg:px-8 py-12 space-y-8">
+        {/* Header Skeleton */}
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+          <div className="flex items-center gap-3 mb-4">
+            <Skeleton className="h-12 w-12 rounded-xl bg-white/5" />
+            <Skeleton className="h-8 w-64 rounded-lg bg-white/5" />
+          </div>
+          <Skeleton className="h-5 w-full max-w-xl rounded-lg bg-white/5" />
         </div>
 
         {/* Filter Section Skeleton */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {[1, 2].map((i) => (
-            <Card key={i} className="bg-charcoal border-white/10 p-6">
-              <Skeleton className="h-4 w-32 mb-4 bg-rich-black/50" />
+            <Card key={i} className="rounded-2xl border border-white/10 bg-white/5 p-6 backdrop-blur-sm">
+              <div className="flex items-center gap-3 mb-4">
+                <Skeleton className="h-10 w-10 rounded-xl bg-white/5" />
+                <Skeleton className="h-5 w-32 rounded-lg bg-white/5" />
+              </div>
               <div className="flex flex-wrap gap-2">
                 {[1, 2, 3, 4, 5, 6].map((j) => (
-                  <Skeleton key={j} className="h-8 w-20 rounded-lg bg-rich-black/50" />
+                  <Skeleton key={j} className="h-9 w-24 rounded-xl bg-white/5" />
                 ))}
               </div>
             </Card>
@@ -144,50 +178,31 @@ function HeroTierLoading() {
         </div>
 
         {/* Tier Sections Skeleton */}
-        <div className="space-y-8">
+        <div className="space-y-6">
           {["SS", "S", "A", "B", "C"].map((tier, tierIndex) => (
             <Card
               key={tier}
-              className="bg-charcoal border-white/10 overflow-hidden p-0"
-              style={{
-                animationDelay: `${tierIndex * 100}ms`,
-              }}
+              className="overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-0 backdrop-blur-sm"
+              style={{ animationDelay: `${tierIndex * 100}ms` }}
             >
-              <div className="flex gap-4">
+              <div className="flex flex-col sm:flex-row">
                 {/* Tier Badge Skeleton */}
-                <div className="bg-linear-to-br from-charcoal to-gray-800 flex flex-col items-center justify-center px-8 py-8 min-w-30 text-center relative overflow-hidden">
-                  <div className="absolute inset-0 bg-linear-to-br from-teal/10 to-cyan-accent/5 animate-pulse" />
-                  <div className="relative z-10 space-y-3">
-                    <Skeleton className="h-16 w-16 bg-white/10 rounded" />
-                    <Skeleton className="h-3 w-12 bg-white/10 rounded" />
-                    <Skeleton className="h-2 w-16 bg-white/10 rounded" />
-                  </div>
+                <div className="relative flex flex-row sm:flex-col items-center justify-center gap-2 px-6 py-4 sm:py-8 sm:min-w-28 bg-white/5">
+                  <Skeleton className="h-12 w-12 sm:h-14 sm:w-14 rounded-lg bg-white/10" />
+                  <Skeleton className="h-4 w-16 rounded-lg bg-white/10 sm:mt-2" />
                 </div>
 
                 {/* Hero Grid Skeleton */}
-                <div className="flex-1 p-6">
-                  <div className="flex items-center gap-2 mb-6">
-                    <Skeleton className="w-1 h-6 bg-teal/30 rounded" />
-                    <Skeleton className="h-6 w-64 bg-white/10 rounded" />
+                <div className="flex-1 p-4 md:p-6">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Skeleton className="h-5 w-1 rounded-full bg-white/10" />
+                    <Skeleton className="h-5 w-48 rounded-lg bg-white/5" />
                   </div>
-                  <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-12 lg:grid-cols-12 xl:grid-cols-10 justify-items-stretch gap-3.5 px-px py-0">
+                  <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3">
                     {Array.from({ length: 10 }).map((_, i) => (
-                      <div
-                        key={i}
-                        className="group"
-                        style={{
-                          animationDelay: `${i * 50}ms`,
-                        }}
-                      >
-                        <div className="relative overflow-hidden rounded-xl bg-charcoal/50 border-2 border-white/5 p-2 animate-pulse">
-                          <Skeleton className="w-full aspect-square bg-black/30 rounded-lg" />
-                          <div className="absolute -top-1 -end-1">
-                            <Skeleton className="w-6 h-6 rounded-full bg-gray-900/50" />
-                          </div>
-                          <div className="mt-3 space-y-2">
-                            <Skeleton className="h-4 w-full bg-white/10 rounded" />
-                          </div>
-                        </div>
+                      <div key={i} className="overflow-hidden rounded-xl border border-white/10 bg-white/5 p-2">
+                        <Skeleton className="aspect-square w-full rounded-lg bg-white/5" />
+                        <Skeleton className="mt-2 h-4 w-full rounded-lg bg-white/5" />
                       </div>
                     ))}
                   </div>
