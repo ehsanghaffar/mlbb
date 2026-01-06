@@ -68,14 +68,14 @@ export interface HeroTier {
   hero_name:     string;
   img_src:       string;
   role:          HeroTierRole[];
-  lane:          HeroTierLane[];
+  lane:          Lane[];
   speciality:    Speciality[];
   tier:          HeroTierTier;
   previous_tier: HeroTierTier;
   score:         number;
 }
 
-export enum HeroTierLane {
+export enum Lane {
   ExpLane = "Exp Lane",
   GoldLane = "Gold Lane",
   Jungle = "Jungle",
@@ -117,4 +117,85 @@ export enum Speciality {
   Push = "Push",
   Regen = "Regen",
   Support = "Support",
+}
+
+
+// hero page `/api/hero/:heroId`
+export interface SingleHero {
+  success: boolean;
+  message: string;
+  data:    SingleHeroData;
+}
+
+export interface SingleHeroData {
+  id:            number;
+  hero_name:     string;
+  channel_id:    number;
+  img_src:       string;
+  role:          string[];
+  lane:          Lane[];
+  speciality:    string[];
+  tier:          string;
+  previous_tier: string;
+  score:         number;
+  statistics:    SingleHeroStatistic[];
+  counters:      SingleHeroCounter[];
+  weakAgainst:   SingleHeroCounter[];
+  synergies:     SingleHeroCounter[];
+  skills:        SingleHeroSkill[];
+}
+
+export interface SingleHeroCounter {
+  type?:          SingleHeroCounterType;
+  id:             number;
+  hero_name:      string;
+  img_src:        string;
+  role:           string[];
+  lane:           Lane[];
+  speciality:     string[];
+  weighted_score: number;
+  tier:           string;
+}
+
+export enum SingleHeroCounterType {
+  Counters = "counters",
+  WeakAgainst = "weak_against",
+  Synergies = "synergies",
+}
+
+export interface SingleHeroSkill {
+  skill_key:         string;
+  skill_name:        string;
+  skill_type:        string;
+  skill_description: string;
+  skill_image_path:  string;
+  skill_scaling:     SkillScaling | null;
+  skill_effects:     null;
+}
+
+export interface SkillScaling {
+  levels:      number[];
+  cooldown:    string;
+  mana_cost:   number[];
+  base_damage: number[];
+}
+
+export interface SingleHeroStatistic {
+  hero_id:        number;
+  pick_rate:      number;
+  win_rate:       number;
+  ban_rate:       number;
+  rank_name:      string;
+  rank_id:        number;
+  timeframe_name: TimeframeName;
+  timeframe_id:   number;
+  created_at:     Date;
+}
+
+export enum TimeframeName {
+  Past15Days = "Past 15 days",
+  Past1Day = "Past 1 day",
+  Past30Days = "Past 30 days",
+  Past3Days = "Past 3 days",
+  Past7Days = "Past 7 days",
 }

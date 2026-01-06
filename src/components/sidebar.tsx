@@ -106,7 +106,7 @@ export function Sidebar({ isOpen: initialIsOpen = true, onToggle }: SidebarProp)
     <>
       <aside
         className={cn(
-          "fixed lg:sticky hidden lg:block top-0 right-0 h-screen bg-sidebar border-l border-white/5 z-40 transition-transform duration-300",
+          "fixed lg:sticky hidden lg:block top-0 end-0 h-screen bg-sidebar border-s border-white/5 z-40 transition-transform duration-300",
           isOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0",
           isOpen ? "w-64" : "lg:w-0"
         )}
@@ -151,7 +151,7 @@ export function Sidebar({ isOpen: initialIsOpen = true, onToggle }: SidebarProp)
                         className={cn(
                           "flex items-center gap-2 px-3 py-2 rounded-lg text-xs lg:text-sm transition-all",
                           item.active
-                            ? "bg-primary/10 text-primary font-medium border-r-2 border-primary"
+                            ? "bg-primary/10 text-primary font-medium border-e-2 border-primary"
                             : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
                         )}
                       >

@@ -181,7 +181,7 @@ function HeroTierLoading() {
                       >
                         <div className="relative overflow-hidden rounded-xl bg-charcoal/50 border-2 border-white/5 p-2 animate-pulse">
                           <Skeleton className="w-full aspect-square bg-black/30 rounded-lg" />
-                          <div className="absolute -top-1 -right-1">
+                          <div className="absolute -top-1 -end-1">
                             <Skeleton className="w-6 h-6 rounded-full bg-gray-900/50" />
                           </div>
                           <div className="mt-3 space-y-2">

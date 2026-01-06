@@ -91,10 +91,10 @@ export default function BlogPage() {
             <Input
               type="text"
               placeholder="جستجو در وبلاگ..."
-              className="h-11 w-full px-4 pl-12 text-sm bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors rounded-lg"
+              className="h-11 w-full px-4 ps-12 text-sm bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors rounded-lg"
               dir="rtl"
             />
-            <div className="absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none">
+            <div className="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none">
               <Search className="h-5 w-5 text-muted-foreground" />
             </div>
           </div>
