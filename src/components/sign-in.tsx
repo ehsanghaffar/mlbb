@@ -9,9 +9,19 @@ export default function SignInButton() {
         await signIn("google");
       }}
     >
-      <Button className="cursor-pointer" variant="outline" size="sm" type="submit">
-        ورود
-        <Google className="ms-2 size-3" />
+      <Button
+        type="submit"
+        className="group relative h-9 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-linear-to-r from-cyan-500/10 to-purple-500/10 px-4 text-sm font-medium text-white transition-all duration-300 hover:border-cyan-500/30 hover:from-cyan-500/20 hover:to-purple-500/20 hover:shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+      >
+        {/* Subtle glow effect */}
+        <span className="absolute inset-0 -z-10 opacity-0 blur-xl transition-opacity duration-300 group-hover:opacity-100">
+          <span className="absolute inset-0 bg-linear-to-r from-cyan-500/20 to-purple-500/20" />
+        </span>
+
+        <span className="flex items-center gap-2">
+          <Google className="size-4 transition-transform duration-300 group-hover:scale-110" />
+          <span>ورود با گوگل</span>
+        </span>
       </Button>
     </form>
   );
