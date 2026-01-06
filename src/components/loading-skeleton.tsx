@@ -25,7 +25,7 @@ export function LoadingSkeleton({
 
   if (variant === "page") {
     return (
-      <div className={cn("max-w-[1400px] mx-auto px-4 lg:px-8 py-12 space-y-8", className)}>
+      <div className={cn("max-w-350 mx-auto px-4 lg:px-8 py-12 space-y-8", className)}>
         <div className="space-y-2">
           <Skeleton className="h-10 w-80 bg-charcoal/50" />
           <Skeleton className="h-5 w-full max-w-2xl bg-charcoal/50" />
@@ -122,7 +122,7 @@ function LoadingSpinner({
 function HeroTierLoading() {
   return (
     <main className="flex-1">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-12 space-y-8">
+      <div className="max-w-350 mx-auto px-4 lg:px-8 py-12 space-y-8">
         {/* Title Section Skeleton */}
         <div className="space-y-2">
           <Skeleton className="h-10 w-80 bg-charcoal/50" />
@@ -155,7 +155,7 @@ function HeroTierLoading() {
             >
               <div className="flex gap-4">
                 {/* Tier Badge Skeleton */}
-                <div className="bg-linear-to-br from-charcoal to-gray-800 flex flex-col items-center justify-center px-8 py-8 min-w-[120px] text-center relative overflow-hidden">
+                <div className="bg-linear-to-br from-charcoal to-gray-800 flex flex-col items-center justify-center px-8 py-8 min-w-30 text-center relative overflow-hidden">
                   <div className="absolute inset-0 bg-linear-to-br from-teal/10 to-cyan-accent/5 animate-pulse" />
                   <div className="relative z-10 space-y-3">
                     <Skeleton className="h-16 w-16 bg-white/10 rounded" />
@@ -181,7 +181,7 @@ function HeroTierLoading() {
                       >
                         <div className="relative overflow-hidden rounded-xl bg-charcoal/50 border-2 border-white/5 p-2 animate-pulse">
                           <Skeleton className="w-full aspect-square bg-black/30 rounded-lg" />
-                          <div className="absolute -top-1 -right-1">
+                          <div className="absolute -top-1 -end-1">
                             <Skeleton className="w-6 h-6 rounded-full bg-gray-900/50" />
                           </div>
                           <div className="mt-3 space-y-2">

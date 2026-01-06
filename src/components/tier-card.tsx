@@ -37,7 +37,7 @@ export function TierCard({
       {/* Tier header */}
       <div
         className={cn(
-          "h-12 sm:h-auto sm:w-20 shrink-0 flex items-center justify-center rounded-t-lg sm:rounded-l-lg sm:rounded-t-none border-r-2 border-gray-700 bg-linear-to-r",
+          "h-12 sm:h-auto sm:w-20 shrink-0 flex items-center justify-center rounded-t-lg sm:rounded-s-lg sm:rounded-t-none border-e-2 border-gray-700 bg-linear-to-r",
           tierColor
         )}
       >
@@ -52,7 +52,7 @@ export function TierCard({
       </div>
 
       {/* Heroes container */}
-      <div className="grow bg-linear-to-br from-charcoal to-gray-800 rounded-b-lg sm:rounded-r-lg sm:rounded-b-none border border-gray-700">
+      <div className="grow bg-linear-to-br from-charcoal to-gray-800 rounded-b-lg sm:rounded-e-lg sm:rounded-b-none border border-gray-700">
         <div className="p-2 border-b border-teal-500/30">
           <p className="text-xs text-teal-300">{description}</p>
         </div>
@@ -88,7 +88,7 @@ function HeroCard({ hero }: { hero: Hero }) {
         />
 
         {/* Role icon */}
-        <div className="absolute -top-1 -right-1">
+        <div className="absolute -top-1 -end-1">
           <Image
             src={hero.roleIcon as string}
             alt={hero.role[0]}
@@ -101,7 +101,7 @@ function HeroCard({ hero }: { hero: Hero }) {
         {/* Movement badge */}
         {hero.movement && (
           <div
-            className="absolute -top-1 -left-1 w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold shadow-lg transition-transform duration-200 transform group-hover:scale-110 bg-green-600 text-white"
+            className="absolute -top-1 -start-1 w-4 h-4 rounded-full flex items-center justify-center text-xs font-bold shadow-lg transition-transform duration-200 transform group-hover:scale-110 bg-green-600 text-white"
             title={hero.movement}
           >
             ↑
@@ -131,7 +131,7 @@ function HeroCard({ hero }: { hero: Hero }) {
             </p>
           )}
         </div>
-        <div className="absolute -bottom-1.5 left-1/2 transform -translate-x-1/2 w-3 h-3 bg-gray-900 border-r border-b border-teal-600 rotate-45"></div>
+        <div className="absolute -bottom-1.5 start-1/2 transform -translate-x-1/2 rtl:translate-x-1/2 w-3 h-3 bg-gray-900 border-e border-b border-teal-600 rotate-45"></div>
       </div>
     </Link>
   );

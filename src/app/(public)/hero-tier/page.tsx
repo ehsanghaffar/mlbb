@@ -4,12 +4,12 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import Image from "next/image";
-import { fetchAllHeros } from "@/lib/actions/heros.actions";
 import { toast } from "sonner";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
 import Link from "next/link";
-import { Hero } from "../../../../generated/prisma/client";
-import { ArrowLeft, Home } from "lucide-react";
+import { ArrowLeft} from "lucide-react";
+import { fetchMLBBHeroTierData } from "@/lib/actions/mlbb-io.actions";
+import { HeroTier } from "@/types/mlbb.io";
 
 const roleIcons: Record<string, string> = {
   Tank: "/role-icons/Tank_Icon.webp",
@@ -91,7 +91,7 @@ const laneLabels: Record<string, string> = {
 };
 
 export default function HeroTierPage() {
-  const [heroes, setHeroes] = useState<Hero[]>([]);
+  const [heroes, setHeroes] = useState<HeroTier[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
@@ -100,8 +100,8 @@ export default function HeroTierPage() {
     const loadHeroes = async () => {
       try {
         setLoading(true);
-        const data = await fetchAllHeros();
-        setHeroes(data);
+        const data = await fetchMLBBHeroTierData()
+        setHeroes(data.data);
       } catch (error) {
         toast.error("خطا در بارگذاری داده‌های هیروها.");
       } finally {
@@ -123,7 +123,7 @@ export default function HeroTierPage() {
     }
     acc[hero.tier].push(hero);
     return acc;
-  }, {} as Record<string, Hero[]>);
+  }, {} as Record<string, HeroTier[]>);
 
   const allRoles = Array.from(new Set(heroes.flatMap((h) => h.role)));
   const allLanes = Array.from(new Set(heroes.flatMap((h) => h.lane)));
@@ -134,7 +134,7 @@ export default function HeroTierPage() {
 
   return (
     <main className="flex-1">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-10 md:py-12 space-y-8 md:space-y-10">
+      <div className="max-w-350 mx-auto px-4 lg:px-8 py-10 md:py-12 space-y-8 md:space-y-10">
         {/* Title Section */}
         <div className="flex flex-row items-start justify-between gap-4 mb-6">
           <div className="flex-1 space-y-2">
@@ -152,7 +152,7 @@ export default function HeroTierPage() {
                 <span  className="flex items-center gap-2">
                   بازگشت به خانه
                 </span>
-                <ArrowLeft className="size-4" />
+                <ArrowLeft className="size-4 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
@@ -173,7 +173,7 @@ export default function HeroTierPage() {
                         : setSelectedRole(role?.toString()!);
                     }}
                     variant={selectedRole === role ? "customprimary" : "customsecondary"}
-                    className="flex flex-col items-center gap-1.5 px-3 py-8 min-w-[60px] md:min-w-0 rounded-lg transition-all duration-200 cursor-pointer"
+                    className="flex flex-col items-center gap-1.5 px-3 py-8 min-w-15 md:min-w-0 rounded-lg transition-all duration-200 cursor-pointer"
                   >
                     <Image src={roleIcons[role?.toString()!]} alt={""} width={24} height={24} />
                     <span className="text-[10px] font-medium leading-tight text-center">
@@ -199,7 +199,7 @@ export default function HeroTierPage() {
                         : setSelectedLane(lane?.toString()!);
                     }}
                     variant={selectedLane === lane ? "customprimary" : "customsecondary"}
-                    className="flex flex-col items-center gap-1.5 px-3 py-8 min-w-[60px] md:min-w-0 rounded-lg transition-all duration-200 cursor-pointer"
+                    className="flex flex-col items-center gap-1.5 px-3 py-8 min-w-15 md:min-w-0 rounded-lg transition-all duration-200 cursor-pointer"
                   >
                     <Image src={laneIcons[lane?.toString()!]} alt={""} width={24} height={24} />
                     <span className="text-[10px] font-medium leading-tight text-center">
@@ -213,7 +213,7 @@ export default function HeroTierPage() {
         </div>
         {/* Tier Sections */}
         <div className="space-y-7 md:space-y-8">
-          {["SS", "S", "A", "B", "C"]
+          {["SS", "S", "A", "B", "C", "D"]
             .filter((tier) => heroesByTier[tier]?.length > 0)
             .map((tier) => {
               const tierColor = tierColors[tier] || {
@@ -225,7 +225,7 @@ export default function HeroTierPage() {
                 <Card key={tier} className="bg-charcoal border-white/10 overflow-hidden p-0">
                   <div className="flex flex-col sm:flex-row gap-4">
                     <div
-                      className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-3 py-3 sm:px-4 sm:py-4 min-w-full sm:min-w-[120px] text-center relative overflow-hidden group shadow-lg`}
+                      className={`${tierColor.bg} ${tierColor.text} flex flex-col items-center justify-center px-3 py-3 sm:px-4 sm:py-4 min-w-full sm:min-w-30 text-center relative overflow-hidden group shadow-lg`}
                     >
                       {/* Gradient overlay effect */}
                       <div className="absolute inset-0 opacity-0 group-hover:opacity-20 bg-white transition-opacity duration-300" />
@@ -253,8 +253,8 @@ export default function HeroTierPage() {
                       </h3>
                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 md:gap-3.5">
                         {heroesByTier[tier].map((hero) => (
-                          <Link href={`/heroes/${hero.id}`} key={hero.id}>
-                            <div key={hero.id} className="group cursor-pointer">
+                          <Link href={`/heroes/${hero.hero_name}`} key={hero.hero_id}>
+                            <div key={hero.hero_id} className="group cursor-pointer">
                               <div
                                 className={`relative overflow-hidden rounded-xl bg-charcoal border-2 ${tierColor.border} bg-opacity-50 group-hover:border-teal group-hover:bg-opacity-70 transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-lg p-2`}
                               >
@@ -266,7 +266,7 @@ export default function HeroTierPage() {
                                     className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
                                   />
                                   {/* add role icon */}
-                                  <div className="absolute -top-1 -right-1 bg-gray-900 rounded-full w-6 h-6 flex items-center justify-center">
+                                  <div className="absolute -top-1 -end-1 bg-gray-900 rounded-full w-6 h-6 flex items-center justify-center">
                                     <Image
                                       src={roleIcons[hero.role?.toString() as string]}
                                       alt={hero.role?.toString() as string}

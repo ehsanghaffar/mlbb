@@ -2,11 +2,13 @@ import type React from "react";
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
-import { Sidebar } from "@/components/sidebar";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/sonner";
-import { Analytics } from "@vercel/analytics/next"
+import { Analytics } from "@vercel/analytics/next";
+import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
+import { AppSidebar } from "@/components/app-sidebar";
+import MobileBottomNav from "@/components/mobile-bottom-nav";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -14,8 +16,7 @@ const vazirmatn = Vazirmatn({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://mlbbhub.ir"),
-  title:
-    "MLBB Hub | مرجع فارسی موبایل لجندز",
+  title: "MLBB Hub | مرجع فارسی موبایل لجندز",
   description:
     "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیرو ها را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
   keywords: [
@@ -52,8 +53,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "fa_IR",
-    title:
-      "MLBB Hub | مرجع فارسی موبایل لجندز",
+    title: "MLBB Hub | مرجع فارسی موبایل لجندز",
     description:
       "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     url: "https://mlbbhub.ir",
@@ -70,13 +70,14 @@ export const metadata: Metadata = {
         width: 1200,
         height: 630,
         alt: "مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
-      }
-    ]
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
     title: "MLBB Hub | مرجع فارسی موبایل لجندز",
-    description: "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
+    description:
+      "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
     images: ["https://mlbbhub.ir/mlbbhub.png"],
     creator: "Ehsan Ghaffar",
   },
@@ -88,19 +89,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fa" dir="rtl">
-      <body
-        className={`${vazirmatn.className} font-sans antialiased`}
-        suppressHydrationWarning
-      >
+    <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <body className={`${vazirmatn.className} font-sans antialiased`} suppressHydrationWarning>
         <div className="min-h-screen bg-rich-black text-pure-white flex">
-          <Sidebar />
-
-          <div className="flex-1 flex flex-col min-w-0">
-            <Header />
-            {children}
-            <Footer />
-          </div>
+          <SidebarProvider>
+            <AppSidebar />
+            <div className="flex-1 flex flex-col min-w-0">
+              <Header />
+              <SidebarTrigger />
+              {children}
+              <Footer />
+            </div>
+            <MobileBottomNav />
+          </SidebarProvider>
         </div>
         <Toaster />
         <Analytics />
