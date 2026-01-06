@@ -1,24 +1,64 @@
 import type { MetadataRoute } from 'next'
+import { fetchMLBBHeroTierData } from '@/lib/actions/mlbb-io.actions'
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return [
+const BASE_URL = 'https://mlbbhub.ir'
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  // Static pages
+  const staticPages: MetadataRoute.Sitemap = [
     {
-      url: 'https://mlbbhub.ir/',
+      url: `${BASE_URL}/`,
       lastModified: new Date(),
-      changeFrequency: 'weekly',
+      changeFrequency: 'daily',
       priority: 1,
     },
     {
-      url: 'https://mlbbhub.ir/hero-tier',
+      url: `${BASE_URL}/hero-tier`,
+      lastModified: new Date(),
+      changeFrequency: 'daily', // Tier lists update frequently
+      priority: 0.9,
+    },
+    {
+      url: `${BASE_URL}/heroes`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
-      url: 'https://mlbbhub.ir/blog',
+      url: `${BASE_URL}/blog`,
       lastModified: new Date(),
       changeFrequency: 'weekly',
-      priority: 0.8,
-    }
+      priority: 0.7,
+    },
   ]
+
+  // Dynamic hero pages - critical for SEO crawlability
+  let heroPages: MetadataRoute.Sitemap = []
+
+  try {
+    const heroData = await fetchMLBBHeroTierData()
+
+    if (heroData?.data) {
+      heroPages = heroData.data.map((hero) => ({
+        url: `${BASE_URL}/heroes/${hero.hero_name}`,
+        lastModified: new Date(),
+        changeFrequency: 'weekly' as const,
+        priority: 0.8,
+      }))
+    }
+  } catch (error) {
+    console.error('Failed to fetch heroes for sitemap:', error)
+  }
+
+  // Blog posts (add when you have dynamic blog posts)
+  const blogPosts: MetadataRoute.Sitemap = [
+    {
+      url: `${BASE_URL}/blog/1`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+    },
+  ]
+
+  return [...staticPages, ...heroPages, ...blogPosts]
 }

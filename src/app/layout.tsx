@@ -9,6 +9,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
+import { WebsiteSchema } from "@/components/seo/structured-data";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
@@ -90,6 +91,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
+      <head>
+        {/* Structured Data for SEO */}
+        <WebsiteSchema />
+      </head>
       <body className={`${vazirmatn.className} font-sans antialiased`} suppressHydrationWarning>
         <div className="min-h-screen bg-rich-black text-pure-white flex">
           <SidebarProvider>

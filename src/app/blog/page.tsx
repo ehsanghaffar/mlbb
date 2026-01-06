@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import Image from "next/image";
 import { Search, Clock, User } from "lucide-react";
 import Link from "next/link";
 
@@ -66,9 +67,39 @@ const blogPosts = [
   }
 ];
 
-export const metadata = {
-  title: "وبلاگ | MLBB Hub",
-  description: "آموزش و تحلیل Mobile Legends: Bang Bang",
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "وبلاگ و راهنما – آموزش و استراتژی موبایل لجندز | MLBB Hub",
+  description:
+    "آموزش موبایل لجندز، استراتژی رنک بالاتر، راهنمای هیروها، بیلد آیتم‌ها و تحلیل متا. نکات حرفه‌ای برای پیشرفت در MLBB.",
+  keywords: [
+    "آموزش موبایل لجندز",
+    "استراتژی MLBB",
+    "راهنمای بازی",
+    "Mobile Legends guide",
+    "MLBB tips",
+    "رنک بالاتر موبایل لجندز",
+    "تحلیل متا",
+    "بیلد آیتم",
+  ],
+  alternates: {
+    canonical: "https://mlbbhub.ir/blog",
+  },
+  openGraph: {
+    type: "website",
+    title: "وبلاگ و راهنما – آموزش موبایل لجندز | MLBB Hub",
+    description:
+      "آموزش موبایل لجندز، استراتژی رنک بالاتر، راهنمای هیروها و تحلیل متا.",
+    url: "https://mlbbhub.ir/blog",
+    siteName: "MLBB Hub",
+    locale: "fa_IR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "وبلاگ – آموزش موبایل لجندز | MLBB Hub",
+    description: "استراتژی و نکات حرفه‌ای برای پیشرفت در MLBB",
+  },
 };
 
 export default function BlogPage() {
@@ -147,10 +178,13 @@ export default function BlogPage() {
             <div className="relative grid md:grid-cols-3 gap-0">
               {/* Featured Image */}
               <div className="md:col-span-1 h-64 md:h-auto overflow-hidden">
-                <img
+                <Image
                   src={blogPosts[0].image || "/placeholder.svg"}
-                  alt={blogPosts[0].title}
+                  alt={`Featured blog post: ${blogPosts[0].title}`}
+                  width={400}
+                  height={400}
                   className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                  priority
                 />
               </div>
 
@@ -209,9 +243,11 @@ export default function BlogPage() {
 
                 {/* Post Image */}
                 <div className="relative h-48 overflow-hidden m-3 mb-0 rounded-xl">
-                  <img
+                  <Image
                     src={post.image || "/placeholder.svg"}
-                    alt={post.title}
+                    alt={`Blog post thumbnail: ${post.title}`}
+                    width={400}
+                    height={300}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
                   <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />

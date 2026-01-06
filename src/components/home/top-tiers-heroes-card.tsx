@@ -68,7 +68,7 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
                 <Avatar className="h-14 w-14 rounded-xl border-2 border-cyan-500/30 ring-2 ring-cyan-500/10 transition-all duration-300 group-hover/hero:border-cyan-400 group-hover/hero:ring-cyan-500/30 md:h-16 md:w-16">
                   <AvatarImage
                     src={hero.img_src}
-                    alt={hero.hero_name}
+                    alt={`${hero.hero_name} - Mobile Legends Tier ${hero.tier} hero`}
                     className="rounded-xl object-cover"
                   />
                   <AvatarFallback className="rounded-xl bg-linear-to-br from-cyan-600 to-cyan-900 text-sm text-white">

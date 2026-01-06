@@ -74,7 +74,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
               >
                 {stat.photo ? (
                   <Avatar className="rounded-full">
-                    <AvatarImage src={stat.photo} alt={stat.subValue} />
+                    <AvatarImage src={stat.photo} alt={`${stat.value} - ${stat.label} in Mobile Legends`} />
                     <AvatarFallback className="rounded-xl bg-linear-to-br from-cyan-600 to-cyan-900 text-sm text-white">
                       {stat.value.charAt(0)}
                     </AvatarFallback>

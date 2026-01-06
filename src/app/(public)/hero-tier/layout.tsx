@@ -1,41 +1,76 @@
 import type { Metadata } from "next";
+import { TierListSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
+import { fetchMLBBHeroTierData } from "@/lib/actions/mlbb-io.actions";
 
 export const metadata: Metadata = {
-  title: "رده‌بندی هیروها – Tier List موبایل لجندز",
+  title: "رده‌بندی هیروها – Tier List موبایل لجندز 2025 | MLBB Hub",
   description:
-    "رده‌بندی هیروهای موبایل لجندز را در MLBB Hub بررسی کنید. بهترین هیروها را بر اساس عملکرد، محبوبیت و تاثیر در بازی بیابید و تیم خود را بهبود بخشید.",
+    "رده‌بندی کامل هیروهای موبایل لجندز 2025 را در MLBB Hub ببینید. بهترین هیروهای متا، Tier SS و S، با آمار نرخ برد و انتخاب. راهنمای انتخاب هیرو برای هر لاین.",
   keywords: [
-    "Mobile Legends",
-    "MLBB",
+    "Mobile Legends Tier List",
+    "MLBB Tier List 2025",
     "رده‌بندی هیروها",
-    "Tier List",
-    "بهترین هیروها",
-    "استراتژی بازی",
-    "آمار بازی",
-    "راهنمای بازی موبایل لجندز",
-    "تیم سازی در MLBB",
-    "بازی رقابتی موبایل لجندز",
+    "بهترین هیروهای موبایل لجندز",
+    "MLBB meta heroes",
+    "هیرو متا موبایل لجندز",
+    "best MLBB heroes",
+    "Mobile Legends best heroes",
+    "تیر لیست موبایل لجندز",
   ],
-  authors: [
-    {
-      name: "Ehsan Ghaffar",
-      url: "https://ehsanghaffarii.ir",
-    },
-  ],
+  alternates: {
+    canonical: "https://mlbbhub.ir/hero-tier",
+  },
   openGraph: {
-    title: "رده‌بندی هیروها – Tier List موبایل لجندز",
+    type: "website",
+    title: "رده‌بندی هیروها – Tier List موبایل لجندز 2025 | MLBB Hub",
     description:
-      "رده‌بندی هیروهای موبایل لجندز را در MLBB Hub بررسی کنید. بهترین هیروها را بر اساس عملکرد، محبوبیت و تاثیر در بازی بیابید و تیم خود را بهبود بخشید.",
+      "رده‌بندی کامل هیروهای موبایل لجندز 2025. بهترین هیروهای متا، Tier SS و S، با آمار نرخ برد و انتخاب.",
     url: "https://mlbbhub.ir/hero-tier",
-    siteName: "MLBB Hub"
-  }
-}
+    siteName: "MLBB Hub",
+    images: [
+      {
+        url: "https://mlbbhub.ir/mlbbhub.png",
+        width: 1200,
+        height: 630,
+        alt: "رده‌بندی هیروهای موبایل لجندز - MLBB Tier List",
+      },
+    ],
+    locale: "fa_IR",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "رده‌بندی هیروها – MLBB Tier List 2025",
+    description: "بهترین هیروهای موبایل لجندز در متای فعلی",
+    images: ["https://mlbbhub.ir/mlbbhub.png"],
+  },
+};
 
-
-export default function HeroTierLayout({
+export default async function HeroTierLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return <>{children}</>;
+  // Fetch heroes for structured data
+  let heroes: { hero_name: string; tier: string; img_src?: string; score?: number }[] = [];
+
+  try {
+    const data = await fetchMLBBHeroTierData();
+    heroes = data?.data || [];
+  } catch (error) {
+    console.error("Failed to fetch heroes for structured data:", error);
+  }
+
+  const breadcrumbs = [
+    { name: "خانه", url: "https://mlbbhub.ir" },
+    { name: "رده‌بندی هیروها", url: "https://mlbbhub.ir/hero-tier" },
+  ];
+
+  return (
+    <>
+      {/* Structured Data for SEO */}
+      <TierListSchema heroes={heroes} />
+      <BreadcrumbSchema items={breadcrumbs} />
+      {children}
+    </>
+  );
 }

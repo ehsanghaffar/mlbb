@@ -57,7 +57,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
         <div className="relative flex-1 overflow-hidden">
           <Image
             src={hero.img_src || "/placeholder.svg"}
-            alt={hero.hero_name}
+            alt={`${hero.hero_name} hero character - ${hero.role} role - Mobile Legends tier ${hero.tier}`}
             fill
             className="object-cover object-top transition-transform duration-500 group-hover:scale-110"
           />
@@ -67,7 +67,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
             <div className="absolute top-2 end-2 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
               <Image
                 src={roleIcon}
-                alt={hero.role?.toString() || ""}
+                alt={`${hero.role} role icon`}
                 width={18}
                 height={18}
               />
@@ -131,7 +131,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
         )}>
           <Image
             src={hero.img_src || "/placeholder.svg"}
-            alt={hero.hero_name}
+            alt={`${hero.hero_name} hero - Mobile Legends`}
             fill
             className="object-cover transition-transform duration-300 group-hover:scale-110"
           />
@@ -148,7 +148,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
           <div className="absolute -top-1 -end-1 flex size-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
             <Image
               src={roleIcon}
-              alt={hero.role?.toString() || ""}
+              alt={`${hero.role} role badge`}
               width={12}
               height={12}
               className="sm:w-3.5 sm:h-3.5"

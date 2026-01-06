@@ -297,6 +297,7 @@ function MatchupColumn({
               <Avatar className="size-12">
                 <AvatarImage
                   src={hero.img_src || "/placeholder.svg"}
+                  alt={`${hero.hero_name} avatar`}
                   className="rounded-lg object-cover border border-white/10"
                 />
                 <AvatarFallback className="rounded-lg bg-white/10 text-white">{hero.hero_name.charAt(0)}</AvatarFallback>

@@ -2,6 +2,7 @@
 import { ArrowLeft, Star, Swords, MapPin, Sparkles, ArrowRight } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
+import Image from "next/image";
 import { Button } from "../ui/button";
 import { SingleHeroData } from "@/types/mlbb.io";
 
@@ -87,10 +88,14 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
               <div
                 className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 ${tier.border} bg-black/30`}
               >
-                <img
+                <Image
                   src={hero.img_src || "/placeholder.svg"}
-                  alt={hero.hero_name || "Hero Image"}
+                  alt={`${hero.hero_name} - ${hero.role} hero character in Mobile Legends`}
+                  width={176}
+                  height={176}
                   className="h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 object-cover"
+                  priority
+                  sizes="(max-width: 640px) 7rem, (max-width: 768px) 9rem, 11rem"
                 />
 
                 {/* Tier Badge - Hidden on mobile (shown in header instead) */}
