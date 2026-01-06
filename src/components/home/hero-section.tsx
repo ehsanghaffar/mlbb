@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Button } from "./ui/button";
+import { Button } from "@/components/ui/button";
 import { Sparkles, Zap, Target, TrendingUp } from "lucide-react";
 
 export function HeroSection() {
@@ -23,11 +23,12 @@ export function HeroSection() {
         </div>
 
         {/* Main heading */}
-        <h1 className="mb-6 font-black text-3xl md:text-5xl lg:text-6xl leading-tight">
-          <span className="block bg-linear-to-b from-white via-white to-white/60 bg-clip-text text-transparent">
+        <h1 className="mb-6 font-black text-3xl md:text-4xl lg:text-5xl leading-tight">
+          <span className="bg-linear-to-b from-white via-white to-white/60 bg-clip-text text-transparent">
             مرجع تخصصی
           </span>
-          <span className="block bg-linear-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent glow-text-cyan">
+          {" "}
+          <span className="bg-linear-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent glow-text-cyan">
             موبایل لجندز
           </span>
         </h1>
@@ -38,7 +39,7 @@ export function HeroSection() {
         </p>
 
         {/* CTA Buttons */}
-        <div className="mb-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className=" flex flex-col sm:flex-row items-center justify-center gap-4">
           <Button
             size="lg"
             className="group relative h-12 min-w-44 overflow-hidden rounded-xl bg-linear-to-r from-cyan-500 to-cyan-600 px-8 font-bold text-white shadow-lg shadow-cyan-500/25 transition-all hover:shadow-xl hover:shadow-cyan-500/30"
@@ -62,38 +63,6 @@ export function HeroSection() {
           </Button>
         </div>
 
-        {/* Stats row */}
-        <div className="flex flex-wrap items-center justify-center gap-6 md:gap-10">
-          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 backdrop-blur-sm">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-success/20">
-              <span className="h-2 w-2 animate-pulse rounded-full bg-success" />
-            </div>
-            <div className="text-start">
-              <p className="text-xs text-muted-foreground">آخرین به‌روزرسانی</p>
-              <p className="text-sm font-semibold text-success">پچ ۱.۸.۹۴</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 backdrop-blur-sm">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/20">
-              <TrendingUp className="h-4 w-4 text-cyan-400" />
-            </div>
-            <div className="text-start">
-              <p className="text-xs text-muted-foreground">هیروهای متا</p>
-              <p className="text-sm font-semibold text-cyan-300">+۱۲۰ هیرو</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 backdrop-blur-sm">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-purple-500/20">
-              <Sparkles className="h-4 w-4 text-purple-400" />
-            </div>
-            <div className="text-start">
-              <p className="text-xs text-muted-foreground">آمار روزانه</p>
-              <p className="text-sm font-semibold text-purple-300">به‌روز</p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

@@ -11,6 +11,7 @@ export default function SignInButton() {
     >
       <Button
         type="submit"
+        variant="customsecondary"
         className="group relative h-9 cursor-pointer overflow-hidden rounded-xl border border-white/10 bg-linear-to-r from-cyan-500/10 to-purple-500/10 px-4 text-sm font-medium text-white transition-all duration-300 hover:border-cyan-500/30 hover:from-cyan-500/20 hover:to-purple-500/20 hover:shadow-[0_0_20px_rgba(6,182,212,0.2)]"
       >
         {/* Subtle glow effect */}

@@ -1,16 +1,25 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useMemo } from "react";
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
-import Image from "next/image";
 import { toast } from "sonner";
 import { LoadingSkeleton } from "@/components/loading-skeleton";
 import Link from "next/link";
-import { ArrowLeft} from "lucide-react";
+import {
+  ArrowLeft,
+  Search,
+  X,
+  LayoutGrid,
+  Grid3X3,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
 import { fetchMLBBHeroTierData } from "@/lib/actions/mlbb-io.actions";
 import { HeroTier } from "@/types/mlbb.io";
+import { TierNav, TierSection, FilterDrawer, DesktopFilterBar } from "@/components/hero-tier";
+import { cn } from "@/lib/utils";
 
+// Icons mapping
 const roleIcons: Record<string, string> = {
   Tank: "/role-icons/Tank_Icon.webp",
   Fighter: "/role-icons/Fighter_Icon.webp",
@@ -37,40 +46,13 @@ const roleIcons: Record<string, string> = {
   "Tank,Marksman": "/role-icons/Tank_Icon.webp",
   "Support,Mage": "/role-icons/Support_Icon.webp",
 };
+
 const laneIcons: Record<string, string> = {
   "Gold Lane": "/lane-icons/Gold_Lane.webp",
   "Exp Lane": "/lane-icons/Exp_Lane.webp",
   "Mid Lane": "/lane-icons/Mid_Lane.webp",
   Roam: "/lane-icons/Roam.webp",
   Jungle: "/lane-icons/Jungle.webp",
-};
-
-const tierColors: Record<string, { bg: string; text: string; border: string }> = {
-  SS: {
-    bg: "bg-purple-600",
-    text: "text-purple-100",
-    border: "border-purple-400",
-  },
-  S: {
-    bg: "bg-red-600",
-    text: "text-red-100",
-    border: "border-red-400",
-  },
-  A: {
-    bg: "bg-orange-500",
-    text: "text-orange-100",
-    border: "border-orange-300",
-  },
-  B: {
-    bg: "bg-yellow-600",
-    text: "text-yellow-100",
-    border: "border-yellow-400",
-  },
-  C: {
-    bg: "bg-blue-600",
-    text: "text-blue-100",
-    border: "border-blue-400",
-  },
 };
 
 const roleLabels: Record<string, string> = {
@@ -83,24 +65,29 @@ const roleLabels: Record<string, string> = {
 };
 
 const laneLabels: Record<string, string> = {
-  "Gold Lane": " گلد",
+  "Gold Lane": "گلد",
   "Exp Lane": "اکسپرینس",
   "Mid Lane": "وسط",
   Roam: "رومر",
   Jungle: "جنگل",
 };
 
+const TIER_ORDER = ["SS", "S", "A", "B", "C", "D"];
+
 export default function HeroTierPage() {
   const [heroes, setHeroes] = useState<HeroTier[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
+  const [selectedTier, setSelectedTier] = useState<string | null>(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [viewMode, setViewMode] = useState<"compact" | "grid">("grid");
 
   useEffect(() => {
     const loadHeroes = async () => {
       try {
         setLoading(true);
-        const data = await fetchMLBBHeroTierData()
+        const data = await fetchMLBBHeroTierData();
         setHeroes(data.data);
       } catch (error) {
         toast.error("خطا در بارگذاری داده‌های هیروها.");
@@ -111,39 +98,82 @@ export default function HeroTierPage() {
     loadHeroes();
   }, []);
 
-  const filteredHeroes = heroes.filter((hero) => {
-    if (selectedRole && !hero.role?.toString().includes(selectedRole)) return false;
-    if (selectedLane && !hero.lane?.toString().includes(selectedLane)) return false;
-    return true;
-  });
+  // Filtered heroes
+  const filteredHeroes = useMemo(() => {
+    return heroes.filter((hero) => {
+      if (selectedRole && !hero.role?.toString().includes(selectedRole)) return false;
+      if (selectedLane && !hero.lane?.toString().includes(selectedLane)) return false;
+      if (selectedTier && hero.tier !== selectedTier) return false;
+      if (searchQuery) {
+        const query = searchQuery.toLowerCase();
+        return hero.hero_name.toLowerCase().includes(query);
+      }
+      return true;
+    });
+  }, [heroes, selectedRole, selectedLane, selectedTier, searchQuery]);
 
-  const heroesByTier = filteredHeroes.reduce((acc, hero) => {
-    if (!acc[hero.tier]) {
-      acc[hero.tier] = [];
-    }
-    acc[hero.tier].push(hero);
-    return acc;
-  }, {} as Record<string, HeroTier[]>);
+  // Group heroes by tier
+  const heroesByTier = useMemo(() => {
+    return filteredHeroes.reduce((acc, hero) => {
+      if (!acc[hero.tier]) {
+        acc[hero.tier] = [];
+      }
+      acc[hero.tier].push(hero);
+      return acc;
+    }, {} as Record<string, HeroTier[]>);
+  }, [filteredHeroes]);
 
-  const allRoles = Array.from(new Set(heroes.flatMap((h) => h.role)));
-  const allLanes = Array.from(new Set(heroes.flatMap((h) => h.lane)));
+  // Hero count by tier
+  const heroCountByTier = useMemo(() => {
+    const baseHeroes = heroes.filter((hero) => {
+      if (selectedRole && !hero.role?.toString().includes(selectedRole)) return false;
+      if (selectedLane && !hero.lane?.toString().includes(selectedLane)) return false;
+      return true;
+    });
+    return baseHeroes.reduce((acc, hero) => {
+      acc[hero.tier] = (acc[hero.tier] || 0) + 1;
+      return acc;
+    }, {} as Record<string, number>);
+  }, [heroes, selectedRole, selectedLane]);
+
+  const allRoles = useMemo(() => Array.from(new Set(heroes.flatMap((h) => h.role))), [heroes]);
+  const allLanes = useMemo(() => Array.from(new Set(heroes.flatMap((h) => h.lane))), [heroes]);
+  const availableTiers = useMemo(() => TIER_ORDER.filter((t) => heroCountByTier[t] > 0), [heroCountByTier]);
+
+  const handleTierSelect = (tier: string) => {
+    setSelectedTier(tier === selectedTier || tier === "" ? null : tier);
+  };
 
   if (loading) {
     return <LoadingSkeleton variant="hero-tier" />;
   }
 
   return (
-    <main className="flex-1">
+    <main className="flex-1 min-h-screen">
       {/* Hero Banner */}
       <div className="relative overflow-hidden border-b border-white/5 bg-linear-to-b from-slate-900 via-slate-900/95 to-background">
         {/* Background Effects */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute -start-1/4 top-0 h-96 w-96 rounded-full bg-amber-500/10 blur-[100px]" />
-          <div className="absolute -end-1/4 top-1/4 h-96 w-96 rounded-full bg-purple-500/10 blur-[100px]" />
+          <div className="absolute -start-1/4 top-0 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-amber-500/10 blur-[80px] sm:blur-[100px]" />
+          <div className="absolute -end-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-purple-500/10 blur-[80px] sm:blur-[100px]" />
+          <div className="absolute bottom-0 start-1/2 -translate-x-1/2 h-32 w-full bg-linear-to-t from-background to-transparent" />
         </div>
 
-        <div className="relative max-w-350 mx-auto px-4 lg:px-8 py-12 md:py-16">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="relative max-w-350 mx-auto px-4 lg:px-8 py-8 sm:py-12 md:py-16">
+          {/* Mobile Back Button */}
+          <Button
+            asChild
+            variant="ghost"
+            size="sm"
+            className="sm:hidden mb-4 h-10 gap-2 rounded-xl border border-white/10 bg-white/5 active:scale-95"
+          >
+            <Link href="/">
+              <ArrowLeft className="size-4 rtl:rotate-180" />
+              <span>خانه</span>
+            </Link>
+          </Button>
+
+          <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
             <div className="flex-1 space-y-4">
               {/* Badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5">
@@ -154,220 +184,231 @@ export default function HeroTierPage() {
                 <span className="text-xs font-medium text-amber-400">پچ ۳۹ - متا جدید</span>
               </div>
 
-              <h1 className="text-3xl md:text-4xl lg:text-5xl font-black">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black">
                 <span className="bg-linear-to-r from-white via-white to-white/70 bg-clip-text text-transparent">
                   رده‌بندی هیروها
                 </span>
               </h1>
-              <p className="text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                فهرست کامل هیروها بر اساس قدرت و تاثیرگذاری در متای فعلی. هیروها را بر اساس نقش و لاین فیلتر کنید.
+              <p className="text-sm sm:text-base md:text-lg text-muted-foreground max-w-2xl leading-relaxed">
+                فهرست کامل هیروها بر اساس قدرت و تاثیرگذاری در متای فعلی.
               </p>
+
+              {/* Stats Pills */}
+              <div className="flex flex-wrap items-center gap-2 pt-2">
+                <div className="flex items-center gap-1.5 rounded-full bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-400">
+                  <Sparkles className="h-3.5 w-3.5" />
+                  {heroes.length} هیرو
+                </div>
+                <div className="flex items-center gap-1.5 rounded-full bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-400">
+                  <TrendingUp className="h-3.5 w-3.5" />
+                  آخرین بروزرسانی: امروز
+                </div>
+              </div>
             </div>
 
+            {/* Desktop Back Button */}
             <Button
               asChild
-              className="group h-11 gap-2 rounded-xl border border-white/10 bg-white/5 px-5 transition-all duration-300 hover:border-white/20 hover:bg-white/10"
+              className="hidden sm:flex h-11 gap-2 rounded-xl border border-white/10 bg-white/5 px-5 transition-all duration-300 hover:border-white/20 hover:bg-white/10"
             >
               <Link href="/">
                 <span>بازگشت به خانه</span>
-                <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" />
+                <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
         </div>
       </div>
 
-      <div className="max-w-350 mx-auto px-4 lg:px-8 py-8 md:py-10 space-y-8 md:space-y-10">
-        {/* Filters Section */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          {/* Role Filter */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <div className="border-b border-white/10 bg-white/5 px-4 py-3">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-cyan-400">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-cyan-500/10">
-                  <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path d="M10 2a1 1 0 011 1v1.323l3.954 1.582 1.599-.8a1 1 0 01.894 1.79l-1.233.616 1.738 5.42a1 1 0 01-.285 1.05A3.989 3.989 0 0115 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.715-5.349L10 6.477V16h2a1 1 0 110 2H8a1 1 0 110-2h2V6.477L6.237 7.582l1.715 5.349a1 1 0 01-.285 1.05A3.989 3.989 0 015 15a3.989 3.989 0 01-2.667-1.019 1 1 0 01-.285-1.05l1.738-5.42-1.233-.617a1 1 0 01.894-1.788l1.599.799L9 4.323V3a1 1 0 011-1z" />
-                  </svg>
-                </span>
-                فیلتر بر اساس نقش
-              </h3>
-            </div>
-            <div className="p-3 overflow-x-auto">
-              <div className="flex gap-2 md:flex-wrap">
-                {allRoles.map((role) => {
-                  const isSelected = selectedRole === role;
-                  return (
-                    <button
-                      key={role?.toString()}
-                      onClick={() => {
-                        selectedRole === role
-                          ? setSelectedRole(null)
-                          : setSelectedRole(role?.toString()!);
-                      }}
-                      className={`group flex flex-col items-center gap-2 rounded-xl border px-4 py-3 transition-all duration-300 ${
-                        isSelected
-                          ? "border-cyan-500/50 bg-cyan-500/20 shadow-[0_0_20px_rgba(6,182,212,0.2)]"
-                          : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10"
-                      }`}
-                    >
-                      <div className={`relative rounded-lg p-1.5 transition-all duration-300 ${isSelected ? "bg-cyan-500/20" : "bg-white/5 group-hover:bg-white/10"}`}>
-                        <Image src={roleIcons[role?.toString()!]} alt="" width={24} height={24} className="transition-transform duration-300 group-hover:scale-110" />
-                      </div>
-                      <span className={`text-[11px] font-medium transition-colors ${isSelected ? "text-cyan-400" : "text-white/70"}`}>
-                        {roleLabels[role?.toString()!]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+      {/* Main Content */}
+      <div className="max-w-350 mx-auto px-4 lg:px-8 py-6 sm:py-8 md:py-10">
+        {/* Search & Filter Bar */}
+        <div className="flex flex-col sm:flex-row gap-3 mb-6">
+          {/* Search Input */}
+          <div className="relative flex-1">
+            <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" />
+            <input
+              type="text"
+              placeholder="جستجوی هیرو..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className={cn(
+                "w-full h-12 rounded-xl border border-white/10 bg-white/5",
+                "ps-11 pe-10 text-sm text-white placeholder:text-white/40",
+                "focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50",
+                "transition-all duration-200"
+              )}
+            />
+            {searchQuery && (
+              <button
+                onClick={() => setSearchQuery("")}
+                className="absolute end-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-white/10 transition-colors"
+              >
+                <X className="h-4 w-4 text-white/40" />
+              </button>
+            )}
           </div>
 
-          {/* Lane Filter */}
-          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm">
-            <div className="border-b border-white/10 bg-white/5 px-4 py-3">
-              <h3 className="flex items-center gap-2 text-sm font-semibold text-amber-400">
-                <span className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-500/10">
-                  <svg className="h-3.5 w-3.5" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M12 1.586l-4 4v12.828l4-4V1.586zM3.707 3.293A1 1 0 002 4v10a1 1 0 00.293.707L6 18.414V5.586L3.707 3.293zM17.707 5.293L14 1.586v12.828l2.293 2.293A1 1 0 0018 16V6a1 1 0 00-.293-.707z" clipRule="evenodd" />
-                  </svg>
-                </span>
-                فیلتر بر اساس لاین
-              </h3>
-            </div>
-            <div className="p-3 overflow-x-auto">
-              <div className="flex gap-2 md:flex-wrap">
-                {allLanes.map((lane) => {
-                  const isSelected = selectedLane === lane;
-                  return (
-                    <button
-                      key={lane?.toString()}
-                      onClick={() => {
-                        selectedLane === lane
-                          ? setSelectedLane(null)
-                          : setSelectedLane(lane?.toString()!);
-                      }}
-                      className={`group flex flex-col items-center gap-2 rounded-xl border px-4 py-3 transition-all duration-300 ${
-                        isSelected
-                          ? "border-amber-500/50 bg-amber-500/20 shadow-[0_0_20px_rgba(245,158,11,0.2)]"
-                          : "border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10"
-                      }`}
-                    >
-                      <div className={`relative rounded-lg p-1.5 transition-all duration-300 ${isSelected ? "bg-amber-500/20" : "bg-white/5 group-hover:bg-white/10"}`}>
-                        <Image src={laneIcons[lane?.toString()!]} alt="" width={24} height={24} className="transition-transform duration-300 group-hover:scale-110" />
-                      </div>
-                      <span className={`text-[11px] font-medium transition-colors ${isSelected ? "text-amber-400" : "text-white/70"}`}>
-                        {laneLabels[lane?.toString()!]}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+          {/* Mobile Filter Button */}
+          <div className="flex gap-2 lg:hidden">
+            <FilterDrawer
+              roles={allRoles as string[]}
+              lanes={allLanes as string[]}
+              selectedRole={selectedRole}
+              selectedLane={selectedLane}
+              onRoleChange={setSelectedRole}
+              onLaneChange={setSelectedLane}
+              roleIcons={roleIcons}
+              laneIcons={laneIcons}
+              roleLabels={roleLabels}
+              laneLabels={laneLabels}
+            />
+
+            {/* View Mode Toggle */}
+            <div className="flex rounded-xl border border-white/10 bg-white/5 overflow-hidden">
+              <button
+                onClick={() => setViewMode("compact")}
+                className={cn(
+                  "flex items-center justify-center h-12 w-12 transition-all",
+                  viewMode === "compact"
+                    ? "bg-cyan-500/20 text-cyan-400"
+                    : "text-white/50 hover:text-white/70 hover:bg-white/5"
+                )}
+              >
+                <Grid3X3 className="h-4 w-4" />
+              </button>
+              <button
+                onClick={() => setViewMode("grid")}
+                className={cn(
+                  "flex items-center justify-center h-12 w-12 transition-all",
+                  viewMode === "grid"
+                    ? "bg-cyan-500/20 text-cyan-400"
+                    : "text-white/50 hover:text-white/70 hover:bg-white/5"
+                )}
+              >
+                <LayoutGrid className="h-4 w-4" />
+              </button>
             </div>
           </div>
         </div>
-        {/* Tier Sections */}
-        <div className="space-y-6">
-          {["SS", "S", "A", "B", "C", "D"]
-            .filter((tier) => heroesByTier[tier]?.length > 0)
-            .map((tier) => {
-              const tierColor = tierColors[tier] || {
-                bg: "bg-gray-600",
-                text: "text-gray-100",
-                border: "border-gray-400",
-              };
 
-              const tierGlow: Record<string, string> = {
-                SS: "shadow-purple-500/20",
-                S: "shadow-red-500/20",
-                A: "shadow-orange-500/20",
-                B: "shadow-yellow-500/20",
-                C: "shadow-blue-500/20",
-                D: "shadow-gray-500/20",
-              };
+        {/* Layout Container */}
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Sidebar Filters - Desktop */}
+          <aside className="hidden lg:block w-72 shrink-0 space-y-4">
+            <DesktopFilterBar
+              roles={allRoles as string[]}
+              lanes={allLanes as string[]}
+              selectedRole={selectedRole}
+              selectedLane={selectedLane}
+              onRoleChange={setSelectedRole}
+              onLaneChange={setSelectedLane}
+              roleIcons={roleIcons}
+              laneIcons={laneIcons}
+              roleLabels={roleLabels}
+              laneLabels={laneLabels}
+            />
 
-              const tierDescriptions: Record<string, string> = {
-                SS: "هیروهای متا - قوی‌ترین انتخاب‌ها",
-                S: "هیروهای برتر - بسیار قوی",
-                A: "هیروهای عالی - انتخاب مطمئن",
-                B: "هیروهای خوب - کارایی مناسب",
-                C: "هیروهای متوسط - نیاز به مهارت",
-                D: "هیروهای ضعیف - غیر پیشنهادی",
-              };
+            {/* Desktop View Toggle */}
+            <div className="rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-4">
+              <p className="text-xs font-medium text-white/50 mb-3">نمایش</p>
+              <div className="flex gap-2">
+                <button
+                  onClick={() => setViewMode("compact")}
+                  className={cn(
+                    "flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 transition-all",
+                    viewMode === "compact"
+                      ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
+                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10"
+                  )}
+                >
+                  <Grid3X3 className="h-4 w-4" />
+                  <span className="text-xs font-medium">فشرده</span>
+                </button>
+                <button
+                  onClick={() => setViewMode("grid")}
+                  className={cn(
+                    "flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 transition-all",
+                    viewMode === "grid"
+                      ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
+                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10"
+                  )}
+                >
+                  <LayoutGrid className="h-4 w-4" />
+                  <span className="text-xs font-medium">گرید</span>
+                </button>
+              </div>
+            </div>
+          </aside>
 
-              return (
-                <Card key={tier} className={`overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm p-0 transition-all duration-300 hover:shadow-lg ${tierGlow[tier]}`}>
-                  <div className="flex flex-col sm:flex-row">
-                    {/* Tier Badge Section */}
-                    <div
-                      className={`${tierColor.bg} relative flex flex-row sm:flex-col items-center justify-center gap-2 sm:gap-1 px-6 py-4 sm:py-8 sm:min-w-28 text-center`}
-                    >
-                      {/* Shine effect */}
-                      <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+          {/* Main Content Area */}
+          <div className="flex-1 min-w-0 space-y-6">
+            {/* Tier Navigation */}
+            {/* <TierNav
+              tiers={availableTiers}
+              activeTier={selectedTier}
+              onTierSelect={handleTierSelect}
+              heroCountByTier={heroCountByTier}
+            /> */}
 
-                      <div className="text-4xl sm:text-5xl font-black text-white drop-shadow-lg">
-                        {tier}
-                      </div>
-                      <div className="text-xs sm:text-sm font-medium text-white/80">
-                        {heroesByTier[tier].length} هیرو
-                      </div>
-                    </div>
+            {/* Results Info */}
+            {(selectedRole || selectedLane || searchQuery) && (
+              <div className="flex items-center justify-between rounded-xl border border-white/10 bg-white/5 px-4 py-3">
+                <p className="text-sm text-white/70">
+                  <span className="font-bold text-white">{filteredHeroes.length}</span> هیرو یافت شد
+                </p>
+                <button
+                  onClick={() => {
+                    setSelectedRole(null);
+                    setSelectedLane(null);
+                    setSearchQuery("");
+                  }}
+                  className="text-xs font-medium text-cyan-400 hover:text-cyan-300 transition-colors"
+                >
+                  پاک کردن فیلترها
+                </button>
+              </div>
+            )}
 
-                    {/* Hero Grid Section */}
-                    <div className="flex-1 p-4 md:p-6">
-                      <div className="mb-4 flex items-center gap-2">
-                        <span className={`h-5 w-1 rounded-full ${tierColor.bg}`} />
-                        <h3 className="text-base md:text-lg font-bold text-white">
-                          {tierDescriptions[tier]}
-                        </h3>
-                      </div>
+            {/* Tier Sections */}
+            <div className="space-y-6">
+              {TIER_ORDER
+                .filter((tier) => heroesByTier[tier]?.length > 0)
+                .map((tier) => (
+                  <TierSection
+                    key={tier}
+                    tier={tier}
+                    heroes={heroesByTier[tier]}
+                    roleIcons={roleIcons}
+                    variant={viewMode}
+                  />
+                ))}
+            </div>
 
-                      <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3">
-                        {heroesByTier[tier].map((hero) => (
-                          <Link href={`/heroes/${hero.hero_name}`} key={hero.hero_id}>
-                            <div className="group cursor-pointer">
-                              <div
-                                className={`relative overflow-hidden rounded-xl border ${tierColor.border} bg-black/20 p-2 transition-all duration-300 hover:scale-[1.02] hover:-translate-y-1 hover:shadow-lg hover:bg-black/40`}
-                              >
-                                {/* Hero Image */}
-                                <div className="relative aspect-square overflow-hidden rounded-lg bg-black/30">
-                                  <Image
-                                    src={hero.img_src || "./placeholder.svg"}
-                                    alt={hero.hero_name}
-                                    fill
-                                    className="object-cover transition-transform duration-300 group-hover:scale-110"
-                                  />
-
-                                  {/* Role Icon */}
-                                  <div className="absolute -top-1 -end-1 flex h-6 w-6 items-center justify-center rounded-full bg-slate-900/90 ring-1 ring-white/10">
-                                    <Image
-                                      src={roleIcons[hero.role?.toString() as string]}
-                                      alt={hero.role?.toString() as string}
-                                      width={14}
-                                      height={14}
-                                    />
-                                  </div>
-
-                                  {/* Tier mini badge */}
-                                  <div className={`absolute bottom-1 start-1 rounded px-1.5 py-0.5 text-[10px] font-bold text-white ${tierColor.bg}`}>
-                                    {tier}
-                                  </div>
-                                </div>
-
-                                {/* Hero Name */}
-                                <p className="mt-2 truncate text-center text-xs font-semibold text-white transition-colors group-hover:text-cyan-400">
-                                  {hero.hero_name}
-                                </p>
-                              </div>
-                            </div>
-                          </Link>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </Card>
-              );
-            })}
+            {/* Empty State */}
+            {filteredHeroes.length === 0 && (
+              <div className="flex flex-col items-center justify-center py-16 text-center">
+                <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/5 mb-4">
+                  <Search className="h-7 w-7 text-white/30" />
+                </div>
+                <h3 className="text-lg font-semibold text-white mb-2">هیرویی یافت نشد</h3>
+                <p className="text-sm text-white/50 max-w-sm">
+                  با فیلترهای انتخاب شده هیرویی پیدا نشد. لطفاً فیلترها را تغییر دهید.
+                </p>
+                <Button
+                  onClick={() => {
+                    setSelectedRole(null);
+                    setSelectedLane(null);
+                    setSelectedTier(null);
+                    setSearchQuery("");
+                  }}
+                  className="mt-6 h-10 rounded-xl bg-cyan-500 hover:bg-cyan-600"
+                >
+                  پاک کردن فیلترها
+                </Button>
+              </div>
+            )}
+          </div>
         </div>
       </div>
     </main>
