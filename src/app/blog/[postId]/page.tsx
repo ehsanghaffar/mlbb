@@ -71,7 +71,7 @@ export default async function BlogPostPage({ params }: { params: { postId: strin
       <div className="max-w-4xl mx-auto px-4 lg:px-8">
         {/* Back Button */}
         <Link href="/blog" className="inline-flex items-center gap-2 text-primary hover:text-primary/80 mb-8 transition-colors">
-          <ArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4 rtl:rotate-180" />
           <span>بازگشت به وبلاگ</span>
         </Link>
 
@@ -116,7 +116,7 @@ export default async function BlogPostPage({ params }: { params: { postId: strin
 
             {/* Share */}
             <Button variant="outline" size="sm" className="border-white/10 hover:bg-white/5">
-              <Share2 className="h-4 w-4 mr-2" />
+              <Share2 className="h-4 w-4 me-2" />
               اشتراک
             </Button>
           </div>

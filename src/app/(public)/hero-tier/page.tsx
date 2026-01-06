@@ -152,7 +152,7 @@ export default function HeroTierPage() {
                 <span  className="flex items-center gap-2">
                   بازگشت به خانه
                 </span>
-                <ArrowLeft className="size-4" />
+                <ArrowLeft className="size-4 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
@@ -253,7 +253,7 @@ export default function HeroTierPage() {
                       </h3>
                       <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-10 gap-3 md:gap-3.5">
                         {heroesByTier[tier].map((hero) => (
-                          <Link href={`/heroes/${hero.hero_id}`} key={hero.hero_id}>
+                          <Link href={`/heroes/${hero.hero_name}`} key={hero.hero_id}>
                             <div key={hero.hero_id} className="group cursor-pointer">
                               <div
                                 className={`relative overflow-hidden rounded-xl bg-charcoal border-2 ${tierColor.border} bg-opacity-50 group-hover:border-teal group-hover:bg-opacity-70 transition-all duration-300 transform group-hover:-translate-y-1 group-hover:shadow-lg p-2`}
@@ -266,7 +266,7 @@ export default function HeroTierPage() {
                                     className="object-cover rounded-lg group-hover:scale-110 transition-transform duration-300 filter group-hover:brightness-110"
                                   />
                                   {/* add role icon */}
-                                  <div className="absolute -top-1 -right-1 bg-gray-900 rounded-full w-6 h-6 flex items-center justify-center">
+                                  <div className="absolute -top-1 -end-1 bg-gray-900 rounded-full w-6 h-6 flex items-center justify-center">
                                     <Image
                                       src={roleIcons[hero.role?.toString() as string]}
                                       alt={hero.role?.toString() as string}

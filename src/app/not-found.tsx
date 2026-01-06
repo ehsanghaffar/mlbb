@@ -31,13 +31,13 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
             <Button asChild size="lg" className="w-full sm:w-auto">
               <Link href="/">
-                <Home className="ml-2" />
+                <Home className="ms-2" />
                 بازگشت به صفحه اصلی
               </Link>
             </Button>
             <Button asChild variant="outline" size="lg" className="w-full sm:w-auto">
               <Link href="/hero-tier">
-                <Search className="ml-2" />
+                <Search className="ms-2" />
                 مشاهده رده‌بندی هیروها
               </Link>
             </Button>

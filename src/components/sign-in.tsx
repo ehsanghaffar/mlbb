@@ -11,7 +11,7 @@ export default function SignInButton() {
     >
       <Button className="cursor-pointer" variant="outline" size="sm" type="submit">
         ورود
-        <Google className="ml-2 size-3" />
+        <Google className="ms-2 size-3" />
       </Button>
     </form>
   );

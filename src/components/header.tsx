@@ -39,10 +39,10 @@ export async function Header() {
               <Input
                 type="text"
                 placeholder="جستجوی هیرو..."
-                className="h-11 w-full px-4 pl-10 text-sm bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors rounded-(--radius-md)"
+                className="h-11 w-full px-4 ps-10 text-sm bg-white/5 border-white/10 hover:bg-white/10 hover:border-white/20 transition-colors rounded-(--radius-md)"
                 dir="rtl"
               />
-              <div className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none">
+              <div className="absolute start-3 top-1/2 -translate-y-1/2 pointer-events-none">
                 <Search className="size-4 text-muted-foreground" />
               </div>
             </div>
