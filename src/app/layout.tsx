@@ -1,13 +1,11 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
-// @ts-ignore
 import "./globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@/components/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
-import { ThemeProvider } from "@/components/theme-provider";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
@@ -93,26 +91,19 @@ export default function RootLayout({
   return (
     <html lang="fa" dir="rtl" suppressHydrationWarning>
       <body className={`${vazirmatn.className} font-sans antialiased`} suppressHydrationWarning>
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="min-h-screen bg-rich-black text-pure-white flex">
-            <SidebarProvider>
-              <AppSidebar />
-              <div className="flex-1 flex flex-col min-w-0">
-                <Header />
-                <SidebarTrigger />
-                {children}
-                <Footer />
-              </div>
-              <MobileBottomNav />
-            </SidebarProvider>
-          </div>
-          <Toaster />
-        </ThemeProvider>
+        <div className="min-h-screen bg-rich-black text-pure-white flex">
+          <SidebarProvider>
+            <AppSidebar />
+            <div className="flex-1 flex flex-col min-w-0">
+              <Header />
+              <SidebarTrigger />
+              {children}
+              <Footer />
+            </div>
+            <MobileBottomNav />
+          </SidebarProvider>
+        </div>
+        <Toaster />
         <Analytics />
       </body>
     </html>

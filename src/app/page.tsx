@@ -1,20 +1,19 @@
 import { HeroSection } from "@/components/hero-section";
-import { FeatureCards } from "@/components/feature-cards";
-import { fetchHerosByTier } from "@/lib/actions/heros.actions";
-import { Suspense } from "react";
-import { LoadingSkeleton } from "@/components/loading-skeleton";
-import { Tier } from "@/types/hero";
+import { fetchMLBBHomeData } from "@/lib/actions/mlbb-io.actions";
+import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 
 export default async function Home() {
-  const metaHeros = fetchHerosByTier(Tier.Ss);
+  const homeData = await fetchMLBBHomeData();
 
   return (
     <main className="flex-1">
-      <div className="max-w-[1400px] mx-auto px-4 lg:px-8 py-12 space-y-12">
+      <div className="max-w-350 mx-auto px-4 lg:px-8 py-12 space-y-12">
         <HeroSection />
-        <Suspense fallback={<LoadingSkeleton variant="card" count={6} />}>
-          <FeatureCards metaHeros={metaHeros} />
-        </Suspense>
+        <section className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-max">
+            <TopTiersHeroesCard heroes={homeData.data.topTierHeroes} />
+          </div>
+        </section>
       </div>
     </main>
   );
