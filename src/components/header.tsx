@@ -58,14 +58,6 @@ export async function Header() {
 
           {/* Right side actions */}
           <div className="flex items-center gap-2">
-            {/* Mobile search button */}
-            <Button
-              size="icon"
-              variant="ghost"
-              className="h-9 w-9 rounded-xl border border-white/10 bg-white/5 text-muted-foreground transition-all duration-300 hover:border-white/20 hover:bg-white/10 hover:text-white md:hidden"
-            >
-              <Search className="size-4" />
-            </Button>
 
             {/* Auth */}
             {session?.user ? (

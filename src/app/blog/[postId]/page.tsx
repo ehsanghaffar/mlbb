@@ -74,14 +74,14 @@ export default async function BlogPostPage({ params }: { params: { postId: strin
         <div className="absolute right-1/4 bottom-0 h-96 w-96 rounded-full bg-purple-500/5 blur-[150px]" />
       </div>
 
-      <div className="relative max-w-4xl mx-auto px-4 lg:px-8">
+      <div className="relative max-w-5xl mx-auto px-4 lg:px-8">
         {/* Back Button */}
         <Link
           href="/blog"
           className="group mb-8 inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 backdrop-blur-sm transition-all hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-cyan-400"
         >
-          <ArrowRight className="h-4 w-4 transition-transform group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" />
           <span>بازگشت به وبلاگ</span>
+          <ArrowRight className="h-4 w-4 transition-transform group-hover:-translate-x-1 rtl:rotate-180 rtl:group-hover:translate-x-1" />
         </Link>
 
         {/* Post Header */}
@@ -102,7 +102,7 @@ export default async function BlogPostPage({ params }: { params: { postId: strin
           </p>
 
           {/* Meta Info */}
-          <div className="flex flex-wrap items-center gap-6 pt-6 border-t border-white/10">
+          <div className="flex flex-wrap items-center gap-4 pt-6 border-t border-white/10">
             {/* Author */}
             <div className="flex items-center gap-3">
               <Avatar className="h-11 w-11 ring-2 ring-cyan-500/20">
@@ -118,12 +118,6 @@ export default async function BlogPostPage({ params }: { params: { postId: strin
             </div>
 
             {/* Read Time */}
-            <div className="flex items-center gap-2 text-white/60 text-sm">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-white/5">
-                <Clock className="h-4 w-4" />
-              </div>
-              <span>{post.readTime}</span>
-            </div>
 
             {/* Share */}
             <Button variant="outline" size="sm" className="rounded-xl border-white/10 bg-white/5 hover:border-white/20 hover:bg-white/10">

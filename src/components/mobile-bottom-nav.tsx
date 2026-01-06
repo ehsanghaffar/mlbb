@@ -13,7 +13,7 @@ const navItems = [
     color: "cyan",
   },
   {
-    name: "تایر هیروها",
+    name: "هیروها",
     href: "/hero-tier",
     icon: Trophy,
     color: "amber",

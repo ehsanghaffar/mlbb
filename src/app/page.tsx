@@ -1,4 +1,4 @@
-import { HeroSection } from "@/components/hero-section";
+import { HeroSection } from "@/components/home/hero-section";
 import { fetchMLBBHomeData } from "@/lib/actions/mlbb-io.actions";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 import { QuickStats } from "@/components/home/quick-stats";

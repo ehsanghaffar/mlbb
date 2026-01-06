@@ -2,6 +2,8 @@
 
 import { TrendingUp, Trophy, Users, Target } from "lucide-react";
 import { TopHeroesByRate } from "@/types/mlbb.io";
+import Image from "next/image";
+import { Avatar, AvatarFallback, AvatarImage } from "../ui/avatar";
 
 interface QuickStatsProps {
   topByWinRate: TopHeroesByRate[];
@@ -18,6 +20,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
       value: topWinner?.hero_name || "N/A",
       subValue: topWinner?.win_rate ? `${topWinner.win_rate.toFixed(1)}%` : "—",
       icon: Trophy,
+      photo: topWinner.img_src,
       color: "from-amber-400 to-yellow-500",
       bgColor: "bg-amber-500/10",
       textColor: "text-amber-400",
@@ -27,12 +30,13 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
       value: topPicked?.hero_name || "N/A",
       subValue: topPicked?.pick_rate ? `${topPicked.pick_rate.toFixed(1)}%` : "—",
       icon: Users,
+      photo: topPicked.img_src,
       color: "from-cyan-400 to-blue-500",
       bgColor: "bg-cyan-500/10",
       textColor: "text-cyan-400",
     },
     {
-      label: "هیروهای متا",
+      label: "هیروها",
       value: "+۱۲۰",
       subValue: "هیرو فعال",
       icon: Target,
@@ -42,7 +46,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
     },
     {
       label: "آخرین آپدیت",
-      value: "پچ ۱.۸.۹۴",
+      value: "فصل ۳۹",
       subValue: "به‌روز",
       icon: TrendingUp,
       color: "from-green-400 to-emerald-500",
@@ -65,8 +69,19 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
             />
 
             <div className="relative z-10 flex flex-col gap-3">
-              <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${stat.bgColor}`}>
-                <stat.icon className={`h-5 w-5 ${stat.textColor}`} />
+              <div
+                className={`flex size-10 items-center justify-center rounded-xl ${stat.bgColor}`}
+              >
+                {stat.photo ? (
+                  <Avatar className="rounded-full">
+                    <AvatarImage src={stat.photo} alt={stat.subValue} />
+                    <AvatarFallback className="rounded-xl bg-linear-to-br from-cyan-600 to-cyan-900 text-sm text-white">
+                      {stat.value.charAt(0)}
+                    </AvatarFallback>
+                  </Avatar>
+                ) : (
+                  <stat.icon className={`h-5 w-5 ${stat.textColor}`} />
+                )}
               </div>
 
               <div>
