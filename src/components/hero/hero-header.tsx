@@ -10,12 +10,28 @@ interface HeroHeaderProps {
 }
 
 const tierConfig: Record<string, { bg: string; glow: string; border: string }> = {
-  SS: { bg: "from-purple-500 to-purple-600", glow: "shadow-purple-500/40", border: "border-purple-500/50" },
+  SS: {
+    bg: "from-purple-500 to-purple-600",
+    glow: "shadow-purple-500/40",
+    border: "border-purple-500/50",
+  },
   S: { bg: "from-red-500 to-red-600", glow: "shadow-red-500/40", border: "border-red-500/50" },
-  A: { bg: "from-orange-500 to-orange-600", glow: "shadow-orange-500/40", border: "border-orange-500/50" },
+  A: {
+    bg: "from-orange-500 to-orange-600",
+    glow: "shadow-orange-500/40",
+    border: "border-orange-500/50",
+  },
   B: { bg: "from-blue-500 to-blue-600", glow: "shadow-blue-500/40", border: "border-blue-500/50" },
-  C: { bg: "from-emerald-500 to-emerald-600", glow: "shadow-emerald-500/40", border: "border-emerald-500/50" },
-  D: { bg: "from-slate-500 to-slate-600", glow: "shadow-slate-500/40", border: "border-slate-500/50" },
+  C: {
+    bg: "from-emerald-500 to-emerald-600",
+    glow: "shadow-emerald-500/40",
+    border: "border-emerald-500/50",
+  },
+  D: {
+    bg: "from-slate-500 to-slate-600",
+    glow: "shadow-slate-500/40",
+    border: "border-slate-500/50",
+  },
 };
 
 export function HeroHeader({ hero }: HeroHeaderProps) {
@@ -36,7 +52,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
           asChild
           variant="ghost"
           size="sm"
-          className="h-11 min-w-11 gap-2 rounded-xl border border-white/10 bg-white/5 px-3 active:scale-95 transition-all duration-200"
+          className="h-11 min-w-11 gap-2 text-white rounded-xl border border-white/10 bg-white/5 px-3 active:scale-95 transition-all duration-200"
         >
           <Link href="/hero-tier">
             <ArrowLeft className="size-5 rtl:rotate-180" />
@@ -45,7 +61,9 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
         </Button>
 
         {/* Tier Badge on Mobile Header */}
-        <div className={`rounded-lg bg-linear-to-r ${tier.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier.glow}`}>
+        <div
+          className={`rounded-lg bg-linear-to-r ${tier.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier.glow}`}
+        >
           {hero.tier}
         </div>
       </div>
@@ -53,7 +71,6 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
       <div className="relative p-4 sm:p-6 md:p-8">
         {/* Mobile Layout: Centered hero profile */}
         <div className="flex flex-col items-center text-center sm:flex-row sm:items-start sm:text-start gap-4 sm:gap-6 md:gap-8">
-
           {/* Hero Image Section */}
           <motion.div
             initial={shouldReduceMotion ? false : { opacity: 0, scale: 0.9 }}
@@ -61,22 +78,28 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <div className="relative shrink-0">
-            {/* Glow Effect */}
-            <div className={`absolute inset-0 rounded-2xl bg-linear-to-br ${tier.bg} opacity-30 blur-xl sm:blur-2xl`} />
-
-            {/* Image Container - larger touch target */}
-            <div className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 ${tier.border} bg-black/30`}>
-              <img
-                src={hero.img_src || "/placeholder.svg"}
-                alt={hero.hero_name || "Hero Image"}
-                className="h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 object-cover"
+              {/* Glow Effect */}
+              <div
+                className={`absolute inset-0 rounded-2xl bg-linear-to-br ${tier.bg} opacity-30 blur-xl sm:blur-2xl`}
               />
 
-              {/* Tier Badge - Hidden on mobile (shown in header instead) */}
-              <div className={`hidden sm:block absolute top-2 start-2 rounded-lg bg-linear-to-r ${tier.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier.glow}`}>
-                {hero.tier}
+              {/* Image Container - larger touch target */}
+              <div
+                className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 ${tier.border} bg-black/30`}
+              >
+                <img
+                  src={hero.img_src || "/placeholder.svg"}
+                  alt={hero.hero_name || "Hero Image"}
+                  className="h-28 w-28 sm:h-36 sm:w-36 md:h-44 md:w-44 object-cover"
+                />
+
+                {/* Tier Badge - Hidden on mobile (shown in header instead) */}
+                <div
+                  className={`hidden sm:block absolute top-2 start-2 rounded-lg bg-linear-to-r ${tier.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier.glow}`}
+                >
+                  {hero.tier}
+                </div>
               </div>
-            </div>
             </div>
           </motion.div>
 
@@ -86,72 +109,78 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
           >
-            <div className="flex-1 space-y-4 sm:space-y-5">
-            {/* Header with name and back button */}
-            <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-3 sm:gap-4">
-              <div className="space-y-2 sm:space-y-3">
-                {/* Hero Name - Responsive sizing */}
-                <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight">
-                  {hero.hero_name}
-                </h1>
+            <div className="flex-1 flex flex-col space-y-4 sm:space-y-5">
+              {/* Header with name and back button */}
+              <div className="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-3 sm:gap-4">
+                <div className="space-y-2 sm:space-y-3">
+                  {/* Hero Name - Responsive sizing */}
+                  <h1 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-black text-white leading-tight">
+                    {hero.hero_name}
+                  </h1>
 
-                {/* Score Badge - Touch-friendly size */}
-                <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-2 sm:px-4 sm:py-2 pointer-coarse:px-4 pointer-coarse:py-2.5">
-                  <Star className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 fill-amber-400" />
-                  <span className="text-base sm:text-lg font-bold text-amber-400">
-                    {hero.score?.toLocaleString("fa-IR")}
-                  </span>
-                  <span className="text-xs sm:text-sm text-amber-400/70">امتیاز متا</span>
+                  {/* Score Badge - Touch-friendly size */}
+                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-2 sm:px-4 sm:py-2 pointer-coarse:px-4 pointer-coarse:py-2.5">
+                    <Star className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 fill-amber-400" />
+                    <span className="text-base sm:text-lg font-bold text-amber-400">
+                      {hero.score?.toLocaleString("fa-IR")}
+                    </span>
+                    <span className="text-xs sm:text-sm text-amber-400/70">امتیاز متا</span>
+                  </div>
                 </div>
+
+                {/* Desktop Back Button - Min 44px touch target */}
+                <Button
+                  asChild
+                  className="hidden sm:flex text-white h-11 min-h-11 gap-2 rounded-xl border border-white/10 bg-white/5 px-4 transition-all duration-300 hover:border-white/20 hover:bg-white/10 active:scale-95"
+                >
+                  <Link href="/hero-tier">
+                    <span className="text-sm font-medium">لیست هیروها</span>
+                    <ArrowRight className="size-4 rtl:rotate-180" />
+                  </Link>
+                </Button>
               </div>
 
-              {/* Desktop Back Button - Min 44px touch target */}
-              <Button
-                asChild
-                className="hidden sm:flex h-11 min-h-[44px] gap-2 rounded-xl border border-white/10 bg-white/5 px-4 transition-all duration-300 hover:border-white/20 hover:bg-white/10 active:scale-95"
-              >
-                <Link href="/hero-tier">
-                  <span className="text-sm font-medium">لیست هیروها</span>
-                  <ArrowRight className="size-4 rtl:rotate-180" />
-                </Link>
-              </Button>
-            </div>
-
-            {/* Stats Grid - Mobile-first: 1 column, then 2, then 3 */}
-            <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pointer-coarse:gap-3">
-              {/* Role */}
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10">
-                <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-cyan-500/10 shrink-0">
-                  <Swords className="size-5 sm:size-4 text-cyan-400" />
+              {/* Stats Grid - Mobile-first: 1 column, then 2, then 3 */}
+              <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pointer-coarse:gap-3">
+                {/* Role */}
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10">
+                  <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-cyan-500/10 shrink-0">
+                    <Swords className="size-5 sm:size-4 text-cyan-400" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-muted-foreground">نقش</p>
+                    <p className="text-sm font-medium text-white truncate">
+                      {hero.role?.toString()}
+                    </p>
+                  </div>
                 </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">نقش</p>
-                  <p className="text-sm font-medium text-white truncate">{hero.role?.toString()}</p>
+
+                {/* Lane */}
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10">
+                  <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-amber-500/10 shrink-0">
+                    <MapPin className="size-5 sm:size-4 text-amber-400" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-muted-foreground">لاین</p>
+                    <p className="text-sm font-medium text-white truncate">
+                      {hero.lane?.toString()}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Specialty - Full width on smallest screens */}
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10 min-[400px]:col-span-2 sm:col-span-1">
+                  <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-purple-500/10 shrink-0">
+                    <Sparkles className="size-5 sm:size-4 text-purple-400" />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-xs text-muted-foreground">ویژگی</p>
+                    <p className="text-sm font-medium text-white truncate">
+                      {hero.speciality?.toString()}
+                    </p>
+                  </div>
                 </div>
               </div>
-
-              {/* Lane */}
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10">
-                <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-amber-500/10 shrink-0">
-                  <MapPin className="size-5 sm:size-4 text-amber-400" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">لاین</p>
-                  <p className="text-sm font-medium text-white truncate">{hero.lane?.toString()}</p>
-                </div>
-              </div>
-
-              {/* Specialty - Full width on smallest screens */}
-              <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10 min-[400px]:col-span-2 sm:col-span-1">
-                <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-purple-500/10 shrink-0">
-                  <Sparkles className="size-5 sm:size-4 text-purple-400" />
-                </div>
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs text-muted-foreground">ویژگی</p>
-                  <p className="text-sm font-medium text-white truncate">{hero.speciality?.toString()}</p>
-                </div>
-              </div>
-            </div>
             </div>
           </motion.div>
         </div>

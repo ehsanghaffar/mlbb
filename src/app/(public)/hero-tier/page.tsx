@@ -13,6 +13,7 @@ import {
   Grid3X3,
   Sparkles,
   TrendingUp,
+  ArrowRight,
 } from "lucide-react";
 import { fetchMLBBHeroTierData } from "@/lib/actions/mlbb-io.actions";
 import { HeroTier } from "@/types/mlbb.io";
@@ -165,11 +166,11 @@ export default function HeroTierPage() {
             asChild
             variant="ghost"
             size="sm"
-            className="sm:hidden mb-4 h-10 gap-2 rounded-xl border border-white/10 bg-white/5 active:scale-95"
+            className="sm:hidden mb-4 h-10 text-white gap-2 rounded-xl border border-white/10 bg-white/5 active:scale-95"
           >
             <Link href="/">
-              <ArrowLeft className="size-4 rtl:rotate-180" />
               <span>خانه</span>
+              <ArrowRight className="size-4 rtl:rotate-180" />
             </Link>
           </Button>
 
@@ -209,11 +210,11 @@ export default function HeroTierPage() {
             {/* Desktop Back Button */}
             <Button
               asChild
-              className="hidden sm:flex h-11 gap-2 rounded-xl border border-white/10 bg-white/5 px-5 transition-all duration-300 hover:border-white/20 hover:bg-white/10"
+              className="hidden sm:flex h-11 text-white gap-2 rounded-xl border border-white/10 bg-white/5 px-5 transition-all duration-300 hover:border-white/20 hover:bg-white/10"
             >
               <Link href="/">
                 <span>بازگشت به خانه</span>
-                <ArrowLeft className="size-4 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180" />
+                <ArrowRight className="size-4 transition-transform duration-300 group-hover:-translate-x-1 rtl:rotate-180" />
               </Link>
             </Button>
           </div>
