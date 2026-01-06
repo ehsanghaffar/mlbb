@@ -27,7 +27,9 @@ interface TierCardProps {
 }
 
 // Tier-based styling configuration
-const tierConfig: Record<string, { glow: string; accent: string; border: string; badge: string }> = {
+type TierConfigValue = { glow: string; accent: string; border: string; badge: string };
+
+const tierConfig: Record<string, TierConfigValue> = {
   SS: { glow: "shadow-amber-500/30", accent: "text-amber-400", border: "border-amber-500/30", badge: "bg-amber-500/20 text-amber-300" },
   S: { glow: "shadow-purple-500/30", accent: "text-purple-400", border: "border-purple-500/30", badge: "bg-purple-500/20 text-purple-300" },
   A: { glow: "shadow-cyan-500/30", accent: "text-cyan-400", border: "border-cyan-500/30", badge: "bg-cyan-500/20 text-cyan-300" },
@@ -106,7 +108,7 @@ export function TierCard({
   );
 }
 
-function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: typeof tierConfig.SS }) {
+function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: TierConfigValue }) {
   // Determine movement icon and color
   const getMovementInfo = () => {
     if (!hero.movement) return null;
