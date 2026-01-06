@@ -5,7 +5,7 @@ export function HeroSection() {
   return (
     <section className="w-full">
       <div className="mx-auto max-w-3xl text-center space-y-5">
-        <h1 className="font-bold bg-linear-to-b from-cyan-300 via-cyan-400 to-cyan-500 bg-clip-text text-transparent glow-text-primary text-2xl md:text-4xl lg:text-5xl leading-tight">
+        <h1 className="font-bold bg-linear-to-b from-cyan-300 via-cyan-400 to-cyan-700 bg-clip-text text-transparent glow-text-primary text-2xl md:text-4xl lg:text-5xl leading-tight">
           به دنیای موبایل لجندز خوش اومدی!
         </h1>
         <p className="text-xs md:text-base lg:text-lg text-muted-foreground">
@@ -27,7 +27,7 @@ export function HeroSection() {
         </div>
         <div className="flex items-center gap-2">
           <span className="inline-block h-2 w-2 rounded-full bg-linear-to-r from-hero-gradient-start to-hero-gradient-end" />
-          <span>روی انتخاب هیرو و ترکیب تیم تمرکز دارد</span>
+          <span>تمرکز روی انتخاب هیرو و ترکیب </span>
         </div>
       </div>
     </section>

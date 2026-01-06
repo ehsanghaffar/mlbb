@@ -1,15 +1,35 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-export function Sidebar() {
-  const [isOpen, setIsOpen] = useState(true);
+interface SidebarProp {
+  isOpen?: boolean;
+  onToggle?: () => void;
+}
 
-  const navigation = [
+interface NavItem {
+  name: string;
+  href: string;
+  active?: boolean;
+}
+
+interface NavSection {
+  title: string;
+  items: NavItem[];
+}
+
+export function Sidebar({ isOpen: initialIsOpen = true, onToggle }: SidebarProp) {
+  const [isOpen, setIsOpen] = useState(initialIsOpen);
+
+  useEffect(() => {
+    setIsOpen(initialIsOpen);
+  }, [initialIsOpen]);
+
+  const navigation: NavSection[] = [
     {
       title: "داشبورد",
       items: [
@@ -86,7 +106,7 @@ export function Sidebar() {
     <>
       <aside
         className={cn(
-          "fixed lg:sticky hidden top-0 right-0 h-screen bg-sidebar border-l border-white/5 z-40 transition-transform duration-300",
+          "fixed lg:sticky hidden lg:block top-0 right-0 h-screen bg-sidebar border-l border-white/5 z-40 transition-transform duration-300",
           isOpen ? "translate-x-0" : "translate-x-full lg:translate-x-0",
           isOpen ? "w-64" : "lg:w-0"
         )}
@@ -105,7 +125,10 @@ export function Sidebar() {
             <Button
               variant="ghost"
               size="icon"
-              onClick={() => setIsOpen(!isOpen)}
+              onClick={() => {
+                setIsOpen(!isOpen);
+                if (onToggle) onToggle();
+              }}
               className="h-8 w-8 hover:bg-white/10"
               aria-label="بستن منو"
             >
@@ -127,7 +150,6 @@ export function Sidebar() {
                         href={item.href}
                         className={cn(
                           "flex items-center gap-2 px-3 py-2 rounded-lg text-xs lg:text-sm transition-all",
-                          // @ts-ignore
                           item.active
                             ? "bg-primary/10 text-primary font-medium border-r-2 border-primary"
                             : "text-muted-foreground hover:bg-white/5 hover:text-foreground"
@@ -136,7 +158,6 @@ export function Sidebar() {
                         <span
                           className={cn(
                             "h-1.5 w-1.5 rounded-full transition-all",
-                            // @ts-ignore
                             item.active ? "bg-primary scale-100" : "bg-transparent scale-0"
                           )}
                         />
