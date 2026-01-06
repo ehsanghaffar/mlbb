@@ -17,7 +17,7 @@
   --blue-glow: #0ea5e9;
   --slate-muted: #64748b;
 
-/* Semantic design tokens */
+  /* Semantic design tokens */
   --background: var(--rich-black);
   --foreground: var(--pure-white);
   --card: var(--glass-dark);
@@ -65,12 +65,11 @@
 
   /* glass variables */
   --glass-bg: linear-gradient(135deg,
-    rgba(255, 255, 255, 0.15) 0%,
-    rgba(255, 255, 255, 0.12) 25%,
-    rgba(240, 248, 255, 0.13) 50%,
-    rgba(255, 255, 255, 0.11) 75%,
-    rgba(230, 240, 255, 0.12) 100%
-  );
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(255, 255, 255, 0.12) 25%,
+      rgba(240, 248, 255, 0.13) 50%,
+      rgba(255, 255, 255, 0.11) 75%,
+      rgba(230, 240, 255, 0.12) 100%);
   --blur: 10px;
   --glass-border: rgba(255, 255, 255, 0.12);
   /* Minimal shadows with subtle inner glow - Apple standard */
@@ -150,11 +149,14 @@
 
 
   --animate-wiggle: wiggle 1s ease-in-out infinite;
+
   @keyframes wiggle {
+
     0%,
     100% {
       transform: rotate(-3deg);
     }
+
     50% {
       transform: rotate(3deg);
     }
@@ -169,6 +171,7 @@
   * {
     @apply border-border outline-ring/50;
   }
+
   body {
     @apply bg-background text-foreground;
   }
