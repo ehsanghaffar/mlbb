@@ -221,6 +221,33 @@ function MatchupColumn({
 
   const colors = getTypeColors();
 
+  // Tier order for sorting (SS is highest)
+  const tierOrder: Record<string, number> = {
+    "SS": 6,
+    "S": 5,
+    "A": 4,
+    "B": 3,
+    "C": 2,
+    "D": 1,
+  };
+
+  // Sort heroes based on selected sort value
+  const sortedHeroes = [...heroes].sort((a, b) => {
+    switch (sortValue) {
+      case "score":
+        return (b.weighted_score ?? 0) - (a.weighted_score ?? 0);
+      case "name":
+        return a.hero_name.localeCompare(b.hero_name);
+      case "tier":
+        return (tierOrder[b.tier as string] ?? 0) - (tierOrder[a.tier as string] ?? 0);
+      default:
+        return 0;
+    }
+  });
+
+  // Show only first 3 heroes unless showAll is true
+  const displayedHeroes = showAll ? sortedHeroes : sortedHeroes.slice(0, 3);
+
   return (
     <Card className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-0 backdrop-blur-sm transition-all duration-300 hover:border-white/20">
       {/* Background glow */}
@@ -259,7 +286,7 @@ function MatchupColumn({
 
       {/* Hero List */}
       <CardContent className="relative space-y-2 p-3">
-        {heroes.map((hero) => (
+        {displayedHeroes.map((hero) => (
           <Item
             size="sm"
             key={hero.id}
