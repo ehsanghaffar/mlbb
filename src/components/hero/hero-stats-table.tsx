@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { cn } from "@/lib/utils";
-import { Swords, Users } from "lucide-react";
+import { Swords, Users, Zap } from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -26,7 +26,8 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@radix-ui/react-avatar";
 import { Progress } from "../ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
-import { SingleHeroCounter, SingleHeroData } from "@/types/mlbb.io";
+import { SingleHeroCounter, SingleHeroData, SingleHeroSkill } from "@/types/mlbb.io";
+import SkillCard from "./hero-skill-card";
 
 interface HeroMatchupsProps {
   hero: SingleHeroData;
@@ -42,6 +43,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
   const [showAllCounters, setShowAllCounters] = useState(false);
   const [showAllWeak, setShowAllWeak] = useState(false);
   const [showAllSynergies, setShowAllSynergies] = useState(false);
+
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
@@ -109,15 +111,45 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
         </div>
       </TabsContent>
       <TabsContent value="جزئیات" className="mt-6">
-        <Card className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
-          <div className="flex flex-col items-center justify-center py-8">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-purple-500/10">
-              <span className="text-3xl">📊</span>
+        <div className="space-y-8" dir="rtl">
+          {/* Skills Section - Premium Grid Layout */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-1 w-8 bg-linear-to-r from-cyan-400 to-purple-400 rounded-full" />
+              <h3 className="text-xl font-bold text-white tracking-wide">مهارت‌های هیرو</h3>
+              <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
             </div>
-            <p className="text-lg font-medium text-white">جزئیات هیرو</p>
-            <p className="text-center text-muted-foreground">به زودی...</p>
+
+            {/* Premium grid with better spacing */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-max">
+              {hero.skills.map((skill, index) => (
+                <div
+                  key={skill.skill_key}
+                  className="animate-fade-in"
+                  style={{
+                    animationDelay: `${index * 50}ms`,
+                    animation: `fadeInUp 0.5s ease-out ${index * 50}ms both`
+                  }}
+                >
+                  <SkillCard skill={skill} />
+                </div>
+              ))}
+            </div>
           </div>
-        </Card>
+        </div>
+
+        <style jsx>{`
+          @keyframes fadeInUp {
+            from {
+              opacity: 0;
+              transform: translateY(20px);
+            }
+            to {
+              opacity: 1;
+              transform: translateY(0);
+            }
+          }
+        `}</style>
       </TabsContent>
       <TabsContent value="ساختار" className="mt-6">
         <Card className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">

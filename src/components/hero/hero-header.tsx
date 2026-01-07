@@ -127,9 +127,9 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                   <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-2 sm:px-4 sm:py-2 pointer-coarse:px-4 pointer-coarse:py-2.5">
                     <Star className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 fill-amber-400" />
                     <span className="text-base sm:text-lg font-bold text-amber-400">
-                      {hero.score?.toLocaleString("fa-IR")}
+                      {Math.floor(hero.score).toLocaleString('fa-IR')}
                     </span>
-                    <span className="text-xs sm:text-sm text-amber-400/70">امتیاز متا</span>
+                    <span className="text-xs sm:text-sm text-amber-400/70">امتیاز</span>
                   </div>
                 </div>
 
@@ -148,7 +148,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
               {/* Stats Grid - Mobile-first: 1 column, then 2, then 3 */}
               <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pointer-coarse:gap-3">
                 {/* Role */}
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10">
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-14 pointer-coarse:min-h-15 pointer-coarse:p-4 transition-colors active:bg-white/10">
                   <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-cyan-500/10 shrink-0">
                     <Swords className="size-5 sm:size-4 text-cyan-400" />
                   </div>
@@ -161,7 +161,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                 </div>
 
                 {/* Lane */}
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10">
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-14 pointer-coarse:min-h-15 pointer-coarse:p-4 transition-colors active:bg-white/10">
                   <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-amber-500/10 shrink-0">
                     <MapPin className="size-5 sm:size-4 text-amber-400" />
                   </div>
@@ -174,7 +174,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                 </div>
 
                 {/* Specialty - Full width on smallest screens */}
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-[56px] pointer-coarse:min-h-[60px] pointer-coarse:p-4 transition-colors active:bg-white/10 min-[400px]:col-span-2 sm:col-span-1">
+                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-14 pointer-coarse:min-h-15 pointer-coarse:p-4 transition-colors active:bg-white/10 min-[400px]:col-span-2 sm:col-span-1">
                   <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-purple-500/10 shrink-0">
                     <Sparkles className="size-5 sm:size-4 text-purple-400" />
                   </div>
