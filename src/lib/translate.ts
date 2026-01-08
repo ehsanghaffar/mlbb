@@ -1,144 +1,219 @@
-// translate text to Farsi with rapid-api deep-translate
+"use server";
 
-export interface TranslateResponse {
-  data: TranslatedData;
-}
+/**
+ * Simplified, production-ready translation service for Next.js
+ * - Uses KV (Upstash / Vercel KV) for cross-instance caching
+ * - In-memory deduplication for concurrent requests
+ * - Batch translation
+ * - Rate-limit safe via concurrency + backoff
+ */
 
-export interface TranslatedData {
-  translations: Translations;
-}
+import { createClient } from "redis";
 
-export interface Translations {
-  translatedText: string[];
+/* =========================
+   Configuration
+   ========================= */
+
+// Node Redis client (Vercel recommended for Node runtime)
+const redis = createClient({ url: process.env.REDIS_URL });
+let redisReady = false;
+
+async function getRedis() {
+  if (!redisReady) {
+    await redis.connect();
+    redisReady = true;
+  }
+  return redis;
 }
 
 const RAPID_API_KEY = process.env.RAPID_API_KEY;
+const TRANSLATE_URL = "https://deep-translate1.p.rapidapi.com/language/translate/v2";
+const SOURCE_LANG = "en";
+const TARGET_LANG = "fa";
 
-// Translation cache to avoid redundant API calls
-const translationCache = new Map<string, string>();
-const LOCAL_STORAGE_KEY = 'translationCache';
+// Redis TTL: 30 days
+const CACHE_TTL_SECONDS = 60 * 60 * 24 * 30;
 
-/**
- * Initialize and load translation cache from localStorage
- * Safely handles server-side rendering environments
- */
-function initializeTranslationCache(): void {
-  if (typeof window === 'undefined') return;
-
-  try {
-    const storedCache = localStorage.getItem(LOCAL_STORAGE_KEY);
-    if (storedCache) {
-      const parsedCache: [string, string][] = JSON.parse(storedCache);
-      parsedCache.forEach(([key, value]) => translationCache.set(key, value));
-    }
-  } catch (error) {
-    console.error('Error loading translation cache from localStorage:', error);
-    localStorage.removeItem(LOCAL_STORAGE_KEY); // Clear corrupted cache
-  }
-}
-
-/**
- * Persist translation cache to localStorage
- */
-function persistTranslationCache(): void {
-  if (typeof window === 'undefined') return;
-
-  try {
-    const cacheArray = Array.from(translationCache.entries());
-    localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(cacheArray));
-  } catch (error) {
-    console.error('Error persisting translation cache to localStorage:', error);
-  }
-}
-
-// Initialize cache on module load
-initializeTranslationCache();
-
-// Skill translations mapping for optimized translation
-const SKILL_TYPE_TRANSLATIONS: Record<string, string> = {
-  'Passive': 'منفعل',
-  'Active': 'فعال',
-  'Ultimate': 'جادوی نهایی',
-  'Skill': 'مهارت',
+// Hardcoded fast-path translations
+const STATIC_TRANSLATIONS: Record<string, string> = {
+  passive: "منفعل",
+  active: "فعال",
+  ultimate: "جادوی نهایی",
+  skill: "مهارت",
 };
 
-export async function translateToFarsi(text: string): Promise<string> {
-  // Check cache first
-  if (translationCache.has(text)) {
-    return translationCache.get(text)!;
-  }
+/* =========================
+   In-flight deduplication
+   ========================= */
 
-  // Check hardcoded mappings for skill types
-  if (SKILL_TYPE_TRANSLATIONS[text]) {
-    return SKILL_TYPE_TRANSLATIONS[text];
-  }
+const inFlight = new Map<string, Promise<string>>();
 
-  const url = 'https://deep-translate1.p.rapidapi.com/language/translate/v2';
+/* =========================
+   Utilities
+   ========================= */
 
-  const options = {
-    method: 'POST' as const,
-    headers: {
-      'content-type': 'application/json',
-      'X-RapidAPI-Key': RAPID_API_KEY!,
-      'X-RapidAPI-Host': 'deep-translate1.p.rapidapi.com'
-    },
-    body: JSON.stringify({
-      q: text,
-      source: 'en',
-      target: 'fa'
-    })
-  };
+const normalize = (s: string) => s.trim().toLowerCase();
 
-  try {
-    const response = await fetch(url, options);
-    console.log(await response.json());
-    const data: TranslateResponse = await response.json();
-    const translatedText = data.data.translations.translatedText[0];
-
-    // Cache the translation
-    translationCache.set(text, translatedText);
-    persistTranslationCache();
-
-    return translatedText;
-  } catch (error) {
-    console.error('Error translating text:', error);
-    return text; // Return original text in case of error
+function assertConfig() {
+  if (!RAPID_API_KEY) {
+    throw new Error("RAPID_API_KEY is not configured");
   }
 }
 
-/**
- * Translate skill data including name, type, and description
- * Batch translate to optimize API calls
- */
-export async function translateSkillData(skillData: {
+async function sleep(ms: number) {
+  return new Promise(res => setTimeout(res, ms));
+}
+
+/* =========================
+   Rate-limit safe fetch
+   ========================= */
+
+async function fetchWithRetry(
+  body: unknown,
+  retries = 3,
+  backoffMs = 500
+): Promise<string[]> {
+  assertConfig();
+
+  for (let attempt = 0; attempt <= retries; attempt++) {
+    const res = await fetch(TRANSLATE_URL, {
+      method: "POST",
+      headers: {
+        "content-type": "application/json",
+        "X-RapidAPI-Key": RAPID_API_KEY!,
+        "X-RapidAPI-Host": "deep-translate1.p.rapidapi.com",
+      },
+      body: JSON.stringify(body),
+    });
+
+    if (res.status === 429 && attempt < retries) {
+      await sleep(backoffMs * (attempt + 1));
+      continue;
+    }
+
+    if (!res.ok) {
+      throw new Error(`Translate API failed: ${res.status}`);
+    }
+
+    const json = await res.json();
+    const texts = json?.data?.translations?.translatedText;
+
+    if (!Array.isArray(texts)) {
+      throw new Error("Unexpected translation response format");
+    }
+
+    return texts;
+  }
+
+  throw new Error("Translation failed after retries");
+}
+
+/* =========================
+   Core batch translation
+   ========================= */
+
+export async function translateBatch(texts: string[]): Promise<Record<string, string>> {
+  const result: Record<string, string> = {};
+  const unique = Array.from(new Set(texts.filter(Boolean)));
+
+  // 1. Static translations
+  for (const t of unique) {
+    const key = normalize(t);
+    if (STATIC_TRANSLATIONS[key]) {
+      result[t] = STATIC_TRANSLATIONS[key];
+    }
+  }
+
+  // 2. KV cache lookup
+  const missing: string[] = [];
+  for (const t of unique) {
+    if (result[t]) continue;
+
+    const cached = await (await getRedis()).get(`tr:${TARGET_LANG}:${t}`);
+    if (cached) {
+      result[t] = cached;
+    } else {
+      missing.push(t);
+    }
+  }
+
+  if (missing.length === 0) return result;
+
+  // 3. In-flight deduplication
+  const toRequest: string[] = [];
+  const pending: Promise<void>[] = [];
+
+  for (const t of missing) {
+    if (inFlight.has(t)) {
+      pending.push(
+        inFlight.get(t)!.then(v => {
+          result[t] = v;
+        })
+      );
+    } else {
+      toRequest.push(t);
+    }
+  }
+
+  // 4. Batch API request
+  if (toRequest.length > 0) {
+    const requestPromise = (async () => {
+      const translations = await fetchWithRetry({
+        q: toRequest,
+        source: SOURCE_LANG,
+        target: TARGET_LANG,
+      });
+
+      return toRequest.reduce<Record<string, string>>((acc, t, i) => {
+        acc[t] = translations[i] ?? t;
+        return acc;
+      }, {});
+    })();
+
+    for (const t of toRequest) {
+      const p = requestPromise.then(map => map[t]);
+      inFlight.set(t, p);
+
+      pending.push(
+        p.then(async translated => {
+          result[t] = translated;
+          await (await getRedis()).set(`tr:${TARGET_LANG}:${t}`, translated, {
+            EX: CACHE_TTL_SECONDS,
+          });
+          inFlight.delete(t);
+        }).catch(() => {
+          result[t] = t;
+          inFlight.delete(t);
+        })
+      );
+    }
+  }
+
+  await Promise.all(pending);
+  return result;
+}
+
+/* =========================
+   Convenience helpers
+   ========================= */
+
+export async function translateToFarsi(text: string): Promise<string> {
+  if (!text) return text;
+  const map = await translateBatch([text]);
+  return map[text] ?? text;
+}
+
+export async function translateSkillData(skill: {
   skill_name: string;
   skill_type: string;
   skill_description: string;
-}): Promise<{
-  translated_name: string;
-  translated_type: string;
-  translated_description: string;
-}> {
-  // Translate in parallel where possible
-  const [translated_name, translated_type, translated_description] = await Promise.all([
-    translateToFarsi(skillData.skill_name),
-    translateToFarsi(skillData.skill_type),
-    translateToFarsi(skillData.skill_description),
-  ]);
+}) {
+  const texts = [skill.skill_name, skill.skill_type, skill.skill_description];
+  const map = await translateBatch(texts);
 
   return {
-    translated_name,
-    translated_type,
-    translated_description,
+    translated_name: map[skill.skill_name] ?? skill.skill_name,
+    translated_type: map[skill.skill_type] ?? skill.skill_type,
+    translated_description: map[skill.skill_description] ?? skill.skill_description,
   };
-}
-
-/**
- * Clear the translation cache (useful for testing or manual cache reset)
- */
-export function clearTranslationCache(): void {
-  translationCache.clear();
-  if (typeof window !== 'undefined') {
-    localStorage.removeItem(LOCAL_STORAGE_KEY);
-  }
 }
