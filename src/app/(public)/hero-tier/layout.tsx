@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { TierListSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 import { fetchMLBBHeroTierData } from "@/lib/actions/mlbb-io.actions";
+import { HeroTier } from "@/types/mlbb.io";
 
 export const metadata: Metadata = {
   title: "رده‌بندی هیروها – Tier List موبایل لجندز 2025 | MLBB Hub",
@@ -51,11 +52,11 @@ export default async function HeroTierLayout({
   children: React.ReactNode;
 }>) {
   // Fetch heroes for structured data
-  let heroes: { hero_name: string; tier: string; img_src?: string; score?: number }[] = [];
+  let heroes: HeroTier[] = []
 
   try {
     const data = await fetchMLBBHeroTierData();
-    heroes = data?.data || [];
+    heroes = data.data.heroes || []
   } catch (error) {
     console.error("Failed to fetch heroes for structured data:", error);
   }

@@ -5,6 +5,8 @@
  * potentially leading to rich snippets in search results.
  */
 
+import { HeroTier } from "@/types/mlbb.io";
+
 // WebSite Schema - for the main site
 export function WebsiteSchema() {
   const schema = {
@@ -42,25 +44,32 @@ export function WebsiteSchema() {
 }
 
 // ItemList Schema - for tier lists (helps Google show ranked lists)
-interface TierListItem {
-  hero_name: string;
-  tier: string;
-  img_src?: string;
-  score?: number;
-}
+
+// interface TierlistArray {
+//   heroes: TierListItem[]
+//   lastUpdated: string;
+// }
+
+// interface TierListItem {
+//   hero_name: string;
+//   tier: string;
+//   img_src?: string;
+//   score?: number;
+// }
 
 interface TierListSchemaProps {
-  heroes: TierListItem[];
+  heroes: HeroTier[]
 }
 
 export function TierListSchema({ heroes }: TierListSchemaProps) {
+  
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "رده‌بندی هیروهای موبایل لجندز - MLBB Tier List 2025",
     description: "بهترین هیروهای موبایل لجندز بر اساس متای فعلی، نرخ برد و انتخاب. Tier SS, S, A, B, C",
     url: "https://mlbbhub.ir/hero-tier",
-    numberOfItems: heroes.length,
+    numberOfItems: heroes?.length || 0,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
     itemListElement: heroes.slice(0, 50).map((hero, index) => ({
       "@type": "ListItem",

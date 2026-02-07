@@ -3,15 +3,7 @@
 import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
-import {
-  Search,
-  X,
-  LayoutGrid,
-  Grid3X3,
-  Sparkles,
-  TrendingUp,
-  ArrowRight,
-} from "lucide-react";
+import { Search, X, LayoutGrid, Grid3X3, Sparkles, TrendingUp, ArrowRight } from "lucide-react";
 import { HeroTier } from "@/types/mlbb.io";
 import { TierNav, TierSection, FilterDrawer, DesktopFilterBar } from "@/components/hero-tier";
 import { cn } from "@/lib/utils";
@@ -76,7 +68,7 @@ interface HeroTierClientProps {
 }
 
 export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
-  const [heroes] = useState<HeroTier[]>(initialHeroes);
+  const [heroes] = useState<HeroTier[] | []>(initialHeroes);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
@@ -99,13 +91,16 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
 
   // Group heroes by tier
   const heroesByTier = useMemo(() => {
-    return filteredHeroes.reduce((acc, hero) => {
-      if (!acc[hero.tier]) {
-        acc[hero.tier] = [];
-      }
-      acc[hero.tier].push(hero);
-      return acc;
-    }, {} as Record<string, HeroTier[]>);
+    return filteredHeroes.reduce(
+      (acc, hero) => {
+        if (!acc[hero.tier]) {
+          acc[hero.tier] = [];
+        }
+        acc[hero.tier].push(hero);
+        return acc;
+      },
+      {} as Record<string, HeroTier[]>,
+    );
   }, [filteredHeroes]);
 
   // Hero count by tier
@@ -115,10 +110,13 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
       if (selectedLane && !hero.lane?.toString().includes(selectedLane)) return false;
       return true;
     });
-    return baseHeroes.reduce((acc, hero) => {
-      acc[hero.tier] = (acc[hero.tier] || 0) + 1;
-      return acc;
-    }, {} as Record<string, number>);
+    return baseHeroes.reduce(
+      (acc, hero) => {
+        acc[hero.tier] = (acc[hero.tier] || 0) + 1;
+        return acc;
+      },
+      {} as Record<string, number>,
+    );
   }, [heroes, selectedRole, selectedLane]);
 
   const allRoles = useMemo(() => Array.from(new Set(heroes.flatMap((h) => h.role))), [heroes]);
@@ -209,7 +207,9 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
           {/* Search Input */}
           <div className="relative flex-1">
             <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" aria-hidden="true" />
-            <label htmlFor="hero-search" className="sr-only">جستجوی هیرو</label>
+            <label htmlFor="hero-search" className="sr-only">
+              جستجوی هیرو
+            </label>
             <input
               id="hero-search"
               type="search"
@@ -220,7 +220,7 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
                 "w-full h-12 rounded-xl border border-white/10 bg-white/5",
                 "ps-11 pe-10 text-sm text-white placeholder:text-white/40",
                 "focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50",
-                "transition-all duration-200"
+                "transition-all duration-200",
               )}
             />
             {searchQuery && (
@@ -250,15 +250,17 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
             />
 
             {/* View Mode Toggle */}
-            <div className="flex rounded-xl border border-white/10 bg-white/5 overflow-hidden" role="group" aria-label="حالت نمایش">
+            <div
+              className="flex rounded-xl border border-white/10 bg-white/5 overflow-hidden"
+              role="group"
+              aria-label="حالت نمایش"
+            >
               <button
                 onClick={() => setViewMode("compact")}
                 aria-pressed={viewMode === "compact"}
                 className={cn(
                   "flex items-center justify-center h-12 w-12 transition-all",
-                  viewMode === "compact"
-                    ? "bg-cyan-500/20 text-cyan-400"
-                    : "text-white/50 hover:text-white/70 hover:bg-white/5"
+                  viewMode === "compact" ? "bg-cyan-500/20 text-cyan-400" : "text-white/50 hover:text-white/70 hover:bg-white/5",
                 )}
                 aria-label="نمایش فشرده"
               >
@@ -269,9 +271,7 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
                 aria-pressed={viewMode === "grid"}
                 className={cn(
                   "flex items-center justify-center h-12 w-12 transition-all",
-                  viewMode === "grid"
-                    ? "bg-cyan-500/20 text-cyan-400"
-                    : "text-white/50 hover:text-white/70 hover:bg-white/5"
+                  viewMode === "grid" ? "bg-cyan-500/20 text-cyan-400" : "text-white/50 hover:text-white/70 hover:bg-white/5",
                 )}
                 aria-label="نمایش گرید"
               >
@@ -309,7 +309,7 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
                     "flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 transition-all",
                     viewMode === "compact"
                       ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
-                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10"
+                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10",
                   )}
                 >
                   <Grid3X3 className="h-4 w-4" />
@@ -322,7 +322,7 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
                     "flex-1 flex items-center justify-center gap-2 rounded-xl py-2.5 transition-all",
                     viewMode === "grid"
                       ? "bg-cyan-500/20 text-cyan-400 border border-cyan-500/30"
-                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10"
+                      : "bg-white/5 text-white/50 border border-white/10 hover:bg-white/10",
                   )}
                 >
                   <LayoutGrid className="h-4 w-4" />
@@ -355,17 +355,9 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
 
             {/* Tier Sections */}
             <div className="space-y-6">
-              {TIER_ORDER
-                .filter((tier) => heroesByTier[tier]?.length > 0)
-                .map((tier) => (
-                  <TierSection
-                    key={tier}
-                    tier={tier}
-                    heroes={heroesByTier[tier]}
-                    roleIcons={roleIcons}
-                    variant={viewMode}
-                  />
-                ))}
+              {TIER_ORDER.filter((tier) => heroesByTier[tier]?.length > 0).map((tier) => (
+                <TierSection key={tier} tier={tier} heroes={heroesByTier[tier]} roleIcons={roleIcons} variant={viewMode} />
+              ))}
             </div>
 
             {/* Empty State */}

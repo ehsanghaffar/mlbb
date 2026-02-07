@@ -60,7 +60,12 @@ export interface TopTierHero {
 export interface HeroTierPage {
   success: boolean;
   message: string;
-  data:    HeroTier[];
+  data:    HeroTierArray
+}
+
+export interface HeroTierArray {
+  heroes: HeroTier[];
+  lastUpdated: string;
 }
 
 export interface HeroTier {
