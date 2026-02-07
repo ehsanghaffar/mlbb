@@ -8,7 +8,7 @@
  */
 
 import { createClient } from "redis";
-import { HeroTierPage, MLBBHomeData, SingleHero } from "@/types/mlbb.io";
+import { HeroTiersResponse, MLBBHomeData, SingleHero } from "@/types/mlbb.io";
 
 /* =========================
    Redis setup (singleton)
@@ -92,7 +92,7 @@ export const fetchMLBBHomeData = async (): Promise<MLBBHomeData> => {
   );
 };
 
-export const fetchMLBBHeroTierData = async (): Promise<HeroTierPage> => {
+export const fetchMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
   return fetchWithRedisCache(
     "mlbb:hero-tiers",
     TTL_HERO_TIER_SECONDS,

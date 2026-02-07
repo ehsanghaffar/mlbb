@@ -1,9 +1,9 @@
 import 'dotenv/config'
-import { HeroTierPage } from '@/types/mlbb.io';
+import { HeroTiersResponse } from '@/types/mlbb.io';
 import { NextResponse } from 'next/server';
 
 
-const  MLBB_IO_API = process.env.MLBB_IO_API;
+const MLBB_IO_API = process.env.NEXT_PUBLIC_MLBB_IO_API;
 const MLBB_X_CLIENT_SECRET = process.env.MLBB_X_CLIENT_SECRET;
 const headers = {
   'Content-Type': 'application/json',
@@ -15,7 +15,7 @@ export async function GET() {
     if (!response.ok) {
       throw new Error('Failed to fetch MLBB data');
     }
-    const data: HeroTierPage = await response.json();
+    const data: HeroTiersResponse = await response.json();
     return NextResponse.json(data);
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 500 });
