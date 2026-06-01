@@ -3,7 +3,7 @@ import { MLBBHomeData } from '@/types/mlbb.io';
 import { NextResponse } from 'next/server';
 
 
-const MLBB_IO_API = process.env.MLBB_IO_API;
+const MLBB_IO_API = process.env.MLBB_IO_API || 'https://mlbb.io/api/';
 const MLBB_X_CLIENT_SECRET = process.env.MLBB_X_CLIENT_SECRET;
 const headers = {
   'Content-Type': 'application/json',
@@ -16,6 +16,7 @@ export async function GET() {
       throw new Error('Failed to fetch MLBB data');
     }
     const data: MLBBHomeData = await response.json();
+    console.log(data)
     return NextResponse.json(data);
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 500 });

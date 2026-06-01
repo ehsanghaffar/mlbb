@@ -3,9 +3,11 @@ import { fetchMLBBHomeData } from "@/lib/actions/mlbb-io.actions";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 import { QuickStats } from "@/components/home/quick-stats";
 import { FeatureSection } from "@/components/home/feature-section";
+import { log } from "console";
 
 export default async function Home() {
   const homeData = await fetchMLBBHomeData();
+  log("h", homeData)
 
   return (
     <main className="flex-1">

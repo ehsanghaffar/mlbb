@@ -3,7 +3,7 @@ import { SingleHero } from '@/types/mlbb.io';
 import { NextResponse } from 'next/server';
 
 
-const MLBB_IO_API = process.env.MLBB_IO_API;
+const MLBB_IO_API = process.env.MLBB_IO_API || 'https://mlbb.io/api/';
 const MLBB_X_CLIENT_SECRET = process.env.MLBB_X_CLIENT_SECRET;
 const headers = {
   'Content-Type': 'application/json',
