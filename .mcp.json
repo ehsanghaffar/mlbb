@@ -3,6 +3,13 @@
     "next-devtools": {
       "command": "npx",
       "args": ["-y", "next-devtools-mcp@latest"]
+    },
+    "parse": {
+      "url": "https://api.parse.bot/mcp",
+      "type": "http",
+      "headers": {
+        "X-API-Key": ""
+      }
     }
   }
 }
