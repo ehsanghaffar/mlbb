@@ -7,8 +7,6 @@ import { log } from "console";
 
 export default async function Home() {
   const homeData = await fetchMLBBHomeData();
-  log("h", homeData)
-
   return (
     <main className="flex-1">
       {/* Hero Section with full-width background */}

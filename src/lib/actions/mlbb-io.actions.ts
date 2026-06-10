@@ -36,26 +36,35 @@ async function getRedis() {
    Cache configuration
    ========================= */
 
-const TTL_HOME_SECONDS = 60 * 60; // 1 hour
-const TTL_HERO_TIER_SECONDS = 60 * 60; // 1 hour
-const TTL_SINGLE_HERO_SECONDS = 60 * 60; // 1 hour
+// Use longer TTLs to stay below Parse.bot rate limits and serve more traffic
+const TTL_HOME_SECONDS = 60 * 60 * 6; // 6 hours
+const TTL_HERO_TIER_SECONDS = 60 * 60 * 6; // 6 hours
+const TTL_SINGLE_HERO_SECONDS = 60 * 60 * 12; // 12 hours
+
+interface FetchOptions {
+  forceRefresh?: boolean;
+}
 
 async function fetchWithRedisCache<T>(
   key: string,
   ttlSeconds: number,
-  fetcher: () => Promise<T>
+  fetcher: () => Promise<T>,
+  options: FetchOptions = {}
 ): Promise<T> {
   const redisClient = await getRedis();
-  const cached = await redisClient.get(key);
-  const cachedString =
-    typeof cached === "string"
-      ? cached
-      : cached && typeof (cached as { toString: (encoding?: string) => string }).toString === "function"
-      ? (cached as { toString: (encoding?: string) => string }).toString("utf8")
-      : null;
 
-  if (cachedString) {
-    return JSON.parse(cachedString) as T;
+  if (!options.forceRefresh) {
+    const cached = await redisClient.get(key);
+    const cachedString =
+      typeof cached === "string"
+        ? cached
+        : cached && typeof (cached as { toString: (encoding?: string) => string }).toString === "function"
+        ? (cached as { toString: (encoding?: string) => string }).toString("utf8")
+        : null;
+
+    if (cachedString) {
+      return JSON.parse(cachedString) as T;
+    }
   }
 
   const data = await fetcher();
@@ -64,6 +73,11 @@ async function fetchWithRedisCache<T>(
   });
 
   return data;
+}
+
+export async function clearRedisCache(key: string) {
+  const redisClient = await getRedis();
+  await redisClient.del(key);
 }
 
 /* =========================
@@ -195,100 +209,133 @@ function mapSingleHeroSkill(skill: ParseHeroOverviewResponse["data"]["skills"][n
    Server actions
    ========================= */
 
+async function fetchMLBBHomeDataFromParse(): Promise<MLBBHomeData> {
+  const [tierListResponse, statisticsResponse] = await Promise.all([
+    parseBotPost<ParseHeroTierListResponse>("get_hero_tier_list", {}),
+    parseBotPost<{ status: string; data: ParseHeroStatisticsItem[] }>(
+      "get_hero_statistics",
+      { rank_id: 1, timeframe_id: 1 }
+    ),
+  ]);
+
+  if (tierListResponse.status !== "success" || statisticsResponse.status !== "success") {
+    throw new Error("Failed to fetch MLBB home data from Parse API");
+  }
+
+  const sortedByPick = statisticsResponse.data
+    .slice()
+    .sort((a, b) => b.pick_rate - a.pick_rate)
+    .slice(0, 5)
+    .map(toTopHeroesByRate);
+
+  const sortedByWin = statisticsResponse.data
+    .slice()
+    .sort((a, b) => b.win_rate - a.win_rate)
+    .slice(0, 5)
+    .map(toTopHeroesByRate);
+
+  return {
+    success: true,
+    message: "Fetched from Parse MLBB API",
+    data: {
+      topHeroesByPickRate: sortedByPick,
+      topHeroesByWinRate: sortedByWin,
+      topItems: [],
+      latestPosts: [],
+      topTierHeroes: tierListResponse.data.heroes.map(mapTopTierHero),
+      currentMetaHeroes: [],
+    },
+  };
+}
+
 export const fetchMLBBHomeData = async (): Promise<MLBBHomeData> => {
-  return fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, async () => {
-    const [tierListResponse, statisticsResponse] = await Promise.all([
-      parseBotPost<ParseHeroTierListResponse>("get_hero_tier_list", {}),
-      parseBotPost<{ status: string; data: ParseHeroStatisticsItem[] }>(
-        "get_hero_statistics",
-        { rank_id: 1, timeframe_id: 1 }
-      ),
-    ]);
+  return fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, fetchMLBBHomeDataFromParse);
+};
 
-    if (tierListResponse.status !== "success" || statisticsResponse.status !== "success") {
-      throw new Error("Failed to fetch MLBB home data from Parse API");
-    }
-
-    const sortedByPick = statisticsResponse.data
-      .slice()
-      .sort((a, b) => b.pick_rate - a.pick_rate)
-      .slice(0, 5)
-      .map(toTopHeroesByRate);
-
-    const sortedByWin = statisticsResponse.data
-      .slice()
-      .sort((a, b) => b.win_rate - a.win_rate)
-      .slice(0, 5)
-      .map(toTopHeroesByRate);
-
-    return {
-      success: true,
-      message: "Fetched from Parse MLBB API",
-      data: {
-        topHeroesByPickRate: sortedByPick,
-        topHeroesByWinRate: sortedByWin,
-        topItems: [],
-        latestPosts: [],
-        topTierHeroes: tierListResponse.data.heroes.map(mapTopTierHero),
-        currentMetaHeroes: [],
-      },
-    };
+export const refreshMLBBHomeData = async (): Promise<MLBBHomeData> => {
+  return fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, fetchMLBBHomeDataFromParse, {
+    forceRefresh: true,
   });
 };
+
+async function fetchMLBBHeroTierDataFromParse(): Promise<HeroTiersResponse> {
+  const tierListResponse = await parseBotPost<ParseHeroTierListResponse>("get_hero_tier_list", {});
+
+  if (tierListResponse.status !== "success") {
+    throw new Error("Failed to fetch MLBB hero tier data from Parse API");
+  }
+
+  return {
+    success: true,
+    message: "Fetched from Parse MLBB API",
+    data: {
+      heroes: tierListResponse.data.heroes.map(parseHeroTier),
+      lastUpdated: tierListResponse.data.lastUpdated,
+    },
+  };
+}
 
 export const fetchMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
-  return fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, async () => {
-    const tierListResponse = await parseBotPost<ParseHeroTierListResponse>("get_hero_tier_list", {});
+  return fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, fetchMLBBHeroTierDataFromParse);
+};
 
-    if (tierListResponse.status !== "success") {
-      throw new Error("Failed to fetch MLBB hero tier data from Parse API");
-    }
-
-    return {
-      success: true,
-      message: "Fetched from Parse MLBB API",
-      data: {
-        heroes: tierListResponse.data.heroes.map(parseHeroTier),
-        lastUpdated: tierListResponse.data.lastUpdated,
-      },
-    };
+export const refreshMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
+  return fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, fetchMLBBHeroTierDataFromParse, {
+    forceRefresh: true,
   });
 };
+
+async function fetchSingleHeroFromParse(hero: string): Promise<SingleHero> {
+  const heroResponse = await parseBotPost<ParseHeroOverviewResponse>("get_hero_overview", {
+    hero_name: hero,
+  });
+
+  if (heroResponse.status !== "success") {
+    throw new Error("Failed to fetch MLBB hero data from Parse API");
+  }
+
+  return {
+    success: true,
+    message: "Fetched from Parse MLBB API",
+    data: {
+      ...heroResponse.data,
+      lane: heroResponse.data.lane.filter(isLane),
+      statistics: heroResponse.data.statistics.map((item) => ({
+        hero_id: item.hero_id,
+        pick_rate: item.pick_rate,
+        win_rate: item.win_rate,
+        ban_rate: item.ban_rate,
+        rank_name: item.rank_name,
+        rank_id: item.rank_id,
+        timeframe_name: item.timeframe_name as TimeframeName,
+        timeframe_id: item.timeframe_id,
+        created_at: item.created_at,
+      })) as unknown as SingleHeroStatistic[],
+      counters: heroResponse.data.counters as unknown as SingleHero["data"]["counters"],
+      weakAgainst: heroResponse.data.weakAgainst as unknown as SingleHero["data"]["weakAgainst"],
+      synergies: heroResponse.data.synergies as unknown as SingleHero["data"]["synergies"],
+      skills: heroResponse.data.skills.map(mapSingleHeroSkill),
+    },
+  } as SingleHero;
+}
 
 export const fetchSingleHeroFromMLBBIO = async (
   hero: string
 ): Promise<SingleHero> => {
-  return fetchWithRedisCache<SingleHero>(`mlbb:hero:${hero.toLowerCase()}`, TTL_SINGLE_HERO_SECONDS, async () => {
-    const heroResponse = await parseBotPost<ParseHeroOverviewResponse>("get_hero_overview", {
-      hero_name: hero,
-    });
+  return fetchWithRedisCache<SingleHero>(
+    `mlbb:hero:${hero.toLowerCase()}`,
+    TTL_SINGLE_HERO_SECONDS,
+    () => fetchSingleHeroFromParse(hero)
+  );
+};
 
-    if (heroResponse.status !== "success") {
-      throw new Error("Failed to fetch MLBB hero data from Parse API");
-    }
-
-    return {
-      success: true,
-      message: "Fetched from Parse MLBB API",
-      data: {
-        ...heroResponse.data,
-        lane: heroResponse.data.lane.filter(isLane),
-        statistics: heroResponse.data.statistics.map((item) => ({
-          hero_id: item.hero_id,
-          pick_rate: item.pick_rate,
-          win_rate: item.win_rate,
-          ban_rate: item.ban_rate,
-          rank_name: item.rank_name,
-          rank_id: item.rank_id,
-          timeframe_name: item.timeframe_name as TimeframeName,
-          timeframe_id: item.timeframe_id,
-          created_at: item.created_at,
-        })) as unknown as SingleHeroStatistic[],
-        counters: heroResponse.data.counters as unknown as SingleHero["data"]["counters"],
-        weakAgainst: heroResponse.data.weakAgainst as unknown as SingleHero["data"]["weakAgainst"],
-        synergies: heroResponse.data.synergies as unknown as SingleHero["data"]["synergies"],
-        skills: heroResponse.data.skills.map(mapSingleHeroSkill),
-      },
-    } as SingleHero;
-  });
+export const refreshSingleHeroFromMLBBIO = async (
+  hero: string
+): Promise<SingleHero> => {
+  return fetchWithRedisCache<SingleHero>(
+    `mlbb:hero:${hero.toLowerCase()}`,
+    TTL_SINGLE_HERO_SECONDS,
+    () => fetchSingleHeroFromParse(hero),
+    { forceRefresh: true }
+  );
 };
