@@ -1,14 +1,21 @@
 "use server";
 
-/**
- * MLBB.io server fetchers with Redis-backed cache
- * - Node runtime (Vercel recommended)
- * - Stale-safe TTL caching
- * - Request de-duplication via Redis
- */
-
 import { createClient } from "redis";
-import { HeroTiersResponse, MLBBHomeData, SingleHero } from "@/types/mlbb.io";
+import { parseBotPost } from "./parse-bot.actions";
+import {
+  HeroTiersResponse,
+  HeroTier,
+  HeroTierRole,
+  HeroTierTier,
+  Lane,
+  MLBBHomeData,
+  SingleHero,
+  SingleHeroStatistic,
+  Speciality,
+  TimeframeName,
+  TopHeroesByRate,
+  TopTierHero,
+} from "../../types/mlbb.io";
 
 /* =========================
    Redis setup (singleton)
@@ -26,26 +33,11 @@ async function getRedis() {
 }
 
 /* =========================
-   External API config
-   ========================= */
-
-const MLBB_IO_API = process.env.NEXT_PUBLIC_MLBB_IO_API;
-const headers = {
-  "Content-Type": "application/json",
-  "X-Client-Secret": process.env.MLBB_X_CLIENT_SECRET || "",
-};
-
-if (!MLBB_IO_API) {
-  throw new Error("NEXT_PUBLIC_MLBB_IO_API is not configured");
-}
-
-/* =========================
    Cache configuration
    ========================= */
 
-// TTLs tuned per data volatility
-const TTL_HOME_SECONDS = 60 * 60;        // 1 hour
-const TTL_HERO_TIER_SECONDS = 60 * 60;   // 1 hour
+const TTL_HOME_SECONDS = 60 * 60; // 1 hour
+const TTL_HERO_TIER_SECONDS = 60 * 60; // 1 hour
 const TTL_SINGLE_HERO_SECONDS = 60 * 60; // 1 hour
 
 async function fetchWithRedisCache<T>(
@@ -54,14 +46,19 @@ async function fetchWithRedisCache<T>(
   fetcher: () => Promise<T>
 ): Promise<T> {
   const redisClient = await getRedis();
-
   const cached = await redisClient.get(key);
-  if (cached) {
-    return JSON.parse(cached) as T;
+  const cachedString =
+    typeof cached === "string"
+      ? cached
+      : cached && typeof (cached as { toString: (encoding?: string) => string }).toString === "function"
+      ? (cached as { toString: (encoding?: string) => string }).toString("utf8")
+      : null;
+
+  if (cachedString) {
+    return JSON.parse(cachedString) as T;
   }
 
   const data = await fetcher();
-
   await redisClient.set(key, JSON.stringify(data), {
     EX: ttlSeconds,
   });
@@ -70,64 +67,228 @@ async function fetchWithRedisCache<T>(
 }
 
 /* =========================
+   Internal response shapes
+   ========================= */
+
+interface ParseHeroTierListResponse {
+  status: string;
+  data: {
+    heroes: Array<{
+      hero_id: number;
+      hero_name: string;
+      img_src: string;
+      role: string[];
+      lane: string[];
+      speciality: string[];
+      tier: string;
+      score: number;
+    }>;
+    lastUpdated: string;
+  };
+}
+
+interface ParseHeroStatisticsItem {
+  hero_id: number;
+  hero_name: string;
+  img_src: string;
+  pick_rate: number;
+  win_rate: number;
+  ban_rate: number;
+  rank_name: string;
+  rank_id: number;
+  timeframe_name: string;
+  timeframe_id: number;
+  created_at: string;
+}
+
+interface ParseHeroOverviewResponse {
+  status: string;
+  data: {
+    id: number;
+    hero_name: string;
+    channel_id: number;
+    img_src: string;
+    role: string[];
+    lane: string[];
+    speciality: string[];
+    tier: string;
+    previous_tier: string;
+    score: number;
+    statistics: Array<ParseHeroStatisticsItem>;
+    counters: Array<Record<string, unknown>>;
+    weakAgainst: Array<Record<string, unknown>>;
+    synergies: Array<Record<string, unknown>>;
+    skills: Array<{
+      skill_key: string;
+      name: string;
+      type: string;
+      description: string;
+      image_path: string;
+      scaling: unknown;
+      effects: unknown;
+    }>;
+  };
+}
+
+function isHeroTierRole(role: string): role is HeroTierRole {
+  return Object.values(HeroTierRole).includes(role as HeroTierRole);
+}
+
+function isLane(lane: string): lane is Lane {
+  return Object.values(Lane).includes(lane as Lane);
+}
+
+function isSpeciality(value: string): value is Speciality {
+  return Object.values(Speciality).includes(value as Speciality);
+}
+
+function isHeroTierTier(value: string): value is HeroTierTier {
+  return Object.values(HeroTierTier).includes(value as HeroTierTier);
+}
+
+function parseHeroTier(hero: ParseHeroTierListResponse["data"]["heroes"][number]): HeroTier {
+  return {
+    hero_id: hero.hero_id,
+    hero_name: hero.hero_name,
+    img_src: hero.img_src,
+    role: hero.role.filter(isHeroTierRole),
+    lane: hero.lane.filter(isLane),
+    speciality: hero.speciality.filter(isSpeciality),
+    tier: isHeroTierTier(hero.tier) ? hero.tier : HeroTierTier.C,
+    score: hero.score,
+  };
+}
+
+function mapTopTierHero(hero: ParseHeroTierListResponse["data"]["heroes"][number]): TopTierHero {
+  return {
+    id: hero.hero_id,
+    hero_name: hero.hero_name,
+    img_src: hero.img_src,
+    tier: hero.tier,
+    score: hero.score,
+  };
+}
+
+function toTopHeroesByRate(item: ParseHeroStatisticsItem): TopHeroesByRate {
+  return {
+    id: item.hero_id,
+    hero_name: item.hero_name,
+    img_src: item.img_src,
+    pick_rate: item.pick_rate,
+    win_rate: item.win_rate,
+  };
+}
+
+function mapSingleHeroSkill(skill: ParseHeroOverviewResponse["data"]["skills"][number]) {
+  return {
+    skill_key: skill.skill_key,
+    skill_name: skill.name,
+    skill_type: skill.type,
+    skill_description: skill.description,
+    skill_image_path: skill.image_path,
+    skill_scaling: skill.scaling as unknown as SingleHero["data"]["skills"][number]["skill_scaling"],
+    skill_effects: skill.effects,
+  };
+}
+
+/* =========================
    Server actions
    ========================= */
 
 export const fetchMLBBHomeData = async (): Promise<MLBBHomeData> => {
-  return fetchWithRedisCache(
-    "mlbb:home",
-    TTL_HOME_SECONDS,
-    async () => {
-      const response = await fetch(`${MLBB_IO_API}dashboard/data`, {
-        headers,
-        cache: "no-store",
-      });
+  return fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, async () => {
+    const [tierListResponse, statisticsResponse] = await Promise.all([
+      parseBotPost<ParseHeroTierListResponse>("get_hero_tier_list", {}),
+      parseBotPost<{ status: string; data: ParseHeroStatisticsItem[] }>(
+        "get_hero_statistics",
+        { rank_id: 1, timeframe_id: 1 }
+      ),
+    ]);
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch MLBB home data");
-      }
-
-      return response.json();
+    if (tierListResponse.status !== "success" || statisticsResponse.status !== "success") {
+      throw new Error("Failed to fetch MLBB home data from Parse API");
     }
-  );
+
+    const sortedByPick = statisticsResponse.data
+      .slice()
+      .sort((a, b) => b.pick_rate - a.pick_rate)
+      .slice(0, 5)
+      .map(toTopHeroesByRate);
+
+    const sortedByWin = statisticsResponse.data
+      .slice()
+      .sort((a, b) => b.win_rate - a.win_rate)
+      .slice(0, 5)
+      .map(toTopHeroesByRate);
+
+    return {
+      success: true,
+      message: "Fetched from Parse MLBB API",
+      data: {
+        topHeroesByPickRate: sortedByPick,
+        topHeroesByWinRate: sortedByWin,
+        topItems: [],
+        latestPosts: [],
+        topTierHeroes: tierListResponse.data.heroes.map(mapTopTierHero),
+        currentMetaHeroes: [],
+      },
+    };
+  });
 };
 
 export const fetchMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
-  return fetchWithRedisCache(
-    "mlbb:hero-tiers",
-    TTL_HERO_TIER_SECONDS,
-    async () => {
-      const response = await fetch(`${MLBB_IO_API}hero/hero-tiers`, {
-        headers,
-        cache: "no-store",
-      });
+  return fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, async () => {
+    const tierListResponse = await parseBotPost<ParseHeroTierListResponse>("get_hero_tier_list", {});
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch MLBB hero tier data");
-      }
-
-      return response.json();
+    if (tierListResponse.status !== "success") {
+      throw new Error("Failed to fetch MLBB hero tier data from Parse API");
     }
-  );
+
+    return {
+      success: true,
+      message: "Fetched from Parse MLBB API",
+      data: {
+        heroes: tierListResponse.data.heroes.map(parseHeroTier),
+        lastUpdated: tierListResponse.data.lastUpdated,
+      },
+    };
+  });
 };
 
 export const fetchSingleHeroFromMLBBIO = async (
   hero: string
 ): Promise<SingleHero> => {
-  return fetchWithRedisCache(
-    `mlbb:hero:${hero.toLowerCase()}`,
-    TTL_SINGLE_HERO_SECONDS,
-    async () => {
-      const response = await fetch(`${MLBB_IO_API}hero/detail/${hero}`, {
-        headers,
-        cache: "no-store",
-      });
+  return fetchWithRedisCache<SingleHero>(`mlbb:hero:${hero.toLowerCase()}`, TTL_SINGLE_HERO_SECONDS, async () => {
+    const heroResponse = await parseBotPost<ParseHeroOverviewResponse>("get_hero_overview", {
+      hero_name: hero,
+    });
 
-      if (!response.ok) {
-        throw new Error("Failed to fetch MLBB hero data");
-      }
-
-      return response.json();
+    if (heroResponse.status !== "success") {
+      throw new Error("Failed to fetch MLBB hero data from Parse API");
     }
-  );
+
+    return {
+      success: true,
+      message: "Fetched from Parse MLBB API",
+      data: {
+        ...heroResponse.data,
+        lane: heroResponse.data.lane.filter(isLane),
+        statistics: heroResponse.data.statistics.map((item) => ({
+          hero_id: item.hero_id,
+          pick_rate: item.pick_rate,
+          win_rate: item.win_rate,
+          ban_rate: item.ban_rate,
+          rank_name: item.rank_name,
+          rank_id: item.rank_id,
+          timeframe_name: item.timeframe_name as TimeframeName,
+          timeframe_id: item.timeframe_id,
+          created_at: item.created_at,
+        })) as unknown as SingleHeroStatistic[],
+        counters: heroResponse.data.counters as unknown as SingleHero["data"]["counters"],
+        weakAgainst: heroResponse.data.weakAgainst as unknown as SingleHero["data"]["weakAgainst"],
+        synergies: heroResponse.data.synergies as unknown as SingleHero["data"]["synergies"],
+        skills: heroResponse.data.skills.map(mapSingleHeroSkill),
+      },
+    } as SingleHero;
+  });
 };
