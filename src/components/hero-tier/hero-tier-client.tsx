@@ -65,9 +65,10 @@ const TIER_ORDER = ["SS", "S", "A", "B", "C", "D"];
 
 interface HeroTierClientProps {
   initialHeroes: HeroTier[];
+  lastUpdate: string | Date;
 }
 
-export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
+export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProps) {
   const [heroes] = useState<HeroTier[] | []>(initialHeroes);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
@@ -160,7 +161,10 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
                 </span>
-                <span className="text-xs font-medium text-amber-400">پچ ۳۹ - متا جدید</span>
+                <span className="text-xs font-medium text-amber-400">
+                  {/* 2026-06-09T21:04:06.000Z to Persian Date */}
+                  آخرین بروزرسانی: {new Date(lastUpdate).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" })}
+                </span>
               </div>
 
               <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black">
@@ -181,7 +185,7 @@ export function HeroTierClient({ initialHeroes }: HeroTierClientProps) {
                 </div>
                 <div className="flex items-center gap-1.5 rounded-full bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-400">
                   <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>آخرین بروزرسانی: امروز</span>
+                  <span>{availableTiers.length} رده</span>
                 </div>
               </div>
             </div>

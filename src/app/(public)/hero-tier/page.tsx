@@ -8,7 +8,7 @@ export default async function HeroTierPage() {
 
   return (
     <main className="flex-1 min-h-screen">
-      <HeroTierClient initialHeroes={heroes.heroes} />
+      <HeroTierClient initialHeroes={heroes.heroes} lastUpdate={heroes.lastUpdated} />
     </main>
   );
 }
