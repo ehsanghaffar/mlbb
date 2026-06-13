@@ -16,6 +16,14 @@ import {
   TopHeroesByRate,
   TopTierHero,
 } from "../../types/mlbb.io";
+import { CACHE_ENABLED } from "../config";
+import {
+  logCacheHit,
+  logCacheMiss,
+  logCacheError,
+  logStaleFallback,
+  logCacheRefresh,
+} from "../utils";
 
 /* =========================
    Redis setup (singleton)
@@ -43,36 +51,154 @@ const TTL_SINGLE_HERO_SECONDS = 60 * 60 * 12; // 12 hours
 
 interface FetchOptions {
   forceRefresh?: boolean;
+  allowStale?: boolean;
 }
 
+/**
+ * Refresh timestamp key suffix for tracking when cache was last refreshed
+ */
+const REFRESH_TIMESTAMP_SUFFIX = ":refresh-timestamp";
+
+/**
+ * Get the last refresh timestamp for a cache key
+ * Returns undefined if no refresh timestamp has been set
+ */
+export async function getLastRefreshTime(cacheKey: string): Promise<number | undefined> {
+  const redisClient = await getRedis();
+  const timestamp = await redisClient.get(`${cacheKey}${REFRESH_TIMESTAMP_SUFFIX}`);
+  return timestamp ? Number.parseInt(timestamp, 10) : undefined;
+}
+
+/**
+ * Set the refresh timestamp for a cache key
+ * Called whenever cache is updated to track refresh operations
+ */
+export async function setRefreshTime(cacheKey: string, timestamp: number = Date.now()): Promise<void> {
+  const redisClient = await getRedis();
+  // Store timestamp indefinitely (no TTL) so we can track when it was last refreshed
+  await redisClient.set(`${cacheKey}${REFRESH_TIMESTAMP_SUFFIX}`, timestamp.toString());
+}
+
+/**
+ * Get cache age in seconds
+ * Returns 0 if no refresh timestamp exists (cache age unknown)
+ */
+export async function getCacheAge(cacheKey: string): Promise<number> {
+  const lastRefresh = await getLastRefreshTime(cacheKey);
+  if (!lastRefresh) return 0;
+  return Math.floor((Date.now() - lastRefresh) / 1000);
+}
+
+/**
+ * Enhanced cache-first fetch with stale fallback
+ *
+ * Behavior:
+ * 1. If cache exists and no forceRefresh, return it immediately
+ * 2. If cache miss, fetch from API and store result
+ * 3. If API fails and allowStale=true, serve old cached data
+ * 4. If API fails and allowStale=false (or no stale data), throw error
+ *
+ * @param key - Cache key
+ * @param ttlSeconds - Time-to-live in seconds (legacy TTL, keep for backward compatibility)
+ * @param fetcher - Function to fetch fresh data from API
+ * @param options - { forceRefresh?: boolean, allowStale?: boolean }
+ * @returns Cached or fresh data
+ * @throws Error if fetch fails and no stale data available
+ */
 async function fetchWithRedisCache<T>(
   key: string,
   ttlSeconds: number,
   fetcher: () => Promise<T>,
   options: FetchOptions = {}
 ): Promise<T> {
+  if (!CACHE_ENABLED) {
+    // If caching is disabled, always fetch fresh
+    return fetcher();
+  }
+
   const redisClient = await getRedis();
+  const { forceRefresh = false, allowStale = true } = options;
 
-  if (!options.forceRefresh) {
-    const cached = await redisClient.get(key);
-    const cachedString =
-      typeof cached === "string"
-        ? cached
-        : cached && typeof (cached as { toString: (encoding?: string) => string }).toString === "function"
-        ? (cached as { toString: (encoding?: string) => string }).toString("utf8")
-        : null;
+  // Step 1: Try to get from cache if not forcing refresh
+  if (!forceRefresh) {
+    try {
+      const cached = await redisClient.get(key);
+      const cachedString =
+        typeof cached === "string"
+          ? cached
+          : cached &&
+              typeof (cached as { toString: (encoding?: string) => string }).toString === "function"
+            ? (cached as { toString: (encoding?: string) => string }).toString("utf8")
+            : null;
 
-    if (cachedString) {
-      return JSON.parse(cachedString) as T;
+      if (cachedString) {
+        const age = await getCacheAge(key);
+        logCacheHit(key, { ageSeconds: age });
+        return JSON.parse(cachedString) as T;
+      }
+    } catch (cacheReadError) {
+      logCacheError(key, cacheReadError instanceof Error ? cacheReadError : String(cacheReadError), {
+        operation: "read",
+      });
+      // Continue to fetch if cache read fails
     }
   }
 
-  const data = await fetcher();
-  await redisClient.set(key, JSON.stringify(data), {
-    EX: ttlSeconds,
-  });
+  // Step 2: Cache miss or forceRefresh - fetch from API
+  logCacheMiss(key);
 
-  return data;
+  try {
+    const data = await fetcher();
+
+    // Step 3: Store in cache and update refresh timestamp
+    try {
+      await redisClient.set(key, JSON.stringify(data), {
+        EX: ttlSeconds,
+      });
+      await setRefreshTime(key);
+      logCacheRefresh(key, "api-fetch");
+    } catch (cacheWriteError) {
+      logCacheError(key, cacheWriteError instanceof Error ? cacheWriteError : String(cacheWriteError), {
+        operation: "write",
+      });
+      // Don't throw - still return the data even if cache write failed
+    }
+
+    return data;
+  } catch (fetchError) {
+    // Step 4: API fetch failed - try stale fallback
+    if (allowStale) {
+      try {
+        const staleData = await redisClient.get(key);
+        const staleString =
+          typeof staleData === "string"
+            ? staleData
+            : staleData &&
+                typeof (staleData as { toString: (encoding?: string) => string }).toString === "function"
+              ? (staleData as { toString: (encoding?: string) => string }).toString("utf8")
+              : null;
+
+        if (staleString) {
+          const age = await getCacheAge(key);
+          logStaleFallback(key, age, { fallbackReason: "api-fetch-failed" });
+          return JSON.parse(staleString) as T;
+        }
+      } catch (staleReadError) {
+        logCacheError(key, staleReadError instanceof Error ? staleReadError : String(staleReadError), {
+          operation: "stale-fallback-read",
+        });
+        // Fall through to throw original error
+      }
+    }
+
+    // Step 5: No stale data available or stale fallback disabled - throw error
+    logCacheError(
+      key,
+      fetchError instanceof Error ? fetchError : String(fetchError),
+      { fallbackAvailable: false }
+    );
+    throw fetchError;
+  }
 }
 
 export async function clearRedisCache(key: string) {
@@ -338,4 +464,103 @@ export const refreshSingleHeroFromMLBBIO = async (
     () => fetchSingleHeroFromParse(hero),
     { forceRefresh: true }
   );
+};
+
+/* =========================
+   Batch fetching (cache warming)
+   ========================= */
+
+/**
+ * Fetch multiple heroes in parallel for efficient cache warming
+ *
+ * This function:
+ * 1. Fetches each hero in parallel (up to 5 concurrent requests to avoid rate limiting)
+ * 2. Caches each hero individually
+ * 3. Returns results along with any errors that occurred
+ *
+ * @param heroes - Array of hero names to fetch
+ * @returns Promise resolving to array of { hero, data, error? }
+ */
+export const fetchHeroesBatch = async (heroes: string[]) => {
+  const batchSize = 5; // Limit concurrent requests to avoid rate limiting
+  const results: Array<{
+    hero: string;
+    data?: SingleHero;
+    error?: string;
+  }> = [];
+
+  // Process heroes in batches to avoid overwhelming the API
+  for (let i = 0; i < heroes.length; i += batchSize) {
+    const batch = heroes.slice(i, i + batchSize);
+
+    // Fetch batch in parallel
+    const batchResults = await Promise.allSettled(
+      batch.map((hero) =>
+        fetchSingleHeroFromMLBBIO(hero).then((data) => ({
+          hero: hero.toLowerCase(),
+          data,
+          error: undefined,
+        }))
+      )
+    );
+
+    // Process results
+    for (const result of batchResults) {
+      if (result.status === "fulfilled") {
+        results.push(result.value);
+      } else {
+        const heroName = batch[batchResults.indexOf(result)];
+        results.push({
+          hero: heroName?.toLowerCase() || "unknown",
+          error: result.reason instanceof Error ? result.reason.message : String(result.reason),
+        });
+      }
+    }
+  }
+
+  return results;
+};
+
+/**
+ * Refresh multiple heroes in cache
+ * Useful for cache warming during scheduled refresh jobs
+ *
+ * @param heroes - Array of hero names to refresh
+ * @returns Promise resolving to refresh results
+ */
+export const refreshHeroesBatch = async (heroes: string[]) => {
+  const batchSize = 5;
+  const results: Array<{
+    hero: string;
+    data?: SingleHero;
+    error?: string;
+  }> = [];
+
+  for (let i = 0; i < heroes.length; i += batchSize) {
+    const batch = heroes.slice(i, i + batchSize);
+
+    const batchResults = await Promise.allSettled(
+      batch.map((hero) =>
+        refreshSingleHeroFromMLBBIO(hero).then((data) => ({
+          hero: hero.toLowerCase(),
+          data,
+          error: undefined,
+        }))
+      )
+    );
+
+    for (const result of batchResults) {
+      if (result.status === "fulfilled") {
+        results.push(result.value);
+      } else {
+        const heroName = batch[batchResults.indexOf(result)];
+        results.push({
+          hero: heroName?.toLowerCase() || "unknown",
+          error: result.reason instanceof Error ? result.reason.message : String(result.reason),
+        });
+      }
+    }
+  }
+
+  return results;
 };
