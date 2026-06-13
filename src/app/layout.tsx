@@ -10,6 +10,19 @@ import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
 import { WebsiteSchema } from "@/components/seo/structured-data";
+import { initializeScheduler } from "@/lib/scheduler";
+
+// Initialize cache scheduler on server startup
+// This runs once when the server starts and sets up background refresh jobs
+if (process.env.NODE_ENV !== "production" || process.env.VERCEL !== "1") {
+  // Only initialize node-cron in development or non-Vercel environments
+  // Vercel uses Cron Jobs defined in vercel.json
+  try {
+    initializeScheduler();
+  } catch (error) {
+    console.error("[LAYOUT] Failed to initialize scheduler:", error);
+  }
+}
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
