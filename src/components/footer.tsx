@@ -82,7 +82,8 @@ export function Footer() {
           <p className="flex items-center gap-1 text-xs text-muted-foreground">
             ساخته شده با
             <Heart className="h-3 w-3 text-red-500" />
-            در ایران
+            توسط
+            <a href="https://eindev.ir" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">عین</a>
           </p>
           <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} MLBB Hub - تمام حقوق محفوظ است</p>
         </div>
