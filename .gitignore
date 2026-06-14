@@ -51,3 +51,4 @@ generated
 .env.development.local
 .localdata
 prisma/data
+.playwright-mcp/

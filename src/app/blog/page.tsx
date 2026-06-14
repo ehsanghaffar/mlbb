@@ -5,69 +5,8 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import Image from "next/image";
 import { Search, Clock, User } from "lucide-react";
 import Link from "next/link";
-
-// Mock blog posts data
-const blogPosts = [
-  {
-    id: "1",
-    title: "استراتژی‌های برتر برای رنک بالاتر",
-    excerpt:
-      "یاد بگیرید چگونه می‌توانید با تاکتیک‌های صحیح و انتخاب هیرو مناسب به رنک بالاتر برسید.",
-    author: {
-      name: "احمد کاویانی",
-      image: "/gaming-avatar-1.jpg",
-    },
-    date: "۱۴۰۲/۱۰/۲۵",
-    readTime: "۸ دقیقه",
-    category: "استراتژی",
-    image: "/mlbb-strategy-guide.jpg",
-    tags: ["استراتژی", "رنک", "تاکتیک"],
-  },
-  {
-    id: "2",
-    title: "معرفی هیروی جدید: آبسیدیا",
-    excerpt: "تمام قابلیت‌ها و تریکاها برای بهترین عملکرد با آبسیدیا را در این راهنمای جامع بخوانید.",
-    author: {
-      name: "سارا محمدی",
-      image: "/gaming-avatar-2.jpg",
-    },
-    date: "۱۴۰۲/۱۰/۲۰",
-    readTime: "۵ دقیقه",
-    category: "هیرو",
-    image: "/mlbb-hero-absidia.webp",
-    tags: ["آبسیدیا", "معرفی", "راهنمای"],
-  },
-  {
-    id: "3",
-    title: "بیلد آیتم بهینه برای هر هیرو",
-    excerpt: "کشف کنید کدام ترکیب آیتم‌ها برای هر نقش در تیم شما بهترین عملکرد دارند.",
-    author: {
-      name: "علی رضایی",
-      image: "/gaming-avatar-3.jpg",
-    },
-    date: "۱۴۰۲/۱۰/۱۵",
-    readTime: "۱۵ دقیقه",
-    category: "بیلد",
-    image: "/mlbb-item-builds.png",
-    tags: ["آیتم", "بیلد", "هیروها"],
-  },
-  {
-    id: "4",
-    title: "تحلیل متا فعلی: نوامبر ۲۰۲۵",
-    excerpt: "بررسی کامل تیرلیست هیروها، هیروهای مناسب برای این ماه.",
-    author: {
-      name: "محسن احمدی",
-      image: "/gaming-avatar-4.jpg",
-    },
-    date: "۱۴۰۲/۱۱/۲۰",
-    readTime: "۲۰ دقیقه",
-    category: "تحلیل متا",
-    image: "/mlbb-meta-analysis.webp",
-    tags: ["متا", "تحلیل", "هیروها"],
-  }
-];
-
 import type { Metadata } from "next";
+import { getAllPosts, getFeaturedPost, getCategories } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "وبلاگ و راهنما – آموزش و استراتژی موبایل لجندز | MLBB Hub",
@@ -102,8 +41,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default function BlogPage() {
-  const categories = ["همه", "استراتژی", "هیرو", "بیلد", "تحلیل متا", "تیم‌ورک"];
+export default async function BlogPage() {
+  const allPosts = await getAllPosts({ published: true });
+  const featuredPost = await getFeaturedPost();
+  const categories = await getCategories();
+
+  const remainingPosts = allPosts.filter(
+    (post) => !featuredPost || post.slug !== featuredPost.slug
+  );
 
   return (
     <main className="min-h-screen bg-background py-8 lg:py-12 relative overflow-hidden">
@@ -154,136 +99,124 @@ export default function BlogPage() {
 
         {/* Category Filter */}
         <div className="mb-8 flex flex-wrap gap-2">
-          {categories.map((category, idx) => (
+          <Button
+            variant="outline"
+            className="rounded-xl text-sm transition-all border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
+          >
+            همه
+          </Button>
+          {categories.map((category) => (
             <Button
-              key={category}
+              key={category.name}
               variant="outline"
-              className={`rounded-xl text-sm transition-all ${
-                category === "همه"
-                  ? "border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
-                  : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10 hover:text-white"
-              }`}
+              className="rounded-xl text-sm transition-all border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10 hover:text-white"
             >
-              {category}
+              {category.name} ({category.count})
             </Button>
           ))}
         </div>
 
         {/* Featured Post */}
-        <Link href={`/blog/${blogPosts[0].id}`}>
-          <Card className="group relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10">
-            {/* Background glow */}
-            <div className="pointer-events-none absolute -end-20 -top-20 h-60 w-60 rounded-full bg-cyan-500/10 blur-[80px] transition-all duration-500 group-hover:bg-cyan-500/20" />
+        {featuredPost && (
+          <Link href={`/blog/${featuredPost.slug}`}>
+            <Card className="group relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10">
+              {/* Background glow */}
+              <div className="pointer-events-none absolute -end-20 -top-20 h-60 w-60 rounded-full bg-cyan-500/10 blur-[80px] transition-all duration-500 group-hover:bg-cyan-500/20" />
 
-            <div className="relative grid md:grid-cols-3 gap-0">
-              {/* Featured Image */}
-              <div className="md:col-span-1 h-64 md:h-auto overflow-hidden">
-                <Image
-                  src={blogPosts[0].image || "/placeholder.svg"}
-                  alt={`Featured blog post: ${blogPosts[0].title}`}
-                  width={400}
-                  height={400}
-                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-                  priority
-                />
-              </div>
-
-              {/* Featured Content */}
-              <div className="md:col-span-2 p-6 lg:p-8 flex flex-col justify-center">
-                <div className="flex items-center gap-3 mb-4">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-400">
-                    {blogPosts[0].category}
-                  </span>
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-400">
-                    ⭐ ویژه
-                  </span>
+              <div className="relative grid md:grid-cols-3 gap-0">
+                {/* Featured Image */}
+                <div className="md:col-span-1 h-64 md:h-auto overflow-hidden">
+                  <Image
+                    src={featuredPost.image || "/placeholder.svg"}
+                    alt={`Featured blog post: ${featuredPost.title}`}
+                    width={400}
+                    height={400}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+                    priority
+                  />
                 </div>
 
-                <h2 className="text-2xl lg:text-3xl font-bold text-white mb-4 transition-colors group-hover:text-cyan-400">
-                  {blogPosts[0].title}
-                </h2>
-
-                <p className="text-white/60 mb-6 line-clamp-2 text-pretty leading-relaxed">
-                  {blogPosts[0].excerpt}
-                </p>
-
-                <div className="flex flex-wrap items-center gap-4 border-t border-white/10 pt-6">
-                  <div className="flex items-center gap-2.5">
-                    <Avatar className="h-9 w-9 ring-2 ring-cyan-500/20">
-                      <AvatarImage
-                        src={blogPosts[0].author.image || "/placeholder.svg"}
-                        alt={blogPosts[0].author.name}
-                      />
-                      <AvatarFallback className="bg-linear-to-br from-cyan-500 to-cyan-600 text-white text-xs font-bold">
-                        {blogPosts[0].author.name[0]}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span className="text-sm text-white/80">{blogPosts[0].author.name}</span>
+                {/* Featured Content */}
+                <div className="md:col-span-2 p-6 lg:p-8 flex flex-col justify-center">
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-400">
+                      {featuredPost.category}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-400">
+                      ⭐ ویژه
+                    </span>
                   </div>
 
-                  <div className="flex items-center gap-1.5 text-sm text-white/60">
-                    <Clock className="h-4 w-4" />
-                    <span>{blogPosts[0].readTime}</span>
-                  </div>
+                  <h3 className="text-2xl lg:text-3xl font-bold text-white mb-3 line-clamp-2 group-hover:text-cyan-300 transition-colors">
+                    {featuredPost.title}
+                  </h3>
 
-                  <span className="text-sm text-white/40">{blogPosts[0].date}</span>
+                  <p className="text-white/70 mb-4 line-clamp-2">
+                    {featuredPost.excerpt}
+                  </p>
+
+                  <div className="flex items-center gap-4 text-sm text-white/50">
+                    <div className="flex items-center gap-2">
+                      <Avatar className="h-6 w-6">
+                        <AvatarImage src={featuredPost.author.image} />
+                        <AvatarFallback>
+                          {featuredPost.author.name.charAt(0)}
+                        </AvatarFallback>
+                      </Avatar>
+                      <span>{featuredPost.author.name}</span>
+                    </div>
+                    <span>•</span>
+                    <span>{featuredPost.date}</span>
+                    <span>•</span>
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-4 w-4" />
+                      <span>{featuredPost.readingTime}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
-          </Card>
-        </Link>
+            </Card>
+          </Link>
+        )}
 
-        {/* Blog Posts Grid */}
+        {/* Posts Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {blogPosts.slice(1).map((post) => (
-            <Link key={post.id} href={`/blog/${post.id}`}>
-              <Card className="group relative h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-white/20 hover:bg-white/10">
-                {/* Background glow */}
-                <div className="pointer-events-none absolute -end-10 -top-10 h-32 w-32 rounded-full bg-cyan-500/5 blur-[60px] transition-all duration-500 group-hover:bg-cyan-500/10" />
-
-                {/* Post Image */}
-                <div className="relative h-48 overflow-hidden m-3 mb-0 rounded-xl">
+          {remainingPosts.map((post) => (
+            <Link key={post.slug} href={`/blog/${post.slug}`}>
+              <Card className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10 flex flex-col">
+                {/* Image */}
+                <div className="h-48 overflow-hidden">
                   <Image
                     src={post.image || "/placeholder.svg"}
-                    alt={`Blog post thumbnail: ${post.title}`}
-                    width={400}
-                    height={300}
+                    alt={post.title}
+                    width={300}
+                    height={200}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
                   />
-                  <div className="absolute inset-0 bg-linear-to-t from-black/50 to-transparent" />
-                  <span className="absolute bottom-3 start-3 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-black/40 px-2.5 py-1 text-xs font-semibold text-white backdrop-blur-sm">
-                    {post.category}
-                  </span>
                 </div>
 
-                {/* Post Content */}
-                <div className="relative p-4 flex flex-col flex-1">
-                  <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 transition-colors group-hover:text-cyan-400">
+                {/* Content */}
+                <div className="p-4 lg:p-6 flex flex-col flex-1">
+                  <div className="flex items-center gap-2 mb-3">
+                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-400">
+                      {post.category}
+                    </span>
+                  </div>
+
+                  <h3 className="text-lg font-bold text-white mb-2 line-clamp-2 group-hover:text-cyan-300 transition-colors">
                     {post.title}
                   </h3>
 
-                  <p className="text-sm text-white/60 mb-4 line-clamp-2 flex-1 leading-relaxed">
+                  <p className="text-sm text-white/60 mb-4 line-clamp-2 flex-1">
                     {post.excerpt}
                   </p>
 
-                  {/* Meta Info */}
-                  <div className="flex flex-wrap items-center gap-3 border-t border-white/10 pt-3">
-                    <div className="flex items-center gap-2">
-                      <Avatar className="h-6 w-6 ring-1 ring-white/10">
-                        <AvatarImage
-                          src={post.author.image || "/placeholder.svg"}
-                          alt={post.author.name}
-                        />
-                        <AvatarFallback className="bg-linear-to-br from-cyan-500 to-cyan-600 text-white text-[10px] font-bold">
-                          {post.author.name[0]}
-                        </AvatarFallback>
-                      </Avatar>
-                      <span className="text-xs text-white/70 truncate">{post.author.name}</span>
-                    </div>
-
-                    <div className="flex items-center gap-1 text-xs text-white/50">
-                      <Clock className="h-3.5 w-3.5" />
-                      <span>{post.readTime}</span>
+                  <div className="flex items-center gap-2 text-xs text-white/50">
+                    <span>{post.date}</span>
+                    <span>•</span>
+                    <div className="flex items-center gap-1">
+                      <Clock className="h-3 w-3" />
+                      <span>{post.readingTime}</span>
                     </div>
                   </div>
                 </div>
@@ -292,12 +225,12 @@ export default function BlogPage() {
           ))}
         </div>
 
-        {/* Load More Button */}
-        <div className="flex justify-center mt-12">
-          <Button className="h-12 gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-cyan-600 px-8 font-medium text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:shadow-cyan-500/40 hover:scale-[1.02]">
-            بیشتر ببینید
-          </Button>
-        </div>
+        {/* No Posts State */}
+        {allPosts.length === 0 && (
+          <div className="text-center py-12">
+            <p className="text-white/50 text-lg">هنوز مقاله‌ای منتشر نشده است</p>
+          </div>
+        )}
       </div>
     </main>
   );
