@@ -1,9 +1,13 @@
+import type { HeroTier } from "@/types/mlbb.io";
 import { fetchMLBBHeroTierData } from "@/lib/actions/mlbb-io.actions";
 import { HeroTierClient } from "@/components/hero-tier/hero-tier-client";
 
 // SSR: Fetch data on the server for SEO - crawlers see full content immediately
 export default async function HeroTierPage() {
-  let heroes = { heroes: [], lastUpdated: new Date().toISOString() };
+  let heroes: { heroes: HeroTier[]; lastUpdated: string | Date } = {
+    heroes: [],
+    lastUpdated: new Date().toISOString(),
+  };
   let errorMessage: string | null = null;
 
   try {
