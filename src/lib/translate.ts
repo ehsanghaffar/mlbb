@@ -17,11 +17,20 @@ import { createClient } from "redis";
 // Node Redis client (Vercel recommended for Node runtime)
 const redis = createClient({ url: process.env.REDIS_URL });
 let redisReady = false;
+let redisConnectPromise: Promise<void> | null = null;
 
 async function getRedis() {
   if (!redisReady) {
-    await redis.connect();
-    redisReady = true;
+    if (!redisConnectPromise) {
+      redisConnectPromise = redis.connect().then(() => {
+        redisReady = true;
+        redisConnectPromise = null;
+      }).catch((error) => {
+        redisConnectPromise = null;
+        throw error;
+      });
+    }
+    await redisConnectPromise;
   }
   return redis;
 }

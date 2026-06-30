@@ -31,11 +31,20 @@ import {
 
 const redis = createClient({ url: process.env.REDIS_URL });
 let redisReady = false;
+let redisConnectPromise: Promise<void> | null = null;
 
 async function getRedis() {
   if (!redisReady) {
-    await redis.connect();
-    redisReady = true;
+    if (!redisConnectPromise) {
+      redisConnectPromise = redis.connect().then(() => {
+        redisReady = true;
+        redisConnectPromise = null;
+      }).catch((error) => {
+        redisConnectPromise = null;
+        throw error;
+      });
+    }
+    await redisConnectPromise;
   }
   return redis;
 }
@@ -407,11 +416,16 @@ async function fetchMLBBHeroTierDataFromParse(): Promise<HeroTiersResponse> {
     throw new Error("Failed to fetch MLBB hero tier data from Parse API");
   }
 
+  const heroList = Array.isArray(tierListResponse.data?.heroes) ? tierListResponse.data.heroes : [];
+  if (!Array.isArray(tierListResponse.data?.heroes)) {
+    console.warn("Unexpected hero tier payload from Parse MLBB API:", tierListResponse.data);
+  }
+
   return {
     success: true,
     message: "Fetched from Parse MLBB API",
     data: {
-      heroes: tierListResponse.data.heroes.map(parseHeroTier),
+      heroes: heroList.map(parseHeroTier),
       lastUpdated: tierListResponse.data.lastUpdated,
     },
   };

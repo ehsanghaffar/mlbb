@@ -14,9 +14,13 @@ import { initializeScheduler } from "@/lib/scheduler";
 
 // Initialize cache scheduler on server startup
 // This runs once when the server starts and sets up background refresh jobs
-if (process.env.NODE_ENV !== "production" || process.env.VERCEL !== "1") {
+if (
+  (process.env.NODE_ENV !== "production" || process.env.VERCEL !== "1") &&
+  process.env.npm_lifecycle_event !== "build"
+) {
   // Only initialize node-cron in development or non-Vercel environments
   // Vercel uses Cron Jobs defined in vercel.json
+  // Avoid starting the scheduler during `next build` worker execution.
   try {
     initializeScheduler();
   } catch (error) {

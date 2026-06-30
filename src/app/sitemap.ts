@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   try {
     const heroData = await fetchMLBBHeroTierData()
 
-    if (heroData?.data) {
+    if (heroData?.data && Array.isArray(heroData.data.heroes)) {
       heroPages = heroData.data.heroes.map((hero) => ({
         url: `${BASE_URL}/heroes/${hero.hero_name}`,
         lastModified: new Date(),
