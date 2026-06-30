@@ -11,8 +11,8 @@ interface QuickStatsProps {
 }
 
 export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
-  const topWinner = topByWinRate[0];
-  const topPicked = topByPickRate[0];
+  const topWinner = topByWinRate?.[0];
+  const topPicked = topByPickRate?.[0];
 
   const stats = [
     {
@@ -20,7 +20,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
       value: topWinner?.hero_name || "N/A",
       subValue: topWinner?.win_rate ? `${topWinner.win_rate.toFixed(1)}%` : "—",
       icon: Trophy,
-      photo: topWinner.img_src,
+      photo: topWinner?.img_src,
       color: "from-amber-400 to-yellow-500",
       bgColor: "bg-amber-500/10",
       textColor: "text-amber-400",
@@ -30,7 +30,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
       value: topPicked?.hero_name || "N/A",
       subValue: topPicked?.pick_rate ? `${topPicked.pick_rate.toFixed(1)}%` : "—",
       icon: Users,
-      photo: topPicked.img_src,
+      photo: topPicked?.img_src,
       color: "from-cyan-400 to-blue-500",
       bgColor: "bg-cyan-500/10",
       textColor: "text-cyan-400",
@@ -76,7 +76,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
                   <Avatar className="rounded-full">
                     <AvatarImage src={stat.photo} alt={`${stat.value} - ${stat.label} in Mobile Legends`} />
                     <AvatarFallback className="rounded-xl bg-linear-to-br from-cyan-600 to-cyan-900 text-sm text-white">
-                      {stat.value.charAt(0)}
+                      {stat.value?.charAt(0) ?? "?"}
                     </AvatarFallback>
                   </Avatar>
                 ) : (

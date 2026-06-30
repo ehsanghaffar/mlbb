@@ -348,17 +348,33 @@ async function fetchMLBBHomeDataFromParse(): Promise<MLBBHomeData> {
     throw new Error("Failed to fetch MLBB home data from Parse API");
   }
 
-  const sortedByPick = statisticsResponse.data
+  const statisticsData = Array.isArray(statisticsResponse.data)
+    ? statisticsResponse.data
+    : [];
+
+  if (!Array.isArray(statisticsResponse.data)) {
+    console.warn("Unexpected statistics payload from Parse MLBB API:", statisticsResponse.data);
+  }
+
+  const sortedByPick = statisticsData
     .slice()
-    .sort((a, b) => b.pick_rate - a.pick_rate)
+    .sort((a, b) => (b.pick_rate ?? 0) - (a.pick_rate ?? 0))
     .slice(0, 5)
     .map(toTopHeroesByRate);
 
-  const sortedByWin = statisticsResponse.data
+  const sortedByWin = statisticsData
     .slice()
-    .sort((a, b) => b.win_rate - a.win_rate)
+    .sort((a, b) => (b.win_rate ?? 0) - (a.win_rate ?? 0))
     .slice(0, 5)
     .map(toTopHeroesByRate);
+
+  const heroTierList = Array.isArray(tierListResponse.data?.heroes)
+    ? tierListResponse.data.heroes
+    : [];
+
+  if (!Array.isArray(tierListResponse.data?.heroes)) {
+    console.warn("Unexpected tier list payload from Parse MLBB API:", tierListResponse.data);
+  }
 
   return {
     success: true,
@@ -368,7 +384,7 @@ async function fetchMLBBHomeDataFromParse(): Promise<MLBBHomeData> {
       topHeroesByWinRate: sortedByWin,
       topItems: [],
       latestPosts: [],
-      topTierHeroes: tierListResponse.data.heroes.map(mapTopTierHero),
+      topTierHeroes: heroTierList.map(mapTopTierHero),
       currentMetaHeroes: [],
     },
   };

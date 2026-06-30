@@ -12,12 +12,22 @@ type Props = {
 // Dynamic metadata for hero pages - critical for SEO
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hero_name } = await params;
-  const hero = await fetchSingleHeroFromMLBBIO(hero_name);
+  let hero = null;
+
+  try {
+    hero = await fetchSingleHeroFromMLBBIO(hero_name);
+  } catch (error) {
+    console.error("Failed to load hero metadata:", error);
+    return {
+      title: `${hero_name} - راهنمای هیرو | MLBB Hub`,
+      description: "اطلاعات این هیرو در حال حاضر در دسترس نیست، لطفاً دوباره تلاش کنید.",
+    };
+  }
 
   if (!hero || !hero.data) {
     return {
-      title: "هیرو یافت نشد | MLBB Hub",
-      description: "صفحه مورد نظر یافت نشد",
+      title: `${hero_name} - راهنمای هیرو | MLBB Hub`,
+      description: "اطلاعات این هیرو در حال حاضر در دسترس نیست، لطفاً دوباره تلاش کنید.",
     };
   }
 
@@ -26,12 +36,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const laneText = heroData.lane?.join(" / ") || "";
   const tierText = heroData.tier || "";
 
-  // SEO-optimized title with primary keywords
   const title = `${heroData.hero_name} - بیلد، کانتر و راهنما | Tier ${tierText} | MLBB Hub`;
-
-  // Comprehensive description with keywords
   const description = `راهنمای کامل ${heroData.hero_name} در موبایل لجندز 2025. بهترین بیلد، اسپل، امبلم، کانتر پیک و نکات بازی. نقش: ${roleText}. لاین: ${laneText}. تیر: ${tierText}. آمار و استراتژی حرفه‌ای.`;
-
   const canonicalUrl = `https://mlbbhub.ir/heroes/${hero_name}`;
   const heroImage = heroData.img_src || "https://mlbbhub.ir/mlbbhub.png";
 
@@ -87,16 +93,35 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HeroDetailPage({ params }: Props) {
   const { hero_name } = await params;
 
-  const hero = await fetchSingleHeroFromMLBBIO(hero_name);
+  let hero = null;
+  let errorMessage: string | null = null;
 
+  try {
+    hero = await fetchSingleHeroFromMLBBIO(hero_name);
+  } catch (error) {
+    console.error("Failed to load hero data:", error);
+    errorMessage = "اطلاعات این هیرو در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";
+  }
 
-  if (hero === null || hero.data.hero_name !== hero_name) {
+  if (!hero || !hero.data || hero.data.hero_name !== hero_name) {
+    if (errorMessage) {
+      return (
+        <main className="flex-1 min-h-screen bg-background">
+          <div className="max-w-350 mx-auto px-4 lg:px-8 py-12">
+            <div className="rounded-3xl border border-amber-400/20 bg-amber-500/10 p-8 text-center text-amber-100">
+              <h1 className="mb-4 text-2xl font-bold">اطلاعات قابل بارگذاری نیست</h1>
+              <p className="text-sm text-amber-100/80">{errorMessage}</p>
+            </div>
+          </div>
+        </main>
+      );
+    }
+
     return notFound();
   }
 
   const heroData = hero.data;
 
-  // Breadcrumbs for SEO context
   const breadcrumbs = [
     { name: "خانه", url: "https://mlbbhub.ir" },
     { name: "هیروها", url: "https://mlbbhub.ir/heroes" },
@@ -105,7 +130,6 @@ export default async function HeroDetailPage({ params }: Props) {
 
   return (
     <>
-      {/* Structured Data for SEO */}
       <HeroSchema hero={heroData} />
       <BreadcrumbSchema items={breadcrumbs} />
 
