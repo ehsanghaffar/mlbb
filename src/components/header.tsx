@@ -17,7 +17,7 @@ export async function Header() {
       <div className="absolute inset-x-0 bottom-0 h-px bg-linear-to-r from-transparent via-cyan-500/20 to-transparent" />
 
       <div className="relative h-14 md:h-16 flex items-center px-4 lg:px-6">
-        <div className="flex w-full max-w-350 mx-auto flex-row items-center justify-between gap-3 md:gap-6">
+        <div className="flex w-full mx-auto flex-row items-center justify-between gap-3 md:gap-6">
           {/* Logo */}
           <Link
             href="/"
@@ -26,15 +26,15 @@ export async function Header() {
             <div className="relative">
               <div className="absolute -inset-1 rounded-xl bg-linear-to-r from-cyan-500/20 to-purple-500/20 opacity-0 blur transition-opacity duration-300 group-hover:opacity-100" />
               <Image
-                src="/mlbbhub-white.png"
+                src="/icon.svg"
                 alt="MLBB Hub"
-                width={40}
-                height={40}
-                className="relative rounded-xl ring-1 ring-white/10"
+                width={60}
+                height={60}
+                // className="relative rounded-xl ring-1 ring-white/10"
               />
             </div>
-            <span className="hidden text-sm font-bold text-white sm:inline lg:text-base">
-              MLBB Hub
+            <span className="hidden text-sm font-bold text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-sky-200 to-purple-300 sm:inline lg:text-base">
+              لجـندز بیس
             </span>
           </Link>
 

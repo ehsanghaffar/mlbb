@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400" width="100%" height="100%">
+  <defs>
+    <!-- Brand Gradients -->
+    <!-- Left Wing Gradient: Deep Tech Navy to Royal Blue -->
+    <linearGradient id="leftWingGrad" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#061224" />
+      <stop offset="100%" stop-color="#0F2B5C" />
+    </linearGradient>
+
+    <!-- Right Wing Gradient: Royal Blue to Medium Slate Blue -->
+    <linearGradient id="rightWingGrad" x1="0%" y1="30%" x2="100%" y2="70%">
+      <stop offset="0%" stop-color="#0F2B5C" />
+      <stop offset="100%" stop-color="#1E4CB0" />
+    </linearGradient>
+
+    <!-- Top-Center Triangle (Data Core): Brilliant White to Neon Cyan -->
+    <linearGradient id="coreGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#00F0FF" />
+    </linearGradient>
+
+    <!-- Left Inner Triangle: Royal Blue to Bright Teal -->
+    <linearGradient id="leftInnerGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0B2145" />
+      <stop offset="100%" stop-color="#00D2FF" />
+    </linearGradient>
+
+    <!-- Right Inner Triangle: Deep Navy to Royal Blue -->
+    <linearGradient id="rightInnerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#07172E" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#143D82" />
+    </linearGradient>
+
+    <!-- Bottom Chevron (Progression): Legendary Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8C660D" />
+      <stop offset="50%" stop-color="#D4AF37" />
+      <stop offset="100%" stop-color="#FCE592" />
+    </linearGradient>
+    
+    <!-- Outer Ring Gradient: Subtly blending from blue to gold -->
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00F0FF" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#0F52BA" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#D4AF37" stop-opacity="0.4" />
+    </linearGradient>
+
+    <!-- Logo Mask carving out the letters M & H -->
+    <!-- White areas are kept, black areas are cut out (transparent) -->
+    <mask id="monogramMask">
+      <!-- Base canvas: keep everything -->
+      <rect x="0" y="0" width="500" height="500" fill="#FFFFFF" />
+      
+      <!-- Monogram Cutout Path (M & H) -->
+      <!-- We draw the channels in black with a thick stroke -->
+      <g stroke="#000000" stroke-width="8" stroke-linejoin="miter" stroke-linecap="square" fill="none">
+        <!-- Left Vertical Stem (M & H outer left) -->
+        <line x1="200" y1="40" x2="200" y2="360" />
+        
+        <!-- Right Vertical Stem (M & H outer right) -->
+        <line x1="300" y1="40" x2="300" y2="360" />
+        
+        <!-- Horizontal Crossbar (H bridge) -->
+        <line x1="200" y1="200" x2="300" y2="200" />
+        
+        <!-- Inner Diagonals (M V-shape) -->
+        <path d="M 200,96 L 250,200 L 300,96" stroke-linecap="butt" />
+      </g>
+    </mask>
+  </defs>
+
+  <!-- Background is transparent by design for overlay on dark UIs -->
+  
+  <!-- Subtle Compass Reticle & Tactical Ring in the background -->
+  <g id="CompassReticle" opacity="0.85">
+    <!-- Outer dashed compass ring -->
+    <circle cx="250" cy="200" r="175" fill="none" stroke="url(#ringGrad)" stroke-width="1.5" stroke-dasharray="6 8" />
+    <!-- Inner thin accent ring -->
+    <circle cx="250" cy="200" r="162" fill="none" stroke="#00F0FF" stroke-width="0.75" opacity="0.15" />
+    
+    <!-- Cardinal Tick Marks -->
+    <!-- North -->
+    <line x1="250" y1="18" x2="250" y2="28" stroke="#FFFFFF" stroke-width="2.5" opacity="0.9" />
+    <!-- South -->
+    <line x1="250" y1="372" x2="250" y2="382" stroke="#D4AF37" stroke-width="2.5" opacity="0.9" />
+    <!-- West -->
+    <line x1="68" y1="200" x2="78" y2="200" stroke="#00F0FF" stroke-width="1.5" opacity="0.6" />
+    <!-- East -->
+    <line x1="422" y1="200" x2="432" y2="200" stroke="#00F0FF" stroke-width="1.5" opacity="0.6" />
+    
+    <!-- Mini ticks at 45 degree angles -->
+    <line x1="126" y1="76" x2="132" y2="82" stroke="#FFFFFF" stroke-width="1" opacity="0.3" />
+    <line x1="374" y1="76" x2="368" y2="82" stroke="#FFFFFF" stroke-width="1" opacity="0.3" />
+    <line x1="126" y1="324" x2="132" y2="318" stroke="#FFFFFF" stroke-width="1" opacity="0.3" />
+    <line x1="374" y1="324" x2="368" y2="318" stroke="#FFFFFF" stroke-width="1" opacity="0.3" />
+  </g>
+
+  <!-- Main Crystal / Emblem Symbol (Masked) -->
+  <g id="CrystalEmblem" mask="url(#monogramMask)">
+    <!-- Facet 1: Left Wing -->
+    <polygon points="120,125 200,96 200,304 120,275" fill="url(#leftWingGrad)" />
+
+    <!-- Facet 2: Right Wing -->
+    <polygon points="300,96 380,125 380,275 300,304" fill="url(#rightWingGrad)" />
+
+    <!-- Facet 3: Top-Center Triangle (Intelligence Core) -->
+    <polygon points="200,96 250,50 300,96 250,200" fill="url(#coreGrad)" />
+
+    <!-- Facet 4: Left Inner Triangle -->
+    <polygon points="200,96 250,200 200,200" fill="url(#leftInnerGrad)" />
+
+    <!-- Facet 5: Right Inner Triangle -->
+    <polygon points="300,96 300,200 250,200" fill="url(#rightInnerGrad)" />
+
+    <!-- Facet 6: Bottom-Center Chevron (Upward Progression) -->
+    <polygon points="200,200 300,200 300,304 250,350 200,304" fill="url(#goldGrad)" />
+  </g>
+</svg>

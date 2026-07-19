@@ -80,15 +80,16 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
                 <div className="relative">
                   <div className="absolute -inset-1 rounded-xl bg-linear-to-r from-cyan-500/30 to-purple-500/30 opacity-0 blur transition-opacity duration-300 group-hover:opacity-100" />
                   <Image
-                    src="/mlbbhub-white.png"
+                    src="/icon.svg"
                     alt="MLBB Hub Logo"
                     width={36}
                     height={36}
-                    className="relative rounded-lg ring-1 ring-white/10"
                   />
                 </div>
                 <div className="flex flex-col gap-0.5">
-                  <span className="text-sm font-bold text-white">MLBB Hub</span>
+                  <span className="hidden text-sm font-bold text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-sky-200 to-purple-300 sm:inline lg:text-base">
+              لجـندز بیس 
+            </span>
                   <span className="text-[10px] text-muted-foreground">مرجع فارسی موبایل لجندز</span>
                 </div>
               </Link>
