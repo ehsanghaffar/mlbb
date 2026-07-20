@@ -17,6 +17,7 @@ import {
   TopTierHero,
 } from "../../types/mlbb.io";
 import { CACHE_ENABLED } from "../config";
+import { fetchOwnHomeData, fetchOwnHeroTierData, fetchOwnHeroByName } from "./own-api.actions";
 import {
   logCacheHit,
   logCacheMiss,
@@ -400,13 +401,39 @@ async function fetchMLBBHomeDataFromParse(): Promise<MLBBHomeData> {
 }
 
 export const fetchMLBBHomeData = async (): Promise<MLBBHomeData> => {
-  return fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, fetchMLBBHomeDataFromParse);
+  try {
+    return await fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, fetchMLBBHomeDataFromParse);
+  } catch (e) {
+    // If API and cache both fail, fallback to our own database seeded data
+    try {
+      const own = await fetchOwnHomeData();
+      // attempt to prime cache with DB data for future requests
+      try {
+        const redisClient = await getRedis();
+        await redisClient.set("mlbb:home", JSON.stringify(own), { EX: TTL_HOME_SECONDS });
+        await setRefreshTime("mlbb:home");
+      } catch {}
+      return own;
+    } catch (dbErr) {
+      throw e;
+    }
+  }
 };
 
 export const refreshMLBBHomeData = async (): Promise<MLBBHomeData> => {
-  return fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, fetchMLBBHomeDataFromParse, {
-    forceRefresh: true,
-  });
+  try {
+    return await fetchWithRedisCache("mlbb:home", TTL_HOME_SECONDS, fetchMLBBHomeDataFromParse, {
+      forceRefresh: true,
+    });
+  } catch (e) {
+    const own = await fetchOwnHomeData();
+    try {
+      const redisClient = await getRedis();
+      await redisClient.set("mlbb:home", JSON.stringify(own), { EX: TTL_HOME_SECONDS });
+      await setRefreshTime("mlbb:home");
+    } catch {}
+    return own;
+  }
 };
 
 async function fetchMLBBHeroTierDataFromParse(): Promise<HeroTiersResponse> {
@@ -432,13 +459,37 @@ async function fetchMLBBHeroTierDataFromParse(): Promise<HeroTiersResponse> {
 }
 
 export const fetchMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
-  return fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, fetchMLBBHeroTierDataFromParse);
+  try {
+    return await fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, fetchMLBBHeroTierDataFromParse);
+  } catch (e) {
+    try {
+      const own = await fetchOwnHeroTierData();
+      try {
+        const redisClient = await getRedis();
+        await redisClient.set("mlbb:hero-tiers", JSON.stringify(own), { EX: TTL_HERO_TIER_SECONDS });
+        await setRefreshTime("mlbb:hero-tiers");
+      } catch {}
+      return own;
+    } catch (dbErr) {
+      throw e;
+    }
+  }
 };
 
 export const refreshMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
-  return fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, fetchMLBBHeroTierDataFromParse, {
-    forceRefresh: true,
-  });
+  try {
+    return await fetchWithRedisCache("mlbb:hero-tiers", TTL_HERO_TIER_SECONDS, fetchMLBBHeroTierDataFromParse, {
+      forceRefresh: true,
+    });
+  } catch (e) {
+    const own = await fetchOwnHeroTierData();
+    try {
+      const redisClient = await getRedis();
+      await redisClient.set("mlbb:hero-tiers", JSON.stringify(own), { EX: TTL_HERO_TIER_SECONDS });
+      await setRefreshTime("mlbb:hero-tiers");
+    } catch {}
+    return own;
+  }
 };
 
 async function fetchSingleHeroFromParse(hero: string): Promise<SingleHero> {
@@ -478,22 +529,47 @@ async function fetchSingleHeroFromParse(hero: string): Promise<SingleHero> {
 export const fetchSingleHeroFromMLBBIO = async (
   hero: string
 ): Promise<SingleHero> => {
-  return fetchWithRedisCache<SingleHero>(
-    `mlbb:hero:${hero.toLowerCase()}`,
-    TTL_SINGLE_HERO_SECONDS,
-    () => fetchSingleHeroFromParse(hero)
-  );
+  try {
+    return await fetchWithRedisCache<SingleHero>(
+      `mlbb:hero:${hero.toLowerCase()}`,
+      TTL_SINGLE_HERO_SECONDS,
+      () => fetchSingleHeroFromParse(hero)
+    );
+  } catch (e) {
+    // fallback to DB record
+    try {
+      const own = await fetchOwnHeroByName(hero);
+      try {
+        const redisClient = await getRedis();
+        await redisClient.set(`mlbb:hero:${hero.toLowerCase()}`, JSON.stringify(own), { EX: TTL_SINGLE_HERO_SECONDS });
+        await setRefreshTime(`mlbb:hero:${hero.toLowerCase()}`);
+      } catch {}
+      return own as SingleHero;
+    } catch (dbErr) {
+      throw e;
+    }
+  }
 };
 
 export const refreshSingleHeroFromMLBBIO = async (
   hero: string
 ): Promise<SingleHero> => {
-  return fetchWithRedisCache<SingleHero>(
-    `mlbb:hero:${hero.toLowerCase()}`,
-    TTL_SINGLE_HERO_SECONDS,
-    () => fetchSingleHeroFromParse(hero),
-    { forceRefresh: true }
-  );
+  try {
+    return await fetchWithRedisCache<SingleHero>(
+      `mlbb:hero:${hero.toLowerCase()}`,
+      TTL_SINGLE_HERO_SECONDS,
+      () => fetchSingleHeroFromParse(hero),
+      { forceRefresh: true }
+    );
+  } catch (e) {
+    const own = await fetchOwnHeroByName(hero);
+    try {
+      const redisClient = await getRedis();
+      await redisClient.set(`mlbb:hero:${hero.toLowerCase()}`, JSON.stringify(own), { EX: TTL_SINGLE_HERO_SECONDS });
+      await setRefreshTime(`mlbb:hero:${hero.toLowerCase()}`);
+    } catch {}
+    return own as SingleHero;
+  }
 };
 
 /* =========================

@@ -12,7 +12,7 @@ datasource db {
 }
 
 model Hero {
-  id            Int          @id
+  id            Int     @id
   hero_name     String
   channel_id    Int
   img_src       String
@@ -20,17 +20,17 @@ model Hero {
   previous_tier String?
   score         Float
 
-  role          Json
-  lane          Json
-  speciality    Json
+  role       Json
+  lane       Json
+  speciality Json
 
-  statistics    Statistic[]
-  relations     Relation[]   @relation("HeroRelations")
-  skills        Skill[]
+  statistics Statistic[]
+  relations  Relation[]  @relation("HeroRelations")
+  skills     Skill[]
 }
 
 model Statistic {
-  id             Int       @id @default(autoincrement())
+  id             Int      @id @default(autoincrement())
   hero_id        Int
   pick_rate      Float
   win_rate       Float
@@ -41,11 +41,11 @@ model Statistic {
   timeframe_id   Int
   created_at     DateTime
 
-  hero           Hero      @relation(fields: [hero_id], references: [id])
+  hero Hero @relation(fields: [hero_id], references: [id])
 }
 
 model Relation {
-  id              Int       @id @default(autoincrement())
+  id              Int          @id @default(autoincrement())
   hero_id         Int
   related_hero_id Int
   type            RelationType
@@ -57,7 +57,7 @@ model Relation {
   lane            Json
   speciality      Json
 
-  hero            Hero      @relation("HeroRelations", fields: [hero_id], references: [id])
+  hero Hero @relation("HeroRelations", fields: [hero_id], references: [id])
 }
 
 enum RelationType {
@@ -67,7 +67,7 @@ enum RelationType {
 }
 
 model Skill {
-  id                Int      @id @default(autoincrement())
+  id                Int     @id @default(autoincrement())
   hero_id           Int
   skill_key         String
   skill_name        String
@@ -77,5 +77,30 @@ model Skill {
   skill_scaling     Json?
   skill_effects     Json?
 
-  hero              Hero     @relation(fields: [hero_id], references: [id])
+  hero Hero @relation(fields: [hero_id], references: [id])
+}
+
+// Store items from MLBB API initial data so we have a local baseline
+model Item {
+  id             Int    @id
+  name           String
+  display_name   String
+  category       String
+  stats          Json?
+  passive_name   String?
+  passive_type   String?
+  passive_desc   String?
+  price_total    Int?
+  price_sell     Int?
+  sellable       Int?
+  tags           Json?
+  image_path     String?
+}
+
+// Emblems and their ability/emblem lists
+model Emblem {
+  id         Int    @id
+  name       String
+  img_src    String?
+  attributes Json?
 }
