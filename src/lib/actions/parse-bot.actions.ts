@@ -3,18 +3,19 @@
 const PARSE_MLBB_API_BASE_URL =
   process.env.PARSE_MLBB_API_BASE_URL ||
   "https://api.parse.bot/scraper/574cbcf8-811b-4ed8-8128-c5e9a39efcc8";
-const PARSE_API_KEY = process.env.PARSE_API_KEY;
-
-if (!PARSE_API_KEY) {
-  throw new Error("PARSE_API_KEY is not configured");
-}
-
-const headers = {
-  "Content-Type": "application/json",
-  "X-API-Key": PARSE_API_KEY,
-};
 
 export async function parseBotPost<T>(endpoint: string, body: unknown = {}) {
+  const PARSE_API_KEY = process.env.PARSE_API_KEY;
+
+  if (!PARSE_API_KEY) {
+    throw new Error("Parse bot API key is not configured");
+  }
+
+  const headers = {
+    "Content-Type": "application/json",
+    "X-API-Key": PARSE_API_KEY,
+  };
+
   const response = await fetch(`${PARSE_MLBB_API_BASE_URL}/${endpoint}`, {
     method: "POST",
     headers,
