@@ -52,3 +52,5 @@ generated
 .localdata
 prisma/data
 .playwright-mcp/
+
+initial-data
