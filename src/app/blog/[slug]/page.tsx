@@ -141,7 +141,7 @@ export default async function BlogPostPage({ params }: Props) {
             </nav>
 
             {/* Title & Meta */}
-            <h1 className="text-4xl lg:text-5xl font-black text-white mb-4">{post.title}</h1>
+            <h1 className="text-3xl lg:text-4xl font-black text-white leading-tight mb-4">{post.title}</h1>
 
             <div className="flex flex-wrap items-center gap-4 text-sm text-white/60 mb-6">
               <div className="flex items-center gap-3">
