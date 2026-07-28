@@ -165,3 +165,30 @@ For questions or issues:
 - [React Documentation](https://react.dev)
 - [Tailwind CSS Documentation](https://tailwindcss.com/docs)
 - [Mobile Legends: Bang Bang Official Site](https://m.mobilelegends.com)
+
+##### blog
+
+```
+---
+title: ""
+slug: ""
+excerpt: ""
+author:
+  name: ""
+  role: ""
+  image: ""
+  bio: ""
+date: ""
+category: ""
+tags:
+  - "tag1"
+  - "tag2"
+image: ""
+featured: false
+published: true
+---
+# Title
+
+
+
+```
