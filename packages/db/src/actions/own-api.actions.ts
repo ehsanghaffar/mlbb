@@ -1,5 +1,6 @@
 "use server";
 
+import prisma from "../client";
 import {
   HeroTier,
   HeroTiersResponse,
@@ -10,91 +11,7 @@ import {
   SingleHeroSkill,
   SkillScaling,
   TimeframeName,
-} from "../../types/mlbb.io";
-
-type HeroStatisticRecord = {
-  hero_id: number;
-  pick_rate: number;
-  win_rate: number;
-  ban_rate: number;
-  rank_name: string;
-  rank_id: number;
-  timeframe_name: string;
-  timeframe_id: number;
-  created_at: Date;
-};
-
-type HeroRelationRecord = {
-  type?: string;
-  related_hero_id: number;
-  hero_name: string;
-  img_src: string;
-  role: unknown;
-  lane: unknown;
-  speciality: unknown;
-  weighted_score: number;
-  tier: string;
-};
-
-type HeroSkillRecord = {
-  skill_key: string;
-  skill_name: string;
-  skill_type: string | null;
-  skill_description: string;
-  skill_image_path: string;
-  skill_scaling: unknown;
-  skill_effects: unknown;
-};
-
-type HeroRecord = {
-  id: number;
-  hero_name: string;
-  channel_id: number;
-  img_src: string;
-  role: unknown;
-  lane: unknown;
-  speciality: unknown;
-  tier: string;
-  previous_tier: string | null;
-  score: number;
-  statistics: HeroStatisticRecord[];
-  relations: HeroRelationRecord[];
-  skills: HeroSkillRecord[];
-};
-
-type PrismaClientLike = {
-  hero: {
-    findMany: (args?: unknown) => Promise<HeroRecord[]>;
-    findFirst: (args?: unknown) => Promise<HeroRecord | null>;
-  };
-};
-
-let prismaClient: PrismaClientLike | null = null;
-
-async function getPrismaClient(): Promise<PrismaClientLike> {
-  if (prismaClient) {
-    return prismaClient;
-  }
-
-  try {
-    const prismaModule = (await import("@prisma/client")) as unknown;
-    const prismaClientFactory = (prismaModule as {
-      PrismaClient?: new () => PrismaClientLike;
-      default?: { PrismaClient?: new () => PrismaClientLike };
-    }).PrismaClient ?? (prismaModule as { default?: { PrismaClient?: new () => PrismaClientLike } }).default?.PrismaClient;
-
-    if (!prismaClientFactory) {
-      throw new Error("PrismaClient constructor was not found in the Prisma client module.");
-    }
-
-    prismaClient = new prismaClientFactory();
-    return prismaClient;
-  } catch (error) {
-    throw new Error(
-      `Prisma client is unavailable. Make sure the database client is generated. ${error instanceof Error ? error.message : String(error)}`
-    );
-  }
-}
+} from "@mlbb/shared/types/mlbb.io";
 
 function parseJsonArray(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String);
@@ -136,21 +53,17 @@ function toHeroTier(hero: {
 }
 
 export async function fetchOwnHomeData(): Promise<MLBBHomeData> {
-  const prisma = await getPrismaClient();
-  const [heroes, latestPosts] = await Promise.all([
-    prisma.hero.findMany({
-      orderBy: { score: "desc" },
-      take: 6,
-      select: {
-        id: true,
-        hero_name: true,
-        img_src: true,
-        tier: true,
-        score: true,
-      },
-    }),
-    Promise.resolve([]),
-  ]);
+  const heroes = await prisma.hero.findMany({
+    orderBy: { score: "desc" },
+    take: 6,
+    select: {
+      id: true,
+      hero_name: true,
+      img_src: true,
+      tier: true,
+      score: true,
+    },
+  });
 
   return {
     success: true,
@@ -171,7 +84,7 @@ export async function fetchOwnHomeData(): Promise<MLBBHomeData> {
         win_rate: 0,
       })),
       topItems: [],
-      latestPosts,
+      latestPosts: [],
       topTierHeroes: heroes.map((hero) => ({
         id: hero.id,
         hero_name: hero.hero_name,
@@ -188,7 +101,6 @@ export async function fetchOwnHomeData(): Promise<MLBBHomeData> {
 }
 
 export async function fetchOwnHeroTierData(): Promise<HeroTiersResponse> {
-  const prisma = await getPrismaClient();
   const heroes = await prisma.hero.findMany({
     orderBy: { score: "desc" },
     select: {
@@ -214,7 +126,6 @@ export async function fetchOwnHeroTierData(): Promise<HeroTiersResponse> {
 }
 
 export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
-  const prisma = await getPrismaClient();
   const heroName = hero.trim().toLowerCase();
   const record = await prisma.hero.findFirst({
     where: {
@@ -248,7 +159,7 @@ export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
       tier: record.tier,
       previous_tier: record.previous_tier ?? record.tier,
       score: record.score,
-      statistics: record.statistics.map((stat: HeroStatisticRecord) => ({
+      statistics: record.statistics.map((stat) => ({
         hero_id: stat.hero_id,
         pick_rate: stat.pick_rate,
         win_rate: stat.win_rate,
@@ -260,8 +171,8 @@ export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
         created_at: stat.created_at,
       })),
       counters: record.relations
-        .filter((relation: HeroRelationRecord) => relation.type === "counters")
-        .map((relation: HeroRelationRecord): SingleHeroCounter => ({
+        .filter((relation) => relation.type === "counters")
+        .map((relation): SingleHeroCounter => ({
           id: relation.related_hero_id,
           hero_name: relation.hero_name,
           img_src: relation.img_src,
@@ -272,8 +183,8 @@ export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
           tier: relation.tier,
         })),
       weakAgainst: record.relations
-        .filter((relation: HeroRelationRecord) => relation.type === "weak_against")
-        .map((relation: HeroRelationRecord): SingleHeroCounter => ({
+        .filter((relation) => relation.type === "weak_against")
+        .map((relation): SingleHeroCounter => ({
           id: relation.related_hero_id,
           hero_name: relation.hero_name,
           img_src: relation.img_src,
@@ -284,8 +195,8 @@ export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
           tier: relation.tier,
         })),
       synergies: record.relations
-        .filter((relation: HeroRelationRecord) => relation.type === "synergies")
-        .map((relation: HeroRelationRecord): SingleHeroCounter => ({
+        .filter((relation) => relation.type === "synergies")
+        .map((relation): SingleHeroCounter => ({
           id: relation.related_hero_id,
           hero_name: relation.hero_name,
           img_src: relation.img_src,
@@ -295,7 +206,7 @@ export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
           weighted_score: relation.weighted_score,
           tier: relation.tier,
         })),
-      skills: record.skills.map((skill: HeroSkillRecord): SingleHeroSkill => ({
+      skills: record.skills.map((skill): SingleHeroSkill => ({
         skill_key: skill.skill_key,
         skill_name: skill.skill_name,
         skill_type: skill.skill_type ?? "",

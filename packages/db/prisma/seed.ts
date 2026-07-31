@@ -1,7 +1,27 @@
 import fs from "fs";
 import path from "path";
+import { config as loadEnv } from "dotenv";
 // Use generated client directly to avoid resolution issues in dev/test environments
-import { PrismaClient } from "../generated/prisma/client/index.js";
+import { PrismaClient } from "../src/generated/client/index.js";
+
+function findRepoRoot(): string {
+	let dir = process.cwd();
+	for (let i = 0; i < 5; i++) {
+		if (fs.existsSync(path.join(dir, ".env"))) return dir;
+		const parent = path.dirname(dir);
+		if (parent === dir) break;
+		dir = parent;
+	}
+	return process.cwd();
+}
+
+const repoRoot = findRepoRoot();
+
+loadEnv({
+	path: [".env.development.local", ".env.local", ".env"].map((f) =>
+		path.join(repoRoot, f)
+	),
+});
 
 const prisma = new PrismaClient();
 
