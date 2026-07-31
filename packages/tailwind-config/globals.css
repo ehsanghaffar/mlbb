@@ -1,0 +1,35 @@
+/* MLBB Hub - Shared Design Tokens */
+/* Import in your app's CSS: @import "@mlbb/tailwind-config/globals.css"; */
+
+/* Gaming Theme Design Tokens */
+@theme inline {
+  --color-rich-black: #0a0e27;
+  --color-deep-navy: #151c3b;
+  --color-glass-dark: #1a2847;
+  --color-charcoal: #252f4f;
+  --color-pure-white: #ffffff;
+  --color-silver: #c0c5d0;
+  --color-cyan-bright: #00d9ff;
+  --color-cyan-primary: #06b6d4;
+  --color-purple-accent: #a855f7;
+  --color-blue-glow: #0ea5e9;
+  --color-slate-muted: #64748b;
+
+  --color-hero-gradient-start: #06d6d6;
+  --color-hero-gradient-mid: #06b6d4;
+  --color-hero-gradient-end: #0ea5e9;
+  --color-ally-team: #3b82f6;
+  --color-enemy-team: #ef4444;
+  --color-success: #10b981;
+  --color-warning: #eab308;
+  --color-info: #06b6d4;
+  --color-gradient-cyan: #06b6d4;
+  --color-gradient-purple: #a855f7;
+
+  --animate-wiggle: wiggle 1s ease-in-out infinite;
+
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+}

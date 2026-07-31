@@ -1,49 +1,10 @@
 "use server";
 
-/**
- * Simplified, production-ready translation service for Next.js
- * - Uses KV (Upstash / Vercel KV) for cross-instance caching
- * - In-memory deduplication for concurrent requests
- * - Batch translation
- * - Rate-limit safe via concurrency + backoff
- */
-
-import { createClient } from "redis";
-
-/* =========================
-   Configuration
-   ========================= */
-
-// Node Redis client (Vercel recommended for Node runtime)
-const redis = createClient({ url: process.env.REDIS_URL });
-let redisReady = false;
-let redisConnectPromise: Promise<void> | null = null;
-
-async function getRedis() {
-  if (!redisReady) {
-    if (!redisConnectPromise) {
-      redisConnectPromise = redis.connect().then(() => {
-        redisReady = true;
-        redisConnectPromise = null;
-      }).catch((error) => {
-        redisConnectPromise = null;
-        throw error;
-      });
-    }
-    await redisConnectPromise;
-  }
-  return redis;
-}
-
 const RAPID_API_KEY = process.env.RAPID_API_KEY;
 const TRANSLATE_URL = "https://deep-translate1.p.rapidapi.com/language/translate/v2";
 const SOURCE_LANG = "en";
 const TARGET_LANG = "fa";
 
-// Redis TTL: 30 days
-const CACHE_TTL_SECONDS = 60 * 60 * 24 * 30;
-
-// Hardcoded fast-path translations
 const STATIC_TRANSLATIONS: Record<string, string> = {
   passive: "منفعل",
   active: "فعال",
@@ -51,15 +12,7 @@ const STATIC_TRANSLATIONS: Record<string, string> = {
   skill: "مهارت",
 };
 
-/* =========================
-   In-flight deduplication
-   ========================= */
-
 const inFlight = new Map<string, Promise<string>>();
-
-/* =========================
-   Utilities
-   ========================= */
 
 const normalize = (s: string) => s.trim().toLowerCase();
 
@@ -72,10 +25,6 @@ function assertConfig() {
 async function sleep(ms: number) {
   return new Promise(res => setTimeout(res, ms));
 }
-
-/* =========================
-   Rate-limit safe fetch
-   ========================= */
 
 async function fetchWithRetry(
   body: unknown,
@@ -117,15 +66,10 @@ async function fetchWithRetry(
   throw new Error("Translation failed after retries");
 }
 
-/* =========================
-   Core batch translation
-   ========================= */
-
 export async function translateBatch(texts: string[]): Promise<Record<string, string>> {
   const result: Record<string, string> = {};
   const unique = Array.from(new Set(texts.filter(Boolean)));
 
-  // 1. Static translations
   for (const t of unique) {
     const key = normalize(t);
     if (STATIC_TRANSLATIONS[key]) {
@@ -133,22 +77,14 @@ export async function translateBatch(texts: string[]): Promise<Record<string, st
     }
   }
 
-  // 2. KV cache lookup
   const missing: string[] = [];
   for (const t of unique) {
     if (result[t]) continue;
-
-    const cached = await (await getRedis()).get(`tr:${TARGET_LANG}:${t}`);
-    if (cached) {
-      result[t] = cached;
-    } else {
-      missing.push(t);
-    }
+    missing.push(t);
   }
 
   if (missing.length === 0) return result;
 
-  // 3. In-flight deduplication
   const toRequest: string[] = [];
   const pending: Promise<void>[] = [];
 
@@ -164,7 +100,6 @@ export async function translateBatch(texts: string[]): Promise<Record<string, st
     }
   }
 
-  // 4. Batch API request
   if (toRequest.length > 0) {
     const requestPromise = (async () => {
       const translations = await fetchWithRetry({
@@ -186,9 +121,6 @@ export async function translateBatch(texts: string[]): Promise<Record<string, st
       pending.push(
         p.then(async translated => {
           result[t] = translated;
-          await (await getRedis()).set(`tr:${TARGET_LANG}:${t}`, translated, {
-            EX: CACHE_TTL_SECONDS,
-          });
           inFlight.delete(t);
         }).catch(() => {
           result[t] = t;
@@ -201,10 +133,6 @@ export async function translateBatch(texts: string[]): Promise<Record<string, st
   await Promise.all(pending);
   return result;
 }
-
-/* =========================
-   Convenience helpers
-   ========================= */
 
 export async function translateToFarsi(text: string): Promise<string> {
   if (!text) return text;
