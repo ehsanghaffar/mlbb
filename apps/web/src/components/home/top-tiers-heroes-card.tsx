@@ -65,7 +65,7 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
               className="group/hero flex flex-col items-center gap-2 rounded-xl border border-white/5 bg-white/5 p-3 transition-all duration-300 hover:border-cyan-500/30 hover:bg-white/10"
             >
               <div className="relative">
-                <Avatar className="h-14 w-14 rounded-xl border-2 border-cyan-500/30 ring-2 ring-cyan-500/10 transition-all duration-300 group-hover/hero:border-cyan-400 group-hover/hero:ring-cyan-500/30 md:h-16 md:w-16">
+                <Avatar className="h-14 w-14 rounded-full border-2 border-cyan-500/30 ring-2 ring-cyan-500/10 transition-all duration-300 group-hover/hero:border-cyan-400 group-hover/hero:ring-cyan-500/30 md:h-16 md:w-16">
                   <AvatarImage
                     src={hero.img_src}
                     alt={`${hero.hero_name} - Mobile Legends Tier ${hero.tier} hero`}
@@ -85,25 +85,21 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
               <span className="w-full truncate text-center text-[11px] font-medium text-white/80 transition-colors group-hover/hero:text-cyan-300">
                 {hero.hero_name}
               </span>
+              {/* Hero score */}
+              <div className="flex items-center gap-1">
+                <Zap className="h-3 w-3 text-amber-400" />
+                <span className="text-[10px] font-bold text-amber-400">
+                  {hero.score.toFixed(1)}
+                </span>
+              </div>
             </Link>
           ))}
         </div>
 
-        {/* Score indicator */}
-        <div className="mt-4 flex items-center justify-between rounded-xl border border-white/5 bg-white/5 p-3">
-          <div className="flex items-center gap-2">
-            <Zap className="h-4 w-4 text-amber-400" />
-            <span className="text-xs text-muted-foreground">میانگین امتیاز متا</span>
-          </div>
-          <span className="font-mono text-sm font-bold text-amber-400">
-            {topHeroes.length > 0
-              ? (topHeroes.reduce((acc, h) => acc + h.score, 0) / topHeroes.length).toFixed(1)
-              : "N/A"}
-          </span>
-        </div>
       </CardContent>
 
-      <CardFooter className="relative z-10">
+      <CardFooter>
+        <div className="grid w-full grid-cols-1 gap-2 sm:grid-cols-2">
         <Button
           className="group/btn w-full rounded-xl bg-linear-to-r from-cyan-500 to-cyan-600 py-3 font-semibold text-white shadow-lg shadow-cyan-500/25 transition-all hover:from-cyan-600 hover:to-cyan-700 hover:shadow-xl hover:shadow-cyan-500/30"
           asChild
@@ -113,6 +109,7 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
             <ChevronLeft className="h-4 w-4 transition-transform rtl:rotate-180 group-hover/btn:-translate-x-1 rtl:group-hover/btn:translate-x-1" />
           </Link>
         </Button>
+        </div>
       </CardFooter>
     </Card>
   );

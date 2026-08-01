@@ -37,7 +37,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
     },
     {
       label: "هیروها",
-      value: "+۱۲۰",
+      value: "+۱۳۰",
       subValue: "هیرو فعال",
       icon: Target,
       color: "from-purple-400 to-pink-500",
@@ -46,7 +46,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
     },
     {
       label: "آخرین آپدیت",
-      value: "فصل ۳۹",
+      value: "فصل ۴۱",
       subValue: "به‌روز",
       icon: TrendingUp,
       color: "from-green-400 to-emerald-500",
@@ -73,7 +73,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
                 className={`flex size-10 items-center justify-center rounded-xl ${stat.bgColor}`}
               >
                 {stat.photo ? (
-                  <Avatar className="rounded-full">
+                  <Avatar className="rounded-full h-10 w-10 ring-1 ring-white/10 transition-all duration-300 group-hover:ring-white/20">
                     <AvatarImage src={stat.photo} alt={`${stat.value} - ${stat.label} in Mobile Legends`} />
                     <AvatarFallback className="rounded-xl bg-linear-to-br from-cyan-600 to-cyan-900 text-sm text-white">
                       {stat.value?.charAt(0) ?? "?"}
