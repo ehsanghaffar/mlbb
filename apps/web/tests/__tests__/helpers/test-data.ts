@@ -3,7 +3,7 @@
  * Provides realistic mock data matching the domain models
  */
 
-import { HeroModel } from '@/types/prisma'
+import { HeroModel } from '@mlbb/shared/types/prisma'
 
 export const mockHeroData: HeroModel = {
   id: 1,

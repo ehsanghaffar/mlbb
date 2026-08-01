@@ -7,11 +7,11 @@ export class NextRequest {
   url: string
   method: string
   headers: Headers
-  body: any
+  body: unknown
   nextUrl: {
     searchParams: URLSearchParams
   }
-  json: () => Promise<any>
+  json: () => Promise<unknown>
 
   constructor(
     input: string | URL | Request,
@@ -46,17 +46,17 @@ export class NextRequest {
 // Extend the type to allow jest mocks
 declare module 'next/server' {
   interface NextRequest {
-    json: jest.Mock<Promise<any>> | (() => Promise<any>)
+    json: jest.Mock<Promise<unknown>> | (() => Promise<unknown>)
   }
 }
 
 export class NextResponse {
-  body: any
+  body: unknown
   status: number
   headers: Headers
   statusText: string
 
-  constructor(body?: any, init?: ResponseInit) {
+  constructor(body?: unknown, init?: ResponseInit) {
     this.body = body
     this.status = init?.status || 200
     this.statusText = init?.statusText || 'OK'
@@ -67,7 +67,7 @@ export class NextResponse {
     return Promise.resolve(this.body)
   }
 
-  static json(body: any, init?: ResponseInit) {
+  static json(body: unknown, init?: ResponseInit) {
     return new NextResponse(body, {
       ...init,
       headers: {
