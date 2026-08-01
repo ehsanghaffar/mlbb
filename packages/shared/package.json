@@ -1,0 +1,62 @@
+{
+  "name": "@mlbb/shared",
+  "version": "0.0.0",
+  "private": true,
+  "exports": {
+    "./types": {
+      "types": "./src/types/index.ts",
+      "default": "./src/types/index.ts"
+    },
+    "./types/*": {
+      "types": "./src/types/*.ts",
+      "default": "./src/types/*.ts"
+    },
+    "./utils": {
+      "types": "./src/lib/utils.ts",
+      "default": "./src/lib/utils.ts"
+    },
+    "./translate": {
+      "types": "./src/lib/translate.ts",
+      "default": "./src/lib/translate.ts"
+    },
+    "./config": {
+      "types": "./src/lib/config.ts",
+      "default": "./src/lib/config.ts"
+    },
+    "./blog": {
+      "types": "./src/lib/blog/index.ts",
+      "default": "./src/lib/blog/index.ts"
+    },
+    "./blog/*": {
+      "types": "./src/lib/blog/*.ts",
+      "default": "./src/lib/blog/*.ts"
+    },
+    "./hooks/use-mobile": {
+      "types": "./src/hooks/use-mobile.ts",
+      "default": "./src/hooks/use-mobile.ts"
+    },
+    "./hooks/use-rtl": {
+      "types": "./src/hooks/use-rtl.ts",
+      "default": "./src/hooks/use-rtl.ts"
+    }
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint \"src/**/*.{ts,tsx}\""
+  },
+  "dependencies": {
+    "@types/marked": "^6.0.0",
+    "clsx": "^2.1.1",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.0.5",
+    "react": "19.2.3",
+    "tailwind-merge": "^3.4.0"
+  },
+  "devDependencies": {
+    "@mlbb/typescript-config": "workspace:*",
+    "@types/node": "^20.19.27",
+    "@types/react": "19.2.7",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.65.0"
+  }
+}

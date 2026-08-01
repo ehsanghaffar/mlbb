@@ -1,0 +1,106 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../src/generated/client"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("MLBB_DATABASE_POSTGRES_URL")
+}
+
+model Hero {
+  id            Int     @id
+  hero_name     String
+  channel_id    Int
+  img_src       String
+  tier          String
+  previous_tier String?
+  score         Float
+
+  role       Json
+  lane       Json
+  speciality Json
+
+  statistics Statistic[]
+  relations  Relation[]  @relation("HeroRelations")
+  skills     Skill[]
+}
+
+model Statistic {
+  id             Int      @id @default(autoincrement())
+  hero_id        Int
+  pick_rate      Float
+  win_rate       Float
+  ban_rate       Float
+  rank_name      String
+  rank_id        Int
+  timeframe_name String
+  timeframe_id   Int
+  created_at     DateTime
+
+  hero Hero @relation(fields: [hero_id], references: [id])
+}
+
+model Relation {
+  id              Int          @id @default(autoincrement())
+  hero_id         Int
+  related_hero_id Int
+  type            RelationType
+  tier            String
+  weighted_score  Float
+  hero_name       String
+  img_src         String
+  role            Json
+  lane            Json
+  speciality      Json
+
+  hero Hero @relation("HeroRelations", fields: [hero_id], references: [id])
+}
+
+enum RelationType {
+  counters
+  weak_against
+  synergies
+}
+
+model Skill {
+  id                Int     @id @default(autoincrement())
+  hero_id           Int
+  skill_key         String
+  skill_name        String
+  skill_type        String?
+  skill_description String
+  skill_image_path  String
+  skill_scaling     Json?
+  skill_effects     Json?
+
+  hero Hero @relation(fields: [hero_id], references: [id])
+}
+
+// Store items from MLBB API initial data so we have a local baseline
+model Item {
+  id             Int    @id
+  name           String
+  display_name   String
+  category       String
+  stats          Json?
+  passive_name   String?
+  passive_type   String?
+  passive_desc   String?
+  price_total    Int?
+  price_sell     Int?
+  sellable       Int?
+  tags           Json?
+  image_path     String?
+}
+
+// Emblems and their ability/emblem lists
+model Emblem {
+  id         Int    @id
+  name       String
+  img_src    String?
+  attributes Json?
+}

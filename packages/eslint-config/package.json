@@ -1,0 +1,17 @@
+{
+  "name": "@mlbb/eslint-config",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "base.mjs",
+    "next.mjs"
+  ],
+  "exports": {
+    "./base": "./base.mjs",
+    "./next": "./next.mjs"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.2",
+    "eslint-config-next": "16.1.0"
+  }
+}

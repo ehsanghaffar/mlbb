@@ -1,0 +1,14 @@
+{
+  "name": "@mlbb/tailwind-config",
+  "version": "0.0.0",
+  "private": true,
+  "files": [
+    "globals.css"
+  ],
+  "exports": {
+    "./globals.css": "./globals.css"
+  },
+  "devDependencies": {
+    "tailwindcss": "^4.1.18"
+  }
+}
