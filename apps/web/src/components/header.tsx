@@ -1,5 +1,4 @@
-import { Search, Sparkles } from "lucide-react";
-import { Button } from "@mlbb/ui/button";
+import { Search } from "lucide-react";
 import { Input } from "@mlbb/ui/input";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
@@ -61,10 +60,7 @@ export async function Header() {
 
             {/* Auth */}
             {session?.user ? (
-              <NavUser
-                // @ts-ignore
-                user={session.user}
-              />
+              <NavUser user={session.user as NonNullable<typeof session.user>} />
             ) : (
               <SignInButton />
             )}

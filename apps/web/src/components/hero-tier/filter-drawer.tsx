@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@mlbb/shared/utils";
-import { X, Filter, Swords, MapPin, RotateCcw } from "lucide-react";
+import { Filter, Swords, MapPin, RotateCcw } from "lucide-react";
 import { Button } from "@mlbb/ui/button";
 import {
   Sheet,
@@ -110,7 +110,7 @@ export function FilterDrawer({
                 return (
                   <button
                     key={role?.toString()}
-                    onClick={() => onRoleChange(isSelected ? null : role?.toString()!)}
+                    onClick={() => onRoleChange(isSelected ? null : role.toString())}
                     className={cn(
                       "group flex flex-col items-center gap-2 rounded-xl border p-3 sm:p-4",
                       "transition-all duration-300 min-h-20",
@@ -125,7 +125,7 @@ export function FilterDrawer({
                       isSelected ? "bg-cyan-500/30" : "bg-white/10"
                     )}>
                       <Image
-                        src={roleIcons[role?.toString()!]}
+                        src={roleIcons[role.toString()]}
                         alt=""
                         width={28}
                         height={28}
@@ -136,7 +136,7 @@ export function FilterDrawer({
                       "text-xs font-medium transition-colors",
                       isSelected ? "text-cyan-400" : "text-white/70"
                     )}>
-                      {roleLabels[role?.toString()!]}
+                      {roleLabels[role.toString()]}
                     </span>
                   </button>
                 );
@@ -158,7 +158,7 @@ export function FilterDrawer({
                 return (
                   <button
                     key={lane?.toString()}
-                    onClick={() => onLaneChange(isSelected ? null : lane?.toString()!)}
+                    onClick={() => onLaneChange(isSelected ? null : lane.toString())}
                     className={cn(
                       "group flex flex-col items-center gap-2 rounded-xl border p-3 sm:p-4",
                       "transition-all duration-300 min-h-20",
@@ -173,7 +173,7 @@ export function FilterDrawer({
                       isSelected ? "bg-amber-500/30" : "bg-white/10"
                     )}>
                       <Image
-                        src={laneIcons[lane?.toString()!]}
+                        src={laneIcons[lane.toString()]}
                         alt=""
                         width={28}
                         height={28}
@@ -184,7 +184,7 @@ export function FilterDrawer({
                       "text-xs font-medium transition-colors text-center",
                       isSelected ? "text-amber-400" : "text-white/70"
                     )}>
-                      {laneLabels[lane?.toString()!]}
+                      {laneLabels[lane.toString()]}
                     </span>
                   </button>
                 );
@@ -238,8 +238,8 @@ export function DesktopFilterBar({
               const isSelected = selectedRole === role;
               return (
                 <button
-                  key={role?.toString()}
-                  onClick={() => onRoleChange(isSelected ? null : role?.toString()!)}
+                  key={role.toString()}
+                  onClick={() => onRoleChange(isSelected ? null : role.toString())}
                   className={cn(
                     "group flex items-center gap-2 rounded-xl border px-3 py-2",
                     "transition-all duration-300",
@@ -249,7 +249,7 @@ export function DesktopFilterBar({
                   )}
                 >
                   <Image
-                    src={roleIcons[role?.toString()!]}
+                    src={roleIcons[role.toString()]}
                     alt=""
                     width={20}
                     height={20}
@@ -259,7 +259,7 @@ export function DesktopFilterBar({
                     "text-xs font-medium",
                     isSelected ? "text-cyan-400" : "text-white/70"
                   )}>
-                    {roleLabels[role?.toString()!]}
+                    {roleLabels[role.toString()]}
                   </span>
                 </button>
               );
@@ -284,8 +284,8 @@ export function DesktopFilterBar({
               const isSelected = selectedLane === lane;
               return (
                 <button
-                  key={lane?.toString()}
-                  onClick={() => onLaneChange(isSelected ? null : lane?.toString()!)}
+                  key={lane.toString()}
+                  onClick={() => onLaneChange(isSelected ? null : lane.toString())}
                   className={cn(
                     "group flex items-center gap-2 rounded-xl border px-3 py-2",
                     "transition-all duration-300",
@@ -295,7 +295,7 @@ export function DesktopFilterBar({
                   )}
                 >
                   <Image
-                    src={laneIcons[lane?.toString()!]}
+                    src={laneIcons[lane.toString()]}
                     alt=""
                     width={20}
                     height={20}
@@ -305,7 +305,7 @@ export function DesktopFilterBar({
                     "text-xs font-medium",
                     isSelected ? "text-amber-400" : "text-white/70"
                   )}>
-                    {laneLabels[lane?.toString()!]}
+                    {laneLabels[lane.toString()]}
                   </span>
                 </button>
               );

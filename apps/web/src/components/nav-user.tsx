@@ -22,14 +22,15 @@ export function NavUser({
   user,
 }: {
   user: {
-    name: string;
-    email: string;
-    image: string;
+    name?: string | null;
+    email?: string | null;
+    image?: string | null;
   };
 }) {
   // Get initials from name
-  const initials = user.name
-    ?.split(" ")
+  const displayName = user.name ?? "کاربر";
+  const initials = displayName
+    .split(" ")
     .map((n) => n[0])
     .join("")
     .toUpperCase()
@@ -43,13 +44,13 @@ export function NavUser({
           className="group h-10 gap-2 rounded-xl border border-white/10 bg-white/5 px-2 transition-all duration-300 hover:border-white/20 hover:bg-white/10 focus-visible:ring-1 focus-visible:ring-cyan-500/50 sm:px-3"
         >
           <Avatar className="h-7 w-7 rounded-lg ring-2 ring-cyan-500/20 transition-all duration-300 group-hover:ring-cyan-500/40">
-            <AvatarImage src={user.image} alt={user.name} className="object-cover" />
+            <AvatarImage src={user.image ?? undefined} alt={displayName} className="object-cover" />
             <AvatarFallback className="rounded-lg bg-linear-to-br from-cyan-500 to-cyan-700 text-xs font-bold text-white">
               {initials}
             </AvatarFallback>
           </Avatar>
           <div className="hidden flex-1 text-start sm:grid">
-            <span className="truncate text-sm font-medium text-white">{user.name}</span>
+            <span className="truncate text-sm font-medium text-white">{displayName}</span>
           </div>
           <ChevronDown className="hidden size-4 text-muted-foreground transition-transform duration-200 group-data-[state=open]:rotate-180 sm:block" />
         </Button>
@@ -64,14 +65,14 @@ export function NavUser({
         <DropdownMenuLabel className="p-0 font-normal">
           <div className="flex items-center gap-3 rounded-lg bg-white/5 p-3">
             <Avatar className="h-10 w-10 rounded-xl ring-2 ring-cyan-500/30">
-              <AvatarImage src={user.image} alt={user.name} className="object-cover" />
+              <AvatarImage src={user.image ?? undefined} alt={displayName} className="object-cover" />
               <AvatarFallback className="rounded-xl bg-linear-to-br from-cyan-500 to-cyan-700 font-bold text-white">
                 {initials}
               </AvatarFallback>
             </Avatar>
             <div className="flex-1 space-y-0.5">
-              <p className="truncate text-sm font-semibold text-white">{user.name}</p>
-              <p className="truncate text-xs text-muted-foreground">{user.email}</p>
+              <p className="truncate text-sm font-semibold text-white">{displayName}</p>
+              <p className="truncate text-xs text-muted-foreground">{user.email ?? "بدون ایمیل"}</p>
             </div>
           </div>
         </DropdownMenuLabel>
