@@ -10,8 +10,9 @@
     "./generated/client": "./src/generated/client/index.js"
   },
   "scripts": {
+    "build": "prisma generate",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint src/",
+    "lint": "eslint \"src/**/*.ts\"",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
@@ -21,13 +22,14 @@
   "dependencies": {
     "@mlbb/shared": "workspace:*",
     "@prisma/client": "^6.19.1",
-    "prisma": "^6.19.1",
-    "dotenv": "^17.2.3"
+    "dotenv": "^17.2.3",
+    "prisma": "^6.19.1"
   },
   "devDependencies": {
     "@mlbb/typescript-config": "workspace:*",
     "@types/node": "^20.19.27",
     "tsx": "^4.21.0",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.65.0"
   }
 }

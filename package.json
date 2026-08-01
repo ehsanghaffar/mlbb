@@ -19,7 +19,7 @@
     "test:coverage": "turbo run test:coverage",
     "clean": "turbo run clean",
     "format": "prettier --write \"**/*.{ts,tsx,js,jsx,json,css,md}\"",
-    "prisma:generate": "pnpm --filter @mlbb/db exec prisma generate",
+    "prisma:generate": "pnpm --filter @mlbb/db run build",
     "prisma:migrate": "pnpm --filter @mlbb/db exec prisma migrate dev",
     "prisma:studio": "pnpm --filter @mlbb/db exec prisma studio",
     "prisma:seed": "pnpm --filter @mlbb/db exec tsx prisma/seed.ts",
