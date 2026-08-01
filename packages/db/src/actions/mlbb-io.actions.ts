@@ -208,7 +208,7 @@ export const fetchMLBBHomeData = async (): Promise<MLBBHomeData> => {
 export const refreshMLBBHomeData = async (): Promise<MLBBHomeData> => {
   try {
     return await fetchMLBBHomeDataFromParse();
-  } catch (e) {
+  } catch {
     return fetchOwnHomeData();
   }
 };
@@ -242,7 +242,7 @@ export const fetchMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
 export const refreshMLBBHeroTierData = async (): Promise<HeroTiersResponse> => {
   try {
     return await fetchMLBBHeroTierDataFromParse();
-  } catch (e) {
+  } catch {
     return fetchOwnHeroTierData();
   }
 };
@@ -292,7 +292,7 @@ export const refreshSingleHeroFromMLBBIO = async (
 ): Promise<SingleHero> => {
   try {
     return await fetchSingleHeroFromParse(hero);
-  } catch (e) {
+  } catch {
     return fetchOwnHeroByName(hero) as Promise<SingleHero>;
   }
 };
