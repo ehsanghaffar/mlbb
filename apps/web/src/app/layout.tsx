@@ -6,7 +6,7 @@ import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
 import { Toaster } from "@mlbb/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
-import { SidebarProvider, SidebarTrigger } from "@mlbb/ui/sidebar";
+import { SidebarProvider } from "@mlbb/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
 import { WebsiteSchema } from "@/components/seo/structured-data";
@@ -115,7 +115,6 @@ export default function RootLayout({
             <AppSidebar />
             <div className="flex-1 flex flex-col min-w-0">
               <Header />
-            <SidebarTrigger className="" />
               {children}
               <Footer />
             </div>

@@ -5,6 +5,7 @@ import { auth } from "@/lib/auth";
 import { NavUser } from "./nav-user";
 import Image from "next/image";
 import SignInButton from "./sign-in";
+import { SidebarTrigger } from "@mlbb/ui/sidebar";
 
 export async function Header() {
   const session = await auth();
@@ -17,6 +18,9 @@ export async function Header() {
 
       <div className="relative h-14 md:h-16 flex items-center px-4 lg:px-6">
         <div className="flex w-full mx-auto flex-row items-center justify-between gap-3 md:gap-6">
+          {/* Sidebar toggle - top right (start in RTL, matches side="right") */}
+          <SidebarTrigger className="shrink-0 text-muted-foreground hover:text-foreground" />
+
           {/* Logo */}
           <Link
             href="/"
