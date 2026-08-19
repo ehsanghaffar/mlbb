@@ -1,10 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "installCommand": "pnpm install --frozen-lockfile",
   "buildCommand": "turbo run build",
-  "ignoreCommand": "npx turbo-ignore --fallback=HEAD^1",
-  "outputDirectory": ".next",
   "crons": [
     {
       "path": "/api/cron/refresh-all",
