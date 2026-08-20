@@ -1,6 +1,6 @@
 "use server";
 
-import prisma from "../client";
+import {prisma} from "../client.ts";
 import {
   HeroTier,
   HeroTiersResponse,
