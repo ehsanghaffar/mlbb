@@ -43,7 +43,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
           "transition-all duration-300 ease-out",
           "hover:-translate-y-1 hover:bg-white/10 hover:border-white/20",
           "hover:shadow-xl",
-          tierColor.glow,
+          tierColor?.glow,
           "min-h-45 sm:min-h-50"
         )}
       >
@@ -64,7 +64,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
 
           {/* Role Icon */}
           {roleIcon && (
-            <div className="absolute top-2 end-2 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
+            <div className="absolute top-2 inset-e-2 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
               <Image
                 src={roleIcon}
                 alt={`${hero.role} role icon`}
@@ -77,7 +77,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
           {/* Movement Badge */}
           {hasMoved && (
             <div className={cn(
-              "absolute top-2 start-14 flex items-center gap-1 rounded-full px-2 py-1",
+              "absolute top-2 inset-s-14 flex items-center gap-1 rounded-full px-2 py-1",
               movedUp ? "bg-green-500/90" : "bg-red-500/90",
               "text-white text-[10px] font-semibold"
             )}>
@@ -87,7 +87,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
 
           {/* Score Badge */}
           {hero.score && (
-            <div className="absolute bottom-2 end-2 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-sm px-2 py-1">
+            <div className="absolute bottom-2 inset-e-2 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-sm px-2 py-1">
               <Star className="h-3 w-3 text-amber-400 fill-amber-400" />
               <span className="text-[10px] font-semibold text-amber-400">
                 {hero.score}
@@ -119,14 +119,14 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
         "transition-all duration-300 ease-out",
         "hover:-translate-y-1 hover:bg-white/10 hover:border-white/20",
         "hover:shadow-lg active:scale-95",
-        tierColor.glow
+        tierColor?.glow
       )}
     >
       {/* Hero Image */}
       <div className="relative mb-1.5 sm:mb-2">
         <div className={cn(
           "relative overflow-hidden rounded-xl size-12 border-2 transition-all duration-300",
-          tierColor.border,
+          tierColor?.border,
           "group-hover:border-white/40"
         )}>
           <Image
@@ -145,7 +145,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
 
         {/* Role Icon */}
         {roleIcon && (
-          <div className="absolute -top-1 -end-1 flex size-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
+          <div className="absolute -top-1 -inset-e-1 flex size-4 sm:h-6 sm:w-6 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
             <Image
               src={roleIcon}
               alt={`${hero.role} role badge`}

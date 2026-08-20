@@ -43,8 +43,8 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
     <div className="relative overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-linear-to-br from-slate-900/90 to-slate-900/50 backdrop-blur-xl">
       {/* Background Effects - smaller on mobile for performance */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -start-1/4 -top-1/4 h-32 w-32 sm:h-48 sm:w-48 md:h-64 md:w-64 rounded-full bg-cyan-500/10 blur-[60px] sm:blur-[80px] md:blur-[100px]" />
-        <div className="absolute -end-1/4 -bottom-1/4 h-32 w-32 sm:h-48 sm:w-48 md:h-64 md:w-64 rounded-full bg-purple-500/10 blur-[60px] sm:blur-[80px] md:blur-[100px]" />
+        <div className="absolute -inset-s-1/4 -top-1/4 h-32 w-32 sm:h-48 sm:w-48 md:h-64 md:w-64 rounded-full bg-cyan-500/10 blur-[60px] sm:blur-[80px] md:blur-[100px]" />
+        <div className="absolute -inset-e-1/4 -bottom-1/4 h-32 w-32 sm:h-48 sm:w-48 md:h-64 md:w-64 rounded-full bg-purple-500/10 blur-[60px] sm:blur-[80px] md:blur-[100px]" />
       </div>
 
       {/* Mobile Back Button - Fixed at top for easy thumb access */}
@@ -63,7 +63,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
         {/* Tier Badge on Mobile Header */}
         <div
-          className={`rounded-lg bg-linear-to-r ${tier.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier.glow}`}
+          className={`rounded-lg bg-linear-to-r ${tier?.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier?.glow}`}
         >
           {hero.tier}
         </div>
@@ -81,12 +81,12 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
             <div className="relative shrink-0">
               {/* Glow Effect */}
               <div
-                className={`absolute inset-0 rounded-2xl bg-linear-to-br ${tier.bg} opacity-30 blur-xl sm:blur-2xl`}
+                className={`absolute inset-0 rounded-2xl bg-linear-to-br ${tier?.bg} opacity-30 blur-xl sm:blur-2xl`}
               />
 
               {/* Image Container - larger touch target */}
               <div
-                className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 ${tier.border} bg-black/30`}
+                className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 ${tier?.border} bg-black/30`}
               >
                 <Image
                   src={hero.img_src || "/placeholder.svg"}
@@ -100,7 +100,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
                 {/* Tier Badge - Hidden on mobile (shown in header instead) */}
                 <div
-                  className={`hidden sm:block absolute top-2 start-2 rounded-lg bg-linear-to-r ${tier.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier.glow}`}
+                  className={`hidden sm:block absolute top-2 inset-s-2 rounded-lg bg-linear-to-r ${tier?.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier?.glow}`}
                 >
                   {hero.tier}
                 </div>

@@ -80,7 +80,7 @@ export function TierSection({ tier, heroes, roleIcons, variant = "compact" }: Ti
         "scroll-mt-20 rounded-2xl sm:rounded-3xl overflow-hidden",
         "bg-white/5 backdrop-blur-sm border border-white/10",
         "transition-all duration-300",
-        config.glow
+        config?.glow
       )}
     >
       {/* Header */}
@@ -93,12 +93,12 @@ export function TierSection({ tier, heroes, roleIcons, variant = "compact" }: Ti
           {/* Description Bar */}
           <div className="border-b border-white/10 bg-white/5 px-4 py-3">
             <div className="flex h-5 space-x-2 items-center gap-2">
-              <span className={cn("text-xl font-bold", config.accent)}>
-                {config.tier}
+              <span className={cn("text-xl font-bold", config?.accent)}>
+                {config?.tier}
               </span>
               <Separator orientation="vertical" className="border-white" />
               <p className={cn("text-sm font-medium")}>
-                {config.description}
+                {config?.description}
               </p>
             </div>
           </div>

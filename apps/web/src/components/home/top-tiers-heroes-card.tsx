@@ -77,7 +77,7 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
                 </Avatar>
                 {/* Tier badge */}
                 <span
-                  className={`absolute -bottom-1 -end-1 flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold shadow-md ${tierColors[hero.tier] || tierColors.B}`}
+                  className={`absolute -bottom-1 -inset-e-1 flex h-5 w-5 items-center justify-center rounded-md text-[10px] font-bold shadow-md ${tierColors[hero.tier] || tierColors.B}`}
                 >
                   {hero.tier}
                 </span>

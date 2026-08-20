@@ -20,5 +20,5 @@ export function calculateReadingTime(content: string): string {
 
 function convertToPersianNumbers(text: string): string {
   const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"];
-  return text.replace(/\d/g, (digit) => persianDigits[parseInt(digit)]);
+  return text.replace(/\d/g, (digit) => persianDigits[Number(digit)] ?? digit);
 }

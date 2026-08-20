@@ -115,7 +115,7 @@ export async function translateBatch(texts: string[]): Promise<Record<string, st
     })();
 
     for (const t of toRequest) {
-      const p = requestPromise.then(map => map[t]);
+      const p = requestPromise.then(map => map[t] ?? t);
       inFlight.set(t, p);
 
       pending.push(

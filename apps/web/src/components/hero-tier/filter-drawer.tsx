@@ -125,7 +125,7 @@ export function FilterDrawer({
                       isSelected ? "bg-cyan-500/30" : "bg-white/10"
                     )}>
                       <Image
-                        src={roleIcons[role.toString()]}
+                        src={roleIcons[role.toString()] ?? ""}
                         alt=""
                         width={28}
                         height={28}
@@ -173,7 +173,7 @@ export function FilterDrawer({
                       isSelected ? "bg-amber-500/30" : "bg-white/10"
                     )}>
                       <Image
-                        src={laneIcons[lane.toString()]}
+                        src={laneIcons[lane.toString()] ?? ""}
                         alt=""
                         width={28}
                         height={28}
@@ -249,7 +249,7 @@ export function DesktopFilterBar({
                   )}
                 >
                   <Image
-                    src={roleIcons[role.toString()]}
+                    src={roleIcons[role.toString()] ?? ""}
                     alt=""
                     width={20}
                     height={20}
@@ -295,7 +295,7 @@ export function DesktopFilterBar({
                   )}
                 >
                   <Image
-                    src={laneIcons[lane.toString()]}
+                    src={laneIcons[lane.toString()] ?? ""}
                     alt=""
                     width={20}
                     height={20}

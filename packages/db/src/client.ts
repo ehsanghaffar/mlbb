@@ -16,15 +16,15 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 const POOL_MAX = 7
 
 // The pooled/serverless connection URL documented in `.env.example` and
-// docs/reference/environment.md. When set, POSTGRES_URL routes runtime
+// docs/reference/environment.md. When set, MLBB_DATABASE_POSTGRES_URL routes runtime
 // connections through the provider's connection pooler, which bounds the number
 // of real connections opened against PostgreSQL. DATABASE_URL remains the
 // fallback so local development keeps working against the local database.
 function runtimeDatabaseUrl(): string {
-  const url = process.env["POSTGRES_URL"] || process.env["DATABASE_URL"]
+  const url = process.env["MLBB_DATABASE_POSTGRES_URL"] || process.env["DATABASE_URL"]
   if (!url) {
     throw new Error(
-      "Database connection URL is not configured. Set POSTGRES_URL or DATABASE_URL in the environment (see .env.example) before querying the database."
+      "Database connection URL is not configured. Set MLBB_DATABASE_POSTGRES_URL or DATABASE_URL in the environment (see .env.example) before querying the database."
     )
   }
   return url

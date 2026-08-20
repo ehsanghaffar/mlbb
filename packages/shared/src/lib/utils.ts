@@ -18,7 +18,7 @@ export function absoluteUrl(path: string) {
  */
 export function toPersianNumber(num: number | string): string {
   const persianDigits = ["۰", "۱", "۲", "۳", "۴", "۵", "۶", "۷", "۸", "۹"]
-  return String(num).replace(/\d/g, (digit) => persianDigits[Number.parseInt(digit)])
+  return String(num).replace(/\d/g, (digit) => persianDigits[Number.parseInt(digit)] ?? digit)
 }
 
 /**

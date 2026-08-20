@@ -52,7 +52,7 @@ export function TierCard({
       "flex flex-col sm:flex-row mb-6 rounded-2xl overflow-hidden",
       "bg-white/5 backdrop-blur-xl border border-white/10",
       "shadow-lg transition-all duration-300 hover:shadow-xl",
-      config.glow
+      config?.glow
     )}>
       {/* Tier header */}
       <div
@@ -75,7 +75,7 @@ export function TierCard({
           <span className={cn(
             "text-[10px] sm:text-xs font-semibold tracking-widest uppercase hidden sm:block",
             "px-2 py-0.5 rounded-full",
-            config.badge
+            config?.badge
           )}>
             {tierLabel}
           </span>
@@ -85,8 +85,8 @@ export function TierCard({
       {/* Heroes container */}
       <div className="grow">
         {/* Description bar */}
-        <div className={cn("px-4 py-2.5 border-b", config.border, "bg-white/5")}>
-          <p className={cn("text-xs font-medium", config.accent)}>{description}</p>
+        <div className={cn("px-4 py-2.5 border-b", config?.border, "bg-white/5")}>
+          <p className={cn("text-xs font-medium", config?.accent)}>{description}</p>
           <div className="flex items-center gap-4 mt-1">
             <span className="text-[10px] text-white/40 flex items-center gap-1">
               <Users className="h-3 w-3" />
@@ -99,7 +99,7 @@ export function TierCard({
         <div className="p-4">
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 xl:grid-cols-12 gap-2.5">
             {heroes.map((hero) => (
-              <HeroCard key={hero.hero_name} hero={hero} tierConfig={config} />
+              <HeroCard key={hero.hero_name} hero={hero} tierConfig={config!} />
             ))}
           </div>
         </div>
@@ -151,11 +151,11 @@ function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: TierConfigValu
         </div>
 
         {/* Role icon */}
-        <div className="absolute -top-1.5 -end-1.5">
+        <div className="absolute -top-1.5 -inset-e-1.5">
           <div className="bg-slate-900/90 backdrop-blur-sm p-0.5 rounded-full border border-white/10 shadow-lg">
             <Image
               src={hero.roleIcon as string}
-              alt={hero.role[0]}
+              alt={hero.role[0] ?? ""}
               width={14}
               height={14}
               className="rounded-full"
@@ -167,7 +167,7 @@ function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: TierConfigValu
         {movementInfo && (
           <div
             className={cn(
-              "absolute -top-1.5 -start-1.5 w-5 h-5 rounded-full",
+              "absolute -top-1.5 -inset-s-1.5 w-5 h-5 rounded-full",
               "flex items-center justify-center",
               "shadow-lg transition-transform duration-200",
               "group-hover:scale-110",
@@ -189,7 +189,7 @@ function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: TierConfigValu
         "absolute invisible group-hover:visible opacity-0 group-hover:opacity-100",
         "transition-all duration-200 ease-out",
         "bg-slate-900/95 backdrop-blur-xl border border-white/10",
-        "rounded-xl p-3 w-52 -top-28 start-1/2 transform -translate-x-1/2",
+        "rounded-xl p-3 w-52 -top-28 inset-s-1/2 transform -translate-x-1/2",
         "z-50 shadow-2xl shadow-black/50"
       )}>
         {/* Tooltip header */}
@@ -203,7 +203,7 @@ function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: TierConfigValu
           />
           <div>
             <p className="font-semibold text-sm text-white">{hero.hero_name}</p>
-            <span className={cn("text-[10px] px-1.5 py-0.5 rounded-full", tierConfig.badge)}>
+            <span className={cn("text-[10px] px-1.5 py-0.5 rounded-full", tierConfig?.badge)}>
               Tier {hero.tier}
             </span>
           </div>

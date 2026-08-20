@@ -56,7 +56,7 @@ export function TierNav({ tiers, activeTier, onTierSelect, heroCountByTier }: Ti
 
           {tiers.map((tier) => {
             const config = tierConfig[tier] || tierConfig.C;
-            const Icon = config.icon;
+            const Icon = config?.icon as React.ComponentType<React.SVGProps<SVGSVGElement>>;
             const isActive = activeTier === tier;
             const count = heroCountByTier[tier] || 0;
 
@@ -69,15 +69,15 @@ export function TierNav({ tiers, activeTier, onTierSelect, heroCountByTier }: Ti
                   "border transition-all duration-300 min-h-13 pointer-coarse:min-h-14",
                   "active:scale-95",
                   isActive
-                    ? cn("border-white/20 shadow-lg", config.bg, config.color, config.glow)
+                    ? cn("border-white/20 shadow-lg", config?.bg, config?.color, config?.glow)
                     : "border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10"
                 )}
               >
                 <div className={cn(
                   "flex h-7 w-7 items-center justify-center rounded-lg transition-colors",
-                  isActive ? config.bg : "bg-white/10"
+                  isActive ? config?.bg : "bg-white/10"
                 )}>
-                  <Icon className={cn("h-4 w-4", isActive ? config.color : "text-white/50")} />
+                  <Icon className={cn("h-4 w-4", isActive ? config?.color : "text-white/50")} />
                 </div>
                 <div className="flex flex-col items-start">
                   <span className="text-sm font-black leading-tight">{tier}</span>
@@ -85,7 +85,7 @@ export function TierNav({ tiers, activeTier, onTierSelect, heroCountByTier }: Ti
                     "text-[10px] font-medium leading-tight",
                     isActive ? "opacity-80" : "text-white/50"
                   )}>
-                    {config.label}
+                    {config?.label}
                   </span>
                 </div>
                 <span className={cn(

@@ -97,7 +97,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
         if (!acc[hero.tier]) {
           acc[hero.tier] = [];
         }
-        acc[hero.tier].push(hero);
+        acc[hero.tier]?.push(hero);
         return acc;
       },
       {} as Record<string, HeroTier[]>,
@@ -122,7 +122,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
 
   const allRoles = useMemo(() => Array.from(new Set(heroes.flatMap((h) => h.role))), [heroes]);
   const allLanes = useMemo(() => Array.from(new Set(heroes.flatMap((h) => h.lane))), [heroes]);
-  const availableTiers = useMemo(() => TIER_ORDER.filter((t) => heroCountByTier[t] > 0), [heroCountByTier]);
+  const availableTiers = useMemo(() => TIER_ORDER.filter((t) => (heroCountByTier[t] ?? 0) > 0), [heroCountByTier]);
 
   const handleTierSelect = (tier: string) => {
     setSelectedTier(tier === selectedTier || tier === "" ? null : tier);
@@ -134,9 +134,9 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
       <header className="relative overflow-hidden border-b border-white/5 bg-linear-to-b from-slate-900 via-slate-900/95 to-background">
         {/* Background Effects */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -start-1/4 top-0 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-amber-500/10 blur-[80px] sm:blur-[100px]" />
-          <div className="absolute -end-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-purple-500/10 blur-[80px] sm:blur-[100px]" />
-          <div className="absolute bottom-0 start-1/2 -translate-x-1/2 h-32 w-full bg-linear-to-t from-background to-transparent" />
+          <div className="absolute -inset-s-1/4 top-0 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-amber-500/10 blur-[80px] sm:blur-[100px]" />
+          <div className="absolute -inset-e-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-purple-500/10 blur-[80px] sm:blur-[100px]" />
+          <div className="absolute bottom-0 inset-s-1/2 -translate-x-1/2 h-32 w-full bg-linear-to-t from-background to-transparent" />
         </div>
 
         <div className="relative max-w-350 mx-auto px-4 lg:px-8 py-8 sm:py-12 md:py-16">
@@ -210,7 +210,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
         <div className="flex flex-col sm:flex-row gap-3 mb-6">
           {/* Search Input */}
           <div className="relative flex-1">
-            <Search className="absolute start-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" aria-hidden="true" />
+            <Search className="absolute inset-s-4 top-1/2 -translate-y-1/2 h-4 w-4 text-white/40" aria-hidden="true" />
             <label htmlFor="hero-search" className="sr-only">
               جستجوی هیرو
             </label>
@@ -230,7 +230,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery("")}
-                className="absolute end-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-white/10 transition-colors"
+                className="absolute inset-e-3 top-1/2 -translate-y-1/2 p-1 rounded-full hover:bg-white/10 transition-colors"
                 aria-label="پاک کردن جستجو"
               >
                 <X className="h-4 w-4 text-white/40" />
@@ -359,8 +359,8 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
 
             {/* Tier Sections */}
             <div className="space-y-6">
-              {TIER_ORDER.filter((tier) => heroesByTier[tier]?.length > 0).map((tier) => (
-                <TierSection key={tier} tier={tier} heroes={heroesByTier[tier]} roleIcons={roleIcons} variant={viewMode} />
+              {TIER_ORDER.filter((tier) => (heroesByTier[tier]?.length ?? 0) > 0).map((tier) => (
+                <TierSection key={tier} tier={tier} heroes={heroesByTier[tier]!} roleIcons={roleIcons} variant={viewMode} />
               ))}
             </div>
 
