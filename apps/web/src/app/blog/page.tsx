@@ -63,8 +63,8 @@ export default async function BlogPage() {
         <div className="mb-12 rounded-2xl border border-white/10 bg-linear-to-br from-slate-900/90 to-slate-900/50 p-8 backdrop-blur-xl">
           {/* Background effects inside header */}
           <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
-            <div className="absolute -end-20 -top-20 h-40 w-40 rounded-full bg-cyan-500/10 blur-3xl" />
-            <div className="absolute -start-20 -bottom-20 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl" />
+            <div className="absolute -inset-e-20 -top-20 h-40 w-40 rounded-full bg-cyan-500/10 blur-3xl" />
+            <div className="absolute -inset-s-20 -bottom-20 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl" />
           </div>
 
           <div className="relative">
@@ -74,7 +74,7 @@ export default async function BlogPage() {
             </div>
 
             <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">
-              وبلاگ MLBB Hub
+              وبلاگ موبایل لجندز
             </h2>
             <p className="text-lg text-white/70 mb-8 max-w-2xl">
               جدیدترین راهنماها، استراتژی‌ها و تحلیل‌های بازی Mobile Legends: Bang Bang
@@ -88,7 +88,7 @@ export default async function BlogPage() {
                 className="h-12 w-full rounded-xl border-white/10 bg-white/5 px-4 ps-12 text-sm backdrop-blur-sm transition-all hover:border-white/20 hover:bg-white/10 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20"
                 dir="rtl"
               />
-              <div className="absolute start-4 top-1/2 -translate-y-1/2 pointer-events-none">
+              <div className="absolute inset-s-4 top-1/2 -translate-y-1/2 pointer-events-none">
                 <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10">
                   <Search className="h-4 w-4 text-cyan-400" />
                 </div>
@@ -121,7 +121,7 @@ export default async function BlogPage() {
           <Link href={`/blog/${featuredPost.slug}`}>
             <Card className="group relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10">
               {/* Background glow */}
-              <div className="pointer-events-none absolute -end-20 -top-20 h-60 w-60 rounded-full bg-cyan-500/10 blur-[80px] transition-all duration-500 group-hover:bg-cyan-500/20" />
+              <div className="pointer-events-none absolute -inset-e-20 -top-20 h-60 w-60 rounded-full bg-cyan-500/10 blur-[80px] transition-all duration-500 group-hover:bg-cyan-500/20" />
 
               <div className="relative grid md:grid-cols-3 gap-0">
                 {/* Featured Image */}
