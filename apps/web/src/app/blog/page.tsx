@@ -33,6 +33,20 @@ export const metadata: Metadata = {
     url: "https://mlbbhub.ir/blog",
     siteName: "MLBB Hub",
     locale: "fa_IR",
+    images: [
+      {
+        url: "https://mlbbhub.ir/mlbbhub.png",
+        width: 1200,
+        height: 630,
+        alt: "بلاگ فارسی موبایل لجندز – مقالات، اخبار و تحلیل‌های بازی",
+      },
+      {
+        url: "https://mlbbhub.ir/mlbbhub.png",
+        width: 1200,
+        height: 630,
+        alt: "بلاگ فارسی موبایل لجندز – مقالات، اخبار و تحلیل‌های بازی",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
