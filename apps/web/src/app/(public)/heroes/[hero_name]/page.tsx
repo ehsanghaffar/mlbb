@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const title = `${heroData.hero_name} - بیلد، کانتر و راهنما | Tier ${tierText} | MLBB Hub`;
   const description = `راهنمای کامل ${heroData.hero_name} در موبایل لجندز 2025. بهترین بیلد، اسپل، امبلم، کانتر پیک و نکات بازی. نقش: ${roleText}. لاین: ${laneText}. تیر: ${tierText}. آمار و استراتژی حرفه‌ای.`;
   const canonicalUrl = `https://mlbbhub.ir/heroes/${hero_name}`;
-  const heroImage = heroData.img_src || "https://mlbbhub.ir/mlbbhub.png";
+  const heroImage = heroData.img_src || "https://mlbbhub.ir/hero-tier-og-image.jpeg";
 
   return {
     title,

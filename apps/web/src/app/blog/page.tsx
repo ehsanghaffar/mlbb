@@ -35,13 +35,13 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     images: [
       {
-        url: "https://mlbbhub.ir/mlbbhub.png",
+        url: "https://mlbbhub.ir/mlbb-og-image.png",
         width: 1200,
         height: 630,
         alt: "بلاگ فارسی موبایل لجندز – مقالات، اخبار و تحلیل‌های بازی",
       },
       {
-        url: "https://mlbbhub.ir/mlbbhub.png",
+        url: "https://mlbbhub.ir/mlbb-og-image.png",
         width: 1200,
         height: 630,
         alt: "بلاگ فارسی موبایل لجندز – مقالات، اخبار و تحلیل‌های بازی",
@@ -52,6 +52,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "وبلاگ – آموزش موبایل لجندز | MLBB Hub",
     description: "استراتژی و نکات حرفه‌ای برای پیشرفت در MLBB",
+    images: ["https://mlbbhub.ir/mlbb-og-image.png"],
   },
 };
 

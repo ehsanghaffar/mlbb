@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     siteName: "MLBB Hub",
     images: [
       {
-        url: "https://mlbbhub.ir/mlbbhub.png",
+        url: "https://mlbbhub.ir/hero-tier-og-image.jpeg",
         width: 1200,
         height: 630,
         alt: "رده‌بندی هیروهای موبایل لجندز - MLBB Tier List",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "رده‌بندی هیروها – MLBB Tier List 2025",
     description: "بهترین هیروهای موبایل لجندز در متای فعلی",
-    images: ["https://mlbbhub.ir/mlbbhub.png"],
+    images: ["https://mlbbhub.ir/hero-tier-og-image.jpeg"],
   },
 };
 

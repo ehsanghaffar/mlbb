@@ -75,13 +75,13 @@ export const metadata: Metadata = {
     siteName: "MLBB Hub",
     images: [
       {
-        url: "https://mlbbhub.ir/mlbbhub.png",
+        url: "https://mlbbhub.ir/mlbb-og-image.png",
         width: 1200,
         height: 630,
         alt: "مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
       },
       {
-        url: "https://mlbbhub.ir/mlbbhub.png",
+        url: "https://mlbbhub.ir/mlbb-og-image.png",
         width: 1200,
         height: 630,
         alt: "مرجع فارسی موبایل لجندز – آمار، بیلد و استراتژی هیرو ها",
@@ -93,8 +93,8 @@ export const metadata: Metadata = {
     title: "MLBB Hub | مرجع فارسی موبایل لجندز",
     description:
       "در MLBB Hub بیلدها، متاها، آمار و استراتژی‌های روز موبایل لجندز را بررسی کنید. بهترین هیروهای مناسب برای تیم خود را انتخاب کنید، تیم بسازید و در هر مسابقه ای برنده شوید.",
-    images: ["https://mlbbhub.ir/mlbbhub.png"],
-    creator: "Ehsan Ghaffar",
+    images: ["https://mlbbhub.ir/mlbb-og-image.png"],
+    creator: "Ein",
   },
 };
 

@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     locale: "fa_IR",
     images: [
       {
-        url: "https://mlbbhub.ir/mlbbhub.png",
+        url: "https://mlbbhub.ir/hero-tier-og-image.jpeg",
         width: 1200,
         height: 630,
         alt: "لیست هیروهای موبایل لجندز - MLBB Hub",
