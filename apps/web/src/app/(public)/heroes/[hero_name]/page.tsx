@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HeroHeader } from "@/components/hero/hero-header";
 import { HeroMatchups } from "@/components/hero/hero-stats-table";
-import { fetchSingleHeroFromMLBBIO } from "@mlbb/db/actions/mlbb-io";
+import { fetchOwnHeroByName } from "@mlbb/db/actions/own-api";
 import { notFound } from "next/navigation";
 import { HeroSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 
@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   let hero = null;
 
   try {
-    hero = await fetchSingleHeroFromMLBBIO(hero_name);
+    hero = await fetchOwnHeroByName(hero_name);
   } catch (error) {
     console.error("Failed to load hero metadata:", error);
     return {
@@ -97,7 +97,7 @@ export default async function HeroDetailPage({ params }: Props) {
   let errorMessage: string | null = null;
 
   try {
-    hero = await fetchSingleHeroFromMLBBIO(hero_name);
+    hero = await fetchOwnHeroByName(hero_name);
   } catch (error) {
     console.error("Failed to load hero data:", error);
     errorMessage = "اطلاعات این هیرو در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";

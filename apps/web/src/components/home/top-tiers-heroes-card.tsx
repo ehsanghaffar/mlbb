@@ -2,7 +2,7 @@ import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/avatar";
 import { Crown, Zap, ChevronLeft, Star } from "lucide-react";
 import { Button } from "@mlbb/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@mlbb/ui/card";
-import { TopTierHero } from "@mlbb/shared/types/mlbb.io";
+import { TopTierHero } from "@mlbb/shared/types/mlbb-data";
 import Link from "next/link";
 import { Badge } from "@mlbb/ui/badge";
 

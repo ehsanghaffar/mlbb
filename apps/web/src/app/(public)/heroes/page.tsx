@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { fetchMLBBHeroTierData } from "@mlbb/db/actions/mlbb-io";
-import type { HeroTier } from "@mlbb/shared/types/mlbb.io";
+import { fetchOwnHeroTierData } from "@mlbb/db/actions/own-api";
+import type { HeroTier } from "@mlbb/shared/types/mlbb-data";
 import { HeroesDirectory } from "@/components/heroes/heroes-directory";
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default async function HeroesPage() {
   let errorMessage: string | null = null;
 
   try {
-    const response = await fetchMLBBHeroTierData();
+    const response = await fetchOwnHeroTierData();
     heroes = response.data?.heroes ?? [];
     lastUpdated = response.data?.lastUpdated ?? lastUpdated;
   } catch (error) {

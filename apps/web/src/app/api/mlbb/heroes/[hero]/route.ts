@@ -1,4 +1,4 @@
-import { fetchSingleHeroFromMLBBIO } from '@mlbb/db/actions/mlbb-io';
+import { fetchOwnHeroByName } from '@mlbb/db/actions/own-api';
 import { NextResponse } from 'next/server';
 
 export async function GET(
@@ -11,7 +11,7 @@ export async function GET(
   }
 
   try {
-    const data = await fetchSingleHeroFromMLBBIO(hero);
+    const data = await fetchOwnHeroByName(hero);
     return NextResponse.json(data);
   } catch (error) {
     return NextResponse.json({ error: (error as Error).message }, { status: 500 });

@@ -5,7 +5,7 @@
  * potentially leading to rich snippets in search results.
  */
 
-import { HeroTier } from "@mlbb/shared/types/mlbb.io";
+import { HeroTier } from "@mlbb/shared/types/mlbb-data";
 
 // WebSite Schema - for the main site
 export function WebsiteSchema() {

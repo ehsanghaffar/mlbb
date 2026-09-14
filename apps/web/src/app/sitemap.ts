@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { fetchMLBBHeroTierData } from '@mlbb/db/actions/mlbb-io'
+import { fetchOwnHeroTierData } from '@mlbb/db/actions/own-api'
 
 const BASE_URL = 'https://mlbbhub.ir'
 
@@ -36,7 +36,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let heroPages: MetadataRoute.Sitemap = []
 
   try {
-    const heroData = await fetchMLBBHeroTierData()
+    const heroData = await fetchOwnHeroTierData()
 
     if (heroData?.data && Array.isArray(heroData.data.heroes)) {
       heroPages = heroData.data.heroes.map((hero) => ({

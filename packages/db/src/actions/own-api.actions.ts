@@ -11,7 +11,7 @@ import {
   SingleHeroSkill,
   SkillScaling,
   TimeframeName,
-} from "@mlbb/shared/types/mlbb.io";
+} from "@mlbb/shared/types/mlbb-data";
 
 function parseJsonArray(value: unknown): string[] {
   if (Array.isArray(value)) return value.map(String);

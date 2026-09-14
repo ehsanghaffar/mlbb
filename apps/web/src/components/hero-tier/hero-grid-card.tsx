@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@mlbb/shared/utils";
 import { Star, TrendingUp, TrendingDown } from "lucide-react";
-import { HeroTier } from "@mlbb/shared/types/mlbb.io";
+import { HeroTier } from "@mlbb/shared/types/mlbb-data";
 
 interface HeroGridCardProps {
   hero: HeroTier;

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@mlbb/shared/utils";
-import { SingleHeroSkill } from "@mlbb/shared/types/mlbb.io";
+import { SingleHeroSkill } from "@mlbb/shared/types/mlbb-data";
 import { Zap, ChevronDown, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Button } from "@mlbb/ui/button";

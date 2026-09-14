@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
-import type { HeroTier } from "@mlbb/shared/types/mlbb.io";
+import type { HeroTier } from "@mlbb/shared/types/mlbb-data";
 import { cn } from "@mlbb/shared/utils";
 
 const roleLabels: Record<string, string> = {

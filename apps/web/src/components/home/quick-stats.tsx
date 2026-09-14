@@ -1,7 +1,7 @@
 "use client";
 
 import { TrendingUp, Trophy, Users, Target } from "lucide-react";
-import { TopHeroesByRate } from "@mlbb/shared/types/mlbb.io";
+import { TopHeroesByRate } from "@mlbb/shared/types/mlbb-data";
 import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/avatar";
 
 interface QuickStatsProps {

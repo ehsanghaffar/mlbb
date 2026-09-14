@@ -1,18 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
-import { fetchHeroesBatch } from "@mlbb/db/actions/mlbb-io";
+import { fetchOwnHeroesBatch } from "@mlbb/db/actions/own-api";
 
 /**
  * GET /api/mlbb/heroes-batch
  *
- * Batch fetch multiple heroes with caching
+ * Batch fetch multiple heroes from the internal database.
  *
  * Query parameters:
  * - ids: comma-separated hero names (e.g., "miya,ling,yin")
- * - refresh: if "true", force refresh the cache
- *
- * Example:
- * GET /api/mlbb/heroes-batch?ids=miya,ling,yin
- * GET /api/mlbb/heroes-batch?ids=miya,ling&refresh=true
  */
 export async function GET(request: NextRequest) {
   try {
@@ -29,7 +24,6 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Parse hero IDs from query parameter
     const heroes = heroIds
       .split(",")
       .map((h) => h.trim())
@@ -55,19 +49,16 @@ export async function GET(request: NextRequest) {
       );
     }
 
-    // Fetch heroes in batch
-    const results = await fetchHeroesBatch(heroes);
-
-    // Separate successful and failed results
-    const successful = results.filter((r) => r.data);
-    const failed = results.filter((r) => r.error);
+    const result = await fetchOwnHeroesBatch(heroes);
+    const successful = (result.data.heroes ?? []).filter((hero): hero is NonNullable<typeof hero> => Boolean(hero));
+    const failedCount = heroes.length - successful.length;
 
     return NextResponse.json({
       success: true,
       data: {
-        heroes: successful.map((r) => r.data),
+        heroes: successful,
         count: successful.length,
-        failed: failed.length > 0 ? failed : undefined,
+        failed: failedCount > 0 ? failedCount : undefined,
       },
     });
   } catch (error) {

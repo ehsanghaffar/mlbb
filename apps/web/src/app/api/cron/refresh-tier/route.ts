@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { refreshMLBBHeroTierData } from "@mlbb/db/actions/mlbb-io";
+import { fetchOwnHeroTierData } from "@mlbb/db/actions/own-api";
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    await refreshMLBBHeroTierData();
+    await fetchOwnHeroTierData();
 
     return NextResponse.json({
       success: true,

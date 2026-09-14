@@ -1,5 +1,5 @@
 import { HeroSection } from "@/components/home/hero-section";
-import { fetchMLBBHomeData } from "@mlbb/db/actions/mlbb-io";
+import { fetchOwnHomeData } from "@mlbb/db/actions/own-api";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 import { QuickStats } from "@/components/home/quick-stats";
 import { FeatureSection } from "@/components/home/feature-section";
@@ -9,7 +9,7 @@ export default async function Home() {
   let errorMessage: string | null = null;
 
   try {
-    homeData = await fetchMLBBHomeData();
+    homeData = await fetchOwnHomeData();
   } catch (error) {
     console.error("Failed to load home data:", error);
     errorMessage = "داده‌های صفحه اصلی در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";

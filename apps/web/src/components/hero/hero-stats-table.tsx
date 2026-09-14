@@ -26,7 +26,7 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/avatar";
 import { Progress } from "@mlbb/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/tabs";
-import { SingleHeroCounter, SingleHeroData } from "@mlbb/shared/types/mlbb.io";
+import { SingleHeroCounter, SingleHeroData } from "@mlbb/shared/types/mlbb-data";
 import SkillCard from "./hero-skill-card";
 
 interface HeroMatchupsProps {

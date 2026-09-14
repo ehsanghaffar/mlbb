@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { Button } from "@mlbb/ui/button";
-import { SingleHeroData } from "@mlbb/shared/types/mlbb.io";
+import { SingleHeroData } from "@mlbb/shared/types/mlbb-data";
 
 interface HeroHeaderProps {
   hero: SingleHeroData;

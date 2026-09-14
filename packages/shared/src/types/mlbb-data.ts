@@ -57,7 +57,7 @@ export interface TopTierHero {
   score: number;
 }
 
-// mlbb.io/hero-tier
+// internal hero tier data
 // GET /hero/hero-tiers
 export interface HeroTiersResponse {
   success: boolean;

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { refreshMLBBHomeData } from "@mlbb/db/actions/mlbb-io";
+import { fetchOwnHomeData } from "@mlbb/db/actions/own-api";
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-    await refreshMLBBHomeData();
+    await fetchOwnHomeData();
 
     return NextResponse.json({
       success: true,

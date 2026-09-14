@@ -1,8 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
-  refreshMLBBHomeData,
-  refreshMLBBHeroTierData,
-} from "@mlbb/db/actions/mlbb-io";
+  fetchOwnHomeData,
+  fetchOwnHeroTierData,
+} from "@mlbb/db/actions/own-api";
 
 export async function GET(request: NextRequest) {
   const authHeader = request.headers.get("authorization");
@@ -17,14 +17,14 @@ export async function GET(request: NextRequest) {
 
   try {
     try {
-      await refreshMLBBHomeData();
+      await fetchOwnHomeData();
       refreshed.push("home");
     } catch (error) {
       errors.push({ key: "mlbb:home", error: error instanceof Error ? error.message : String(error) });
     }
 
     try {
-      await refreshMLBBHeroTierData();
+      await fetchOwnHeroTierData();
       refreshed.push("tier-list");
     } catch (error) {
       errors.push({ key: "mlbb:hero-tiers", error: error instanceof Error ? error.message : String(error) });

@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { Button } from "@mlbb/ui/button";
 import Link from "next/link";
 import { Search, X, LayoutGrid, Grid3X3, Sparkles, TrendingUp, ArrowRight } from "lucide-react";
-import { HeroTier } from "@mlbb/shared/types/mlbb.io";
+import { HeroTier } from "@mlbb/shared/types/mlbb-data";
 import { TierSection, FilterDrawer, DesktopFilterBar } from "@/components/hero-tier";
 import { cn } from "@mlbb/shared/utils";
 
