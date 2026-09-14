@@ -3,19 +3,13 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="relative mt-16 overflow-hidden border-t border-white/10 bg-linear-to-b from-slate-900/50 to-slate-950/80 backdrop-blur-sm">
-      {/* Background Effects */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -start-1/4 bottom-0 h-64 w-64 rounded-full bg-cyan-500/5 blur-[100px]" />
-        <div className="absolute -end-1/4 bottom-0 h-64 w-64 rounded-full bg-purple-500/5 blur-[100px]" />
-      </div>
-
-      <div className="relative max-w-7xl mx-auto px-4 lg:px-8 py-12">
+    <footer className="relative mt-16 border-t border-white/10 bg-deep-navy">
+      <div className="relative mx-auto max-w-7xl px-4 py-10 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
           {/* About Section */}
           <div className="space-y-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10">
+              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-cyan-500/10">
                 <Gamepad2 className="h-4 w-4 text-cyan-400" />
               </div>
               <h3 className="font-bold text-white">درباره MLBB Hub</h3>
@@ -50,7 +44,7 @@ export function Footer() {
             <div className="flex gap-3">
               <a
                 href="mailto:ghafarweb@gmail.com"
-                className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:shadow-[0_0_20px_rgba(6,182,212,0.2)]"
+                className="group flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-cyan-500/30 hover:bg-cyan-500/10"
                 title="ایمیل"
               >
                 <Mail className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-cyan-400" />
@@ -59,7 +53,7 @@ export function Footer() {
                 href="https://github.com/ehsanghaffar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-purple-500/30 hover:bg-purple-500/10 hover:shadow-[0_0_20px_rgba(168,85,247,0.2)]"
+                className="group flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-purple-500/30 hover:bg-purple-500/10"
                 title="گیت‌هاب"
               >
                 <Github className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-purple-400" />
@@ -68,7 +62,7 @@ export function Footer() {
                 href="https://www.linkedin.com/in/ehsanghaffar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 transition-all duration-300 hover:border-blue-500/30 hover:bg-blue-500/10 hover:shadow-[0_0_20px_rgba(59,130,246,0.2)]"
+                className="group flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-blue-500/30 hover:bg-blue-500/10"
                 title="لینکدین"
               >
                 <Linkedin className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-blue-400" />

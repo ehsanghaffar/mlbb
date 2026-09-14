@@ -7,18 +7,20 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  /* Modern gaming color palette */
-  --rich-black: #0a0e27;
-  --deep-navy: #151c3b;
-  --glass-dark: #1a2847;
-  --charcoal: #252f4f;
+  /* Match-intelligence palette */
+  --rich-black: #07111b;
+  --deep-navy: #0d1b2a;
+  --glass-dark: #122638;
+  --charcoal: #193247;
   --pure-white: #ffffff;
-  --silver: #c0c5d0;
-  --cyan-bright: #00d9ff;
-  --cyan-primary: #06b6d4;
-  --purple-accent: #a855f7;
-  --blue-glow: #0ea5e9;
-  --slate-muted: #64748b;
+  --silver: #a8b7c7;
+  --cyan-bright: #65e6d8;
+  --cyan-primary: #65e6d8;
+  --purple-accent: #8b7cf6;
+  --blue-glow: #2d7da8;
+  --slate-muted: #8295a8;
+  --draft-amber: #ffc857;
+  --threat-coral: #ff6b6b;
 
   /* Semantic design tokens */
   --background: var(--rich-black);
@@ -36,10 +38,10 @@
   --accent: var(--purple-accent);
   --accent-foreground: var(--pure-white);
   --destructive-foreground: #ffffff;
-  --border: rgba(255, 255, 255, 0.05);
+  --border: rgba(168, 183, 199, 0.16);
   --input: var(--glass-dark);
   --ring: var(--cyan-bright);
-  --radius: 1rem;
+  --radius: 0.5rem;
 
   /* Sidebar tokens */
   --sidebar: var(--rich-black);
@@ -48,55 +50,45 @@
   --sidebar-primary-foreground: var(--rich-black);
   --sidebar-accent: var(--charcoal);
   --sidebar-accent-foreground: var(--pure-white);
-  --sidebar-border: rgba(255, 255, 255, 0.05);
+  --sidebar-border: rgba(168, 183, 199, 0.14);
   --sidebar-ring: var(--cyan-bright);
 
   /* Gaming-specific semantic tokens */
-  --hero-gradient-start: #06d6d6;
-  --hero-gradient-mid: #06b6d4;
-  --hero-gradient-end: #0ea5e9;
+  --hero-gradient-start: #65e6d8;
+  --hero-gradient-mid: #2db9ae;
+  --hero-gradient-end: #237b91;
   --ally-team: #3b82f6;
   --ally-team-dark: #2563eb;
   --enemy-team: #ef4444;
   --enemy-team-dark: #dc2626;
   --success: #10b981;
-  --warning: #eab308;
-  --info: #06b6d4;
-  --gradient-cyan: #06b6d4;
-  --gradient-purple: #a855f7;
+  --warning: #ffc857;
+  --info: #65e6d8;
+  --gradient-cyan: #65e6d8;
+  --gradient-purple: #8b7cf6;
 
 
   /* glass variables */
-  --glass-bg: linear-gradient(135deg,
-      rgba(255, 255, 255, 0.15) 0%,
-      rgba(255, 255, 255, 0.12) 25%,
-      rgba(240, 248, 255, 0.13) 50%,
-      rgba(255, 255, 255, 0.11) 75%,
-      rgba(230, 240, 255, 0.12) 100%);
-  --blur: 10px;
-  --glass-border: rgba(255, 255, 255, 0.12);
-  /* Minimal shadows with subtle inner glow - Apple standard */
-  --glass-shadow:
-    0 4px 16px rgba(0, 0, 0, 0.08),
-    0 1px 4px rgba(0, 0, 0, 0.04),
-    0 0 0 0.5px rgba(255, 255, 255, 0.08) inset,
-    0 0 12px rgba(255, 255, 255, 0.1) inset;
+  --glass-bg: #0d1b2a;
+  --blur: 12px;
+  --glass-border: rgba(168, 183, 199, 0.16);
+  --glass-shadow: 0 16px 36px rgba(0, 0, 0, 0.2);
 }
 
 @theme inline {
   --font-sans: "Vazirmatn", "Vazirmatn Fallback", system-ui, -apple-system;
 
-  --color-rich-black: #0a0e27;
-  --color-deep-navy: #151c3b;
-  --color-glass-dark: #1a2847;
-  --color-charcoal: #252f4f;
+  --color-rich-black: #07111b;
+  --color-deep-navy: #0d1b2a;
+  --color-glass-dark: #122638;
+  --color-charcoal: #193247;
   --color-pure-white: #ffffff;
-  --color-silver: #c0c5d0;
-  --color-cyan-bright: #00d9ff;
-  --color-cyan-primary: #06b6d4;
-  --color-purple-accent: #a855f7;
-  --color-blue-glow: #0ea5e9;
-  --color-slate-muted: #64748b;
+  --color-silver: #a8b7c7;
+  --color-cyan-bright: #65e6d8;
+  --color-cyan-primary: #65e6d8;
+  --color-purple-accent: #8b7cf6;
+  --color-blue-glow: #2d7da8;
+  --color-slate-muted: #8295a8;
 
   /* Semantic tokens */
   --color-background: var(--background);
@@ -148,6 +140,8 @@
   --color-info: var(--info);
   --color-gradient-cyan: var(--gradient-cyan);
   --color-gradient-purple: var(--gradient-purple);
+  --color-draft-amber: var(--draft-amber);
+  --color-threat-coral: var(--threat-coral);
 
 
 
@@ -177,6 +171,16 @@
 
   body {
     @apply bg-background text-foreground;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--cyan-bright);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: rgba(101, 230, 216, 0.28);
+    color: var(--pure-white);
   }
 }
 
@@ -219,5 +223,24 @@
 
   .glow-text-cyan {
     text-shadow: 0 0 20px rgba(6, 182, 212, 0.4), 0 0 40px rgba(6, 182, 212, 0.2);
+  }
+
+  .tactical-surface {
+    @apply border border-white/10 bg-deep-navy;
+  }
+
+  .signal-rule {
+    background: linear-gradient(90deg, transparent, rgba(101, 230, 216, 0.5), transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
   }
 }

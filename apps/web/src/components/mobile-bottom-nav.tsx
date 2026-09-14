@@ -62,18 +62,9 @@ export default function MobileBottomNav() {
 
   return (
     <div className="fixed inset-x-0 bottom-0 z-40 md:hidden pb-[env(safe-area-inset-bottom)]">
-      {/* Gradient fade effect */}
-      <div className="pointer-events-none absolute inset-x-0 -top-8 h-8 bg-linear-to-t from-slate-950/80 to-transparent" />
-
       {/* Main nav container */}
-      <div className="mx-auto max-w-lg px-4 pb-2">
-        <nav className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/95 p-2 backdrop-blur-xl">
-          {/* Animated background gradient */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden">
-            <div className="absolute -start-1/4 -top-1/2 h-32 w-32 rounded-full bg-cyan-500/10 blur-3xl" />
-            <div className="absolute -end-1/4 -top-1/2 h-32 w-32 rounded-full bg-purple-500/10 blur-3xl" />
-          </div>
-
+      <div className="mx-auto max-w-lg px-3 pb-2">
+        <nav className="relative border border-white/15 bg-[#0d1b2a]/97 p-1.5 shadow-[0_-12px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
           {/* Nav items */}
           <ul className="relative flex items-center justify-around gap-1">
             {navItems.map((item) => {
@@ -88,7 +79,7 @@ export default function MobileBottomNav() {
                     aria-current={isActive ? "page" : undefined}
                     aria-disabled={item.disabled}
                     className={cn(
-                      "group relative flex flex-col items-center gap-1 rounded-xl px-4 py-2 transition-all duration-300",
+                      "group relative flex min-h-12 min-w-16 flex-col items-center justify-center gap-1 rounded-md px-2 py-2 transition-colors duration-200",
                       item.disabled && "pointer-events-none opacity-50",
                       isActive
                         ? cn(colors.active, colors.glow, "border")
