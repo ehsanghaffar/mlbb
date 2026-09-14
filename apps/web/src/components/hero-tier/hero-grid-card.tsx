@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@mlbb/shared/utils";
-import { Star, TrendingUp, TrendingDown, Sparkles } from "lucide-react";
+import { Star, TrendingUp, TrendingDown } from "lucide-react";
 import { HeroTier } from "@mlbb/shared/types/mlbb.io";
 
 interface HeroGridCardProps {
@@ -38,12 +38,9 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
       <Link
         href={`/heroes/${hero.hero_name}`}
         className={cn(
-          "group relative flex flex-col overflow-hidden rounded-2xl",
-          "bg-white/5 backdrop-blur-sm border border-white/10",
-          "transition-all duration-300 ease-out",
-          "hover:-translate-y-1 hover:bg-white/10 hover:border-white/20",
-          "hover:shadow-xl",
-          tierColor?.glow,
+          "group relative flex flex-col overflow-hidden border border-white/10 bg-[#122638]",
+          "transition-colors duration-200 ease-out",
+          "hover:border-white/25 hover:bg-[#193247]",
           "min-h-45 sm:min-h-50"
         )}
       >
@@ -64,7 +61,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
 
           {/* Role Icon */}
           {roleIcon && (
-            <div className="absolute top-2 inset-e-2 flex h-8 w-8 items-center justify-center rounded-full bg-slate-900/90 backdrop-blur-sm border border-white/10 shadow-lg">
+            <div className="absolute top-2 inset-e-2 flex h-8 w-8 items-center justify-center rounded-md bg-[#07111b]/90 border border-white/10">
               <Image
                 src={roleIcon}
                 alt={`${hero.role} role icon`}
@@ -87,7 +84,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
 
           {/* Score Badge */}
           {hero.score && (
-            <div className="absolute bottom-2 inset-e-2 flex items-center gap-1 rounded-full bg-black/60 backdrop-blur-sm px-2 py-1">
+            <div className="absolute bottom-2 inset-e-2 flex items-center gap-1 border border-white/10 bg-black/60 px-2 py-1">
               <Star className="h-3 w-3 text-amber-400 fill-amber-400" />
               <span className="text-[10px] font-semibold text-amber-400">
                 {hero.score}
@@ -97,7 +94,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
         </div>
 
         {/* Hero Info */}
-        <div className="relative p-3 bg-linear-to-t from-slate-900 to-slate-900/80">
+        <div className="relative border-t border-white/10 bg-[#0d1b2a] p-3">
           <h3 className="font-bold text-white text-sm truncate group-hover:text-cyan-400 transition-colors">
             {hero.hero_name}
           </h3>
@@ -114,18 +111,15 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
     <Link
       href={`/heroes/${hero.hero_name}`}
       className={cn(
-        "group relative flex flex-col items-center p-2 sm:p-2.5 rounded-xl",
-        "bg-white/5 backdrop-blur-sm border border-white/10",
-        "transition-all duration-300 ease-out",
-        "hover:-translate-y-1 hover:bg-white/10 hover:border-white/20",
-        "hover:shadow-lg active:scale-95",
-        tierColor?.glow
+        "group relative flex flex-col items-center border border-white/10 bg-white/5 p-2 sm:p-2.5",
+        "transition-colors duration-200 ease-out",
+        "hover:bg-white/10 hover:border-white/20 active:scale-95",
       )}
     >
       {/* Hero Image */}
       <div className="relative mb-1.5 sm:mb-2">
         <div className={cn(
-          "relative overflow-hidden rounded-xl size-12 border-2 transition-all duration-300",
+          "relative size-12 overflow-hidden rounded-md border-2 transition-colors duration-200",
           tierColor?.border,
           "group-hover:border-white/40"
         )}>
@@ -137,10 +131,6 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
           />
 
           {/* Glow effect on hover */}
-          <div className={cn(
-            "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300",
-            "bg-linear-to-t from-cyan-500/30 to-transparent"
-          )} />
         </div>
 
         {/* Role Icon */}

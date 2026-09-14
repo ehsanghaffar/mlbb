@@ -5,7 +5,7 @@ import { Button } from "@mlbb/ui/button";
 import Link from "next/link";
 import { Search, X, LayoutGrid, Grid3X3, Sparkles, TrendingUp, ArrowRight } from "lucide-react";
 import { HeroTier } from "@mlbb/shared/types/mlbb.io";
-import { TierNav, TierSection, FilterDrawer, DesktopFilterBar } from "@/components/hero-tier";
+import { TierSection, FilterDrawer, DesktopFilterBar } from "@/components/hero-tier";
 import { cn } from "@mlbb/shared/utils";
 
 // Icons mapping
@@ -124,19 +124,14 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
   const allLanes = useMemo(() => Array.from(new Set(heroes.flatMap((h) => h.lane))), [heroes]);
   const availableTiers = useMemo(() => TIER_ORDER.filter((t) => (heroCountByTier[t] ?? 0) > 0), [heroCountByTier]);
 
-  const handleTierSelect = (tier: string) => {
-    setSelectedTier(tier === selectedTier || tier === "" ? null : tier);
-  };
-
   return (
     <>
       {/* Hero Banner */}
-      <header className="relative overflow-hidden border-b border-white/5 bg-linear-to-b from-slate-900 via-slate-900/95 to-background">
+      <header className="relative overflow-hidden border-b border-white/10 bg-[#0d1b2a]">
         {/* Background Effects */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-          <div className="absolute -inset-s-1/4 top-0 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-amber-500/10 blur-[80px] sm:blur-[100px]" />
-          <div className="absolute -inset-e-1/4 top-1/4 h-64 w-64 sm:h-96 sm:w-96 rounded-full bg-purple-500/10 blur-[80px] sm:blur-[100px]" />
-          <div className="absolute bottom-0 inset-s-1/2 -translate-x-1/2 h-32 w-full bg-linear-to-t from-background to-transparent" />
+          <div className="absolute inset-s-0 top-0 h-px w-1/2 bg-draft-amber/50" />
+          <div className="absolute inset-e-0 top-0 h-px w-1/3 bg-cyan-bright/50" />
         </div>
 
         <div className="relative max-w-350 mx-auto px-4 lg:px-8 py-8 sm:py-12 md:py-16">
@@ -158,8 +153,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
               {/* Badge */}
               <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/20 bg-amber-500/10 px-3 py-1.5">
                 <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-amber-500" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-draft-amber" />
                 </span>
                 <span className="text-xs font-medium text-amber-400">
                   {/* 2026-06-09T21:04:06.000Z to Persian Date */}
@@ -179,11 +173,11 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
 
               {/* Stats Pills */}
               <div className="flex flex-wrap items-center gap-2 pt-2">
-                <div className="flex items-center gap-1.5 rounded-full bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-400">
+                <div className="flex items-center gap-1.5 border border-purple-500/20 bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-300">
                   <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{heroes.length} هیرو</span>
                 </div>
-                <div className="flex items-center gap-1.5 rounded-full bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-400">
+                <div className="flex items-center gap-1.5 border border-cyan-500/20 bg-cyan-500/10 px-3 py-1.5 text-xs font-medium text-cyan-300">
                   <TrendingUp className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{availableTiers.length} رده</span>
                 </div>
@@ -221,7 +215,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className={cn(
-                "w-full h-12 rounded-xl border border-white/10 bg-white/5",
+                "w-full h-12 rounded-md border border-white/15 bg-deep-navy",
                 "ps-11 pe-10 text-sm text-white placeholder:text-white/40",
                 "focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50",
                 "transition-all duration-200",

@@ -12,7 +12,7 @@ const features = [
     description: "راهنماهای تخصصی، تحلیل متا و استراتژی‌های پیشرفته",
     icon: Newspaper,
     href: "/blog",
-    color: "from-blue-400 to-blue-600",
+    color: "text-cyan-bright",
     bgColor: "bg-blue-500/10",
     borderColor: "hover:border-blue-500/40",
     shadowColor: "hover:shadow-blue-500/10",
@@ -24,7 +24,7 @@ const features = [
     description: "بهترین هیرو برای مقابله با هیرو دشمن را پیدا کن",
     icon: Swords,
     href: "#",
-    color: "from-purple-400 to-purple-600",
+    color: "text-purple-300",
     bgColor: "bg-purple-500/10",
     borderColor: "hover:border-purple-500/40",
     shadowColor: "hover:shadow-purple-500/10",
@@ -37,7 +37,7 @@ const features = [
     description: "درصد برد، نرخ انتخاب و آمار دقیق هر هیرو",
     icon: BarChart3,
     href: "#",
-    color: "from-amber-400 to-amber-600",
+    color: "text-draft-amber",
     bgColor: "bg-amber-500/10",
     borderColor: "hover:border-amber-500/40",
     shadowColor: "hover:shadow-amber-500/10",
@@ -50,7 +50,7 @@ const features = [
     description: "بهترین آیتم‌ها و امبلم‌ها برای هر هیرو",
     icon: BookOpen,
     href: "#",
-    color: "from-green-400 to-green-600",
+    color: "text-emerald-300",
     bgColor: "bg-green-500/10",
     borderColor: "hover:border-green-500/40",
     shadowColor: "hover:shadow-green-500/10",
@@ -66,7 +66,7 @@ export function FeatureSection() {
       {/* Section header */}
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-linear-to-br from-purple-500 to-pink-500 shadow-lg shadow-purple-500/30">
+          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-cyan-500/10">
             <Sparkles className="h-5 w-5 text-white" />
           </div>
           <div>
@@ -81,17 +81,12 @@ export function FeatureSection() {
         {features.map((feature, i) => (
           <Card
             key={i}
-            className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-slate-900/80 to-slate-900/40 backdrop-blur-sm transition-all duration-300 ${feature.borderColor} ${feature.shadowColor} hover:shadow-lg ${feature.disabled ? "opacity-70" : ""}`}
+            className={`group relative overflow-hidden border border-white/10 bg-deep-navy transition-colors duration-200 ${feature.borderColor} ${feature.disabled ? "opacity-60" : ""}`}
           >
-            {/* Background gradient */}
-            <div
-              className={`absolute -end-12 -top-12 h-32 w-32 rounded-full bg-linear-to-br ${feature.color} opacity-10 blur-3xl transition-all duration-500 group-hover:opacity-20`}
-            />
-
             <CardHeader className="relative z-10 pb-2">
               <div className="flex items-start justify-between">
-                <div className={`flex h-12 w-12 items-center justify-center rounded-xl ${feature.bgColor}`}>
-                  <feature.icon className={`h-6 w-6 bg-linear-to-br ${feature.color} bg-clip-text text-transparent`} />
+                <div className={`flex h-12 w-12 items-center justify-center rounded-md ${feature.bgColor}`}>
+                  <feature.icon className={`h-6 w-6 ${feature.color}`} />
                 </div>
                 <Badge variant="outline" className={`text-[10px] ${feature.badgeColor}`}>
                   {feature.badge}
@@ -107,7 +102,7 @@ export function FeatureSection() {
               <Button
                 variant="ghost"
                 size="sm"
-                className={`group/btn w-full justify-between rounded-xl border border-white/5 bg-white/5 px-4 py-2 text-xs font-medium transition-all hover:border-white/10 hover:bg-white/10 ${feature.disabled ? "cursor-not-allowed" : ""}`}
+                className={`group/btn w-full justify-between rounded-md border border-white/10 bg-white/5 px-4 py-2 text-xs font-medium transition-colors hover:border-white/20 hover:bg-white/10 ${feature.disabled ? "cursor-not-allowed" : ""}`}
                 disabled={feature.disabled}
                 asChild={!feature.disabled}
               >
