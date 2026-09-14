@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Trophy, Star, User } from "lucide-react";
+import { Home, Trophy, Users, Star, User } from "lucide-react";
 import { cn } from "@mlbb/shared/utils";
 
 const navItems = [
@@ -13,10 +13,16 @@ const navItems = [
     color: "cyan",
   },
   {
-    name: "هیروها",
+    name: "رده‌بندی",
     href: "/hero-tier",
     icon: Trophy,
     color: "amber",
+  },
+  {
+    name: "همه هیروها",
+    href: "/heroes",
+    icon: Users,
+    color: "blue",
   },
   {
     name: "علاقه‌مندی‌ها",
@@ -54,6 +60,11 @@ const colorVariants = {
     active: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
     icon: "text-emerald-400",
     glow: "shadow-[0_0_20px_rgba(16,185,129,0.3)]",
+  },
+  blue: {
+    active: "bg-blue-500/20 text-blue-300 border-blue-500/30",
+    icon: "text-blue-300",
+    glow: "shadow-[0_0_20px_rgba(59,130,246,0.3)]",
   },
 };
 
