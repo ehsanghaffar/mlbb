@@ -4,14 +4,8 @@ import { Home, Trophy, Gamepad2 } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <main className="flex-1 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-1/4 h-96 w-96 rounded-full bg-red-500/10 blur-[150px]" />
-        <div className="absolute right-1/4 bottom-1/4 h-96 w-96 rounded-full bg-cyan-500/10 blur-[150px]" />
-      </div>
-
-      <div className="relative max-w-350 mx-auto px-4 lg:px-8 py-12">
+    <main className="relative flex-1 overflow-hidden">
+      <div className="relative mx-auto max-w-350 px-4 py-12 lg:px-8">
         <div className="flex flex-col items-center justify-center min-h-[60vh] text-center space-y-8">
           {/* 404 Visual */}
           <div className="relative">
@@ -43,7 +37,7 @@ export default function NotFound() {
             <Button
               asChild
               size="lg"
-              className="group h-12 gap-2 rounded-xl bg-linear-to-r from-cyan-500 to-cyan-600 px-6 font-medium text-white shadow-lg shadow-cyan-500/25 transition-all duration-300 hover:shadow-cyan-500/40 hover:scale-[1.02]"
+              className="h-12 gap-2 rounded-md bg-cyan-primary px-6 font-medium text-[#07111b] transition-colors hover:bg-cyan-bright"
             >
               <Link href="/">
                 <Home className="h-5 w-5" />
@@ -54,7 +48,7 @@ export default function NotFound() {
               asChild
               variant="outline"
               size="lg"
-              className="group h-12 gap-2 rounded-xl border-white/10 bg-white/5 px-6 transition-all duration-300 hover:border-white/20 hover:bg-white/10"
+              className="h-12 gap-2 rounded-md border-white/10 bg-white/5 px-6 transition-colors hover:border-white/20 hover:bg-white/10"
             >
               <Link href="/hero-tier">
                 <Trophy className="h-5 w-5 text-amber-400" />
@@ -71,13 +65,13 @@ export default function NotFound() {
             <div className="flex flex-wrap gap-3 justify-center">
               <Link
                 href="/hero-tier"
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-white/80 transition-all hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-cyan-400"
+                className="rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 transition-colors hover:border-cyan-500/30 hover:bg-cyan-500/10 hover:text-cyan-300"
               >
                 رده‌بندی هیروها
               </Link>
               <Link
                 href="/blog"
-                className="rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-sm text-white/80 transition-all hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-400"
+                className="rounded-md border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/80 transition-colors hover:border-emerald-500/30 hover:bg-emerald-500/10 hover:text-emerald-300"
               >
                 وبلاگ
               </Link>

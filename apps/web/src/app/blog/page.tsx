@@ -3,7 +3,7 @@ import { Input } from "@mlbb/ui/input";
 import { Card } from "@mlbb/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/avatar";
 import Image from "next/image";
-import { Search, Clock, User } from "lucide-react";
+import { Search, Clock } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllPosts, getFeaturedPost, getCategories } from "@mlbb/shared/blog";
@@ -66,32 +66,19 @@ export default async function BlogPage() {
   );
 
   return (
-    <main className="min-h-screen bg-background py-8 lg:py-12 relative overflow-hidden">
-      {/* Background Effects */}
-      <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-500/5 blur-[150px]" />
-        <div className="absolute right-1/4 bottom-0 h-96 w-96 rounded-full bg-purple-500/5 blur-[150px]" />
-      </div>
-
-      <div className="relative max-w-6xl mx-auto px-4 lg:px-8">
+    <main className="relative min-h-screen overflow-hidden bg-background py-8 lg:py-12">
+      <div className="relative mx-auto max-w-6xl px-4 lg:px-8">
         {/* Header Section */}
-        <div className="mb-12 rounded-2xl border border-white/10 bg-linear-to-br from-slate-900/90 to-slate-900/50 p-8 backdrop-blur-xl">
-          {/* Background effects inside header */}
-          <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl">
-            <div className="absolute -inset-e-20 -top-20 h-40 w-40 rounded-full bg-cyan-500/10 blur-3xl" />
-            <div className="absolute -inset-s-20 -bottom-20 h-40 w-40 rounded-full bg-purple-500/10 blur-3xl" />
-          </div>
-
+        <div className="mb-8 border border-white/10 bg-deep-navy p-5 sm:mb-12 sm:p-8">
           <div className="relative">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5">
-              <span className="text-xl">📝</span>
-              <span className="text-sm font-medium text-cyan-400">وبلاگ و راهنما</span>
+            <div className="mb-4 inline-flex items-center gap-2 border-s-2 border-cyan-bright ps-3 text-sm font-medium text-cyan-300">
+              <span>وبلاگ و راهنما</span>
             </div>
 
-            <h2 className="text-4xl lg:text-5xl font-black text-white mb-4">
+            <h2 className="mb-4 text-3xl font-black text-white sm:text-4xl lg:text-5xl">
               وبلاگ موبایل لجندز
             </h2>
-            <p className="text-lg text-white/70 mb-8 max-w-2xl">
+            <p className="mb-8 max-w-2xl text-sm leading-7 text-white/70 sm:text-lg">
               جدیدترین راهنماها، استراتژی‌ها و تحلیل‌های بازی Mobile Legends: Bang Bang
             </p>
 
@@ -100,11 +87,11 @@ export default async function BlogPage() {
               <Input
                 type="text"
                 placeholder="جستجو در وبلاگ..."
-                className="h-12 w-full rounded-xl border-white/10 bg-white/5 px-4 ps-12 text-sm backdrop-blur-sm transition-all hover:border-white/20 hover:bg-white/10 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20"
+                className="h-12 w-full rounded-md border-white/15 bg-black/10 px-4 ps-12 text-sm transition-colors hover:border-white/25 hover:bg-black/20 focus:border-cyan-500/50 focus:ring-1 focus:ring-cyan-500/20"
                 dir="rtl"
               />
               <div className="absolute inset-s-4 top-1/2 -translate-y-1/2 pointer-events-none">
-                <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-cyan-500/10">
+                <div className="flex h-8 w-8 items-center justify-center rounded-md bg-cyan-500/10">
                   <Search className="h-4 w-4 text-cyan-400" />
                 </div>
               </div>
@@ -113,10 +100,10 @@ export default async function BlogPage() {
         </div>
 
         {/* Category Filter */}
-        <div className="mb-8 flex flex-wrap gap-2">
+        <div className="mb-8 flex flex-nowrap gap-2 overflow-x-auto pb-1">
           <Button
             variant="outline"
-            className="rounded-xl text-sm transition-all border-cyan-500/30 bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20"
+            className="shrink-0 rounded-md border-cyan-500/30 bg-cyan-500/10 text-sm text-cyan-300 hover:bg-cyan-500/20"
           >
             همه
           </Button>
@@ -124,7 +111,7 @@ export default async function BlogPage() {
             <Button
               key={category.name}
               variant="outline"
-              className="rounded-xl text-sm transition-all border-white/10 bg-white/5 text-white/70 hover:border-white/20 hover:bg-white/10 hover:text-white"
+              className="shrink-0 rounded-md border-white/10 bg-white/5 text-sm text-white/70 hover:border-white/20 hover:bg-white/10 hover:text-white"
             >
               {category.name} ({category.count})
             </Button>
@@ -134,13 +121,10 @@ export default async function BlogPage() {
         {/* Featured Post */}
         {featuredPost && (
           <Link href={`/blog/${featuredPost.slug}`}>
-            <Card className="group relative mb-12 overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10">
-              {/* Background glow */}
-              <div className="pointer-events-none absolute -inset-e-20 -top-20 h-60 w-60 rounded-full bg-cyan-500/10 blur-[80px] transition-all duration-500 group-hover:bg-cyan-500/20" />
-
-              <div className="relative grid md:grid-cols-3 gap-0">
+            <Card className="group relative mb-8 overflow-hidden border border-white/10 bg-deep-navy transition-colors hover:border-cyan-500/30 sm:mb-12">
+              <div className="relative grid gap-0 md:grid-cols-3">
                 {/* Featured Image */}
-                <div className="md:col-span-1 h-64 md:h-auto overflow-hidden">
+                <div className="h-56 overflow-hidden md:col-span-1 md:h-auto">
                   <Image
                     src={featuredPost.image || "/placeholder.svg"}
                     alt={`Featured blog post: ${featuredPost.title}`}
@@ -152,13 +136,13 @@ export default async function BlogPage() {
                 </div>
 
                 {/* Featured Content */}
-                <div className="md:col-span-2 p-6 lg:p-8 flex flex-col justify-center">
-                  <div className="flex items-center gap-3 mb-4">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-400">
+                <div className="flex flex-col justify-center p-5 sm:p-6 lg:p-8 md:col-span-2">
+                  <div className="mb-4 flex items-center gap-3">
+                    <span className="inline-flex items-center border-s-2 border-cyan-bright bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300">
                       {featuredPost.category}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-400">
-                      ⭐ ویژه
+                    <span className="inline-flex items-center border-s-2 border-draft-amber bg-draft-amber/10 px-3 py-1.5 text-xs font-semibold text-draft-amber">
+                      ویژه
                     </span>
                   </div>
 
@@ -195,12 +179,12 @@ export default async function BlogPage() {
         )}
 
         {/* Posts Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {remainingPosts.map((post) => (
             <Link key={post.slug} href={`/blog/${post.slug}`}>
-              <Card className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10 flex flex-col">
+              <Card className="group flex h-full flex-col overflow-hidden border border-white/10 bg-deep-navy transition-colors hover:border-cyan-500/30">
                 {/* Image */}
-                <div className="h-48 overflow-hidden">
+                <div className="h-44 overflow-hidden">
                   <Image
                     src={post.image || "/placeholder.svg"}
                     alt={post.title}
@@ -211,9 +195,9 @@ export default async function BlogPage() {
                 </div>
 
                 {/* Content */}
-                <div className="p-4 lg:p-6 flex flex-col flex-1">
+                <div className="flex flex-1 flex-col p-4 lg:p-6">
                   <div className="flex items-center gap-2 mb-3">
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-400">
+                    <span className="inline-flex items-center border-s-2 border-cyan-bright bg-cyan-500/10 px-2.5 py-1 text-xs font-semibold text-cyan-300">
                       {post.category}
                     </span>
                   </div>

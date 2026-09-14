@@ -12,27 +12,15 @@ interface HeroHeaderProps {
 
 const tierConfig: Record<string, { bg: string; glow: string; border: string }> = {
   SS: {
-    bg: "from-purple-500 to-purple-600",
-    glow: "shadow-purple-500/40",
-    border: "border-purple-500/50",
+    bg: "bg-draft-amber",
+    glow: "shadow-draft-amber/20",
+    border: "border-draft-amber/50",
   },
-  S: { bg: "from-red-500 to-red-600", glow: "shadow-red-500/40", border: "border-red-500/50" },
-  A: {
-    bg: "from-orange-500 to-orange-600",
-    glow: "shadow-orange-500/40",
-    border: "border-orange-500/50",
-  },
-  B: { bg: "from-blue-500 to-blue-600", glow: "shadow-blue-500/40", border: "border-blue-500/50" },
-  C: {
-    bg: "from-emerald-500 to-emerald-600",
-    glow: "shadow-emerald-500/40",
-    border: "border-emerald-500/50",
-  },
-  D: {
-    bg: "from-slate-500 to-slate-600",
-    glow: "shadow-slate-500/40",
-    border: "border-slate-500/50",
-  },
+  S: { bg: "bg-draft-amber", glow: "shadow-draft-amber/20", border: "border-draft-amber/50" },
+  A: { bg: "bg-cyan-primary", glow: "shadow-cyan-primary/20", border: "border-cyan-primary/50" },
+  B: { bg: "bg-blue-glow", glow: "shadow-blue-glow/20", border: "border-blue-glow/50" },
+  C: { bg: "bg-slate-500", glow: "shadow-slate-500/20", border: "border-slate-500/50" },
+  D: { bg: "bg-threat-coral", glow: "shadow-threat-coral/20", border: "border-threat-coral/50" },
 };
 
 export function HeroHeader({ hero }: HeroHeaderProps) {
@@ -40,11 +28,11 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
   const tier = tierConfig[hero.tier] || tierConfig.D;
 
   return (
-    <div className="relative overflow-hidden rounded-xl sm:rounded-2xl border border-white/10 bg-linear-to-br from-slate-900/90 to-slate-900/50 backdrop-blur-xl">
+    <div className="relative overflow-hidden border border-white/10 bg-deep-navy">
       {/* Background Effects - smaller on mobile for performance */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute -inset-s-1/4 -top-1/4 h-32 w-32 sm:h-48 sm:w-48 md:h-64 md:w-64 rounded-full bg-cyan-500/10 blur-[60px] sm:blur-[80px] md:blur-[100px]" />
-        <div className="absolute -inset-e-1/4 -bottom-1/4 h-32 w-32 sm:h-48 sm:w-48 md:h-64 md:w-64 rounded-full bg-purple-500/10 blur-[60px] sm:blur-[80px] md:blur-[100px]" />
+        <div className="absolute inset-s-0 top-0 h-px w-2/5 bg-cyan-bright/60" />
+        <div className="absolute inset-e-0 bottom-0 h-px w-1/4 bg-draft-amber/60" />
       </div>
 
       {/* Mobile Back Button - Fixed at top for easy thumb access */}
@@ -53,7 +41,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
           asChild
           variant="ghost"
           size="sm"
-          className="h-11 min-w-11 gap-2 text-white rounded-xl border border-white/10 bg-white/5 px-3 active:scale-95 transition-all duration-200"
+          className="h-11 min-w-11 gap-2 rounded-md border border-white/10 bg-white/5 px-3 text-white transition-colors duration-200 active:scale-95"
         >
           <Link href="/hero-tier">
             <ArrowLeft className="size-5 rtl:rotate-180" />
@@ -63,7 +51,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
         {/* Tier Badge on Mobile Header */}
         <div
-          className={`rounded-lg bg-linear-to-r ${tier?.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier?.glow}`}
+          className={`rounded-md ${tier?.bg} px-3 py-1.5 font-black text-[#07111b] shadow-lg ${tier?.glow}`}
         >
           {hero.tier}
         </div>
@@ -81,12 +69,12 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
             <div className="relative shrink-0">
               {/* Glow Effect */}
               <div
-                className={`absolute inset-0 rounded-2xl bg-linear-to-br ${tier?.bg} opacity-30 blur-xl sm:blur-2xl`}
+                className={`absolute inset-0 rounded-md ${tier?.bg} opacity-20 blur-xl sm:blur-2xl`}
               />
 
               {/* Image Container - larger touch target */}
               <div
-                className={`relative overflow-hidden rounded-xl sm:rounded-2xl border-2 ${tier?.border} bg-black/30`}
+                className={`relative overflow-hidden rounded-md border-2 ${tier?.border} bg-black/30`}
               >
                 <Image
                   src={hero.img_src || "/placeholder.svg"}
@@ -100,7 +88,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
                 {/* Tier Badge - Hidden on mobile (shown in header instead) */}
                 <div
-                  className={`hidden sm:block absolute top-2 inset-s-2 rounded-lg bg-linear-to-r ${tier?.bg} px-3 py-1.5 font-black text-white shadow-lg ${tier?.glow}`}
+                  className={`absolute top-2 inset-s-2 hidden rounded-md ${tier?.bg} px-3 py-1.5 font-black text-[#07111b] shadow-lg sm:block ${tier?.glow}`}
                 >
                   {hero.tier}
                 </div>
@@ -124,9 +112,9 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                   </h1>
 
                   {/* Score Badge - Touch-friendly size */}
-                  <div className="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3 py-2 sm:px-4 sm:py-2 pointer-coarse:px-4 pointer-coarse:py-2.5">
-                    <Star className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 fill-amber-400" />
-                    <span className="text-base sm:text-lg font-bold text-amber-400">
+                  <div className="inline-flex items-center gap-2 border border-draft-amber/30 bg-draft-amber/10 px-3 py-2 sm:px-4 sm:py-2 pointer-coarse:px-4 pointer-coarse:py-2.5">
+                    <Star className="h-4 w-4 fill-draft-amber text-draft-amber sm:h-5 sm:w-5" />
+                    <span className="text-base font-bold text-draft-amber sm:text-lg">
                       {Math.floor(hero.score).toLocaleString('fa-IR')}
                     </span>
                     <span className="text-xs sm:text-sm text-amber-400/70">امتیاز</span>
@@ -148,8 +136,8 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
               {/* Stats Grid - Mobile-first: 1 column, then 2, then 3 */}
               <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pointer-coarse:gap-3">
                 {/* Role */}
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-14 pointer-coarse:min-h-15 pointer-coarse:p-4 transition-colors active:bg-white/10">
-                  <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-cyan-500/10 shrink-0">
+                <div className="flex min-h-14 items-center gap-3 border border-white/10 bg-white/5 p-3 transition-colors active:bg-white/10 sm:p-3.5 pointer-coarse:min-h-15 pointer-coarse:p-4">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-cyan-500/10 sm:size-9">
                     <Swords className="size-5 sm:size-4 text-cyan-400" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -161,8 +149,8 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                 </div>
 
                 {/* Lane */}
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-14 pointer-coarse:min-h-15 pointer-coarse:p-4 transition-colors active:bg-white/10">
-                  <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-amber-500/10 shrink-0">
+                <div className="flex min-h-14 items-center gap-3 border border-white/10 bg-white/5 p-3 transition-colors active:bg-white/10 sm:p-3.5 pointer-coarse:min-h-15 pointer-coarse:p-4">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-draft-amber/10 sm:size-9">
                     <MapPin className="size-5 sm:size-4 text-amber-400" />
                   </div>
                   <div className="min-w-0 flex-1">
@@ -174,8 +162,8 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                 </div>
 
                 {/* Specialty - Full width on smallest screens */}
-                <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3 sm:p-3.5 min-h-14 pointer-coarse:min-h-15 pointer-coarse:p-4 transition-colors active:bg-white/10 min-[400px]:col-span-2 sm:col-span-1">
-                  <div className="flex size-10 sm:size-9 items-center justify-center rounded-lg bg-purple-500/10 shrink-0">
+                <div className="flex min-h-14 items-center gap-3 border border-white/10 bg-white/5 p-3 transition-colors active:bg-white/10 sm:p-3.5 pointer-coarse:min-h-15 pointer-coarse:p-4 min-[400px]:col-span-2 sm:col-span-1">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-purple-500/10 sm:size-9">
                     <Sparkles className="size-5 sm:size-4 text-purple-400" />
                   </div>
                   <div className="min-w-0 flex-1">

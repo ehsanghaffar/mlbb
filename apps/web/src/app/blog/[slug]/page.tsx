@@ -3,7 +3,7 @@ import Image from "next/image";
 import { Button } from "@mlbb/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/avatar";
 import { Card, CardContent } from "@mlbb/ui/card";
-import { Clock, Share2, ArrowRight } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 import {
@@ -114,18 +114,12 @@ export default async function BlogPostPage({ params }: Props) {
       />
       <BreadcrumbSchema items={breadcrumbs} />
 
-      <main className="min-h-screen bg-background py-8 lg:py-12 relative overflow-hidden">
-        {/* Background Effects */}
-        <div className="pointer-events-none absolute inset-0 overflow-hidden">
-          <div className="absolute left-1/4 top-0 h-96 w-96 rounded-full bg-cyan-500/5 blur-[150px]" />
-          <div className="absolute right-1/4 bottom-0 h-96 w-96 rounded-full bg-purple-500/5 blur-[150px]" />
-        </div>
-
-        <div className="relative max-w-4xl mx-auto px-4 lg:px-8">
+      <main className="relative min-h-screen overflow-hidden bg-background py-8 lg:py-12">
+        <div className="relative mx-auto max-w-4xl px-4 lg:px-8">
           {/* Header */}
           <header className="mb-8 lg:mb-12">
             {/* Breadcrumbs */}
-            <nav className="flex items-center gap-2 text-sm text-white/50 mb-6 flex-row-reverse">
+            <nav className="mb-6 flex flex-row-reverse items-center gap-2 overflow-x-auto text-sm text-white/50">
               {breadcrumbs.map((crumb, idx) => (
                 <div key={crumb.url} className="flex items-center gap-2 flex-row-reverse">
                   {idx > 0 && <span>/</span>}
@@ -141,9 +135,9 @@ export default async function BlogPostPage({ params }: Props) {
             </nav>
 
             {/* Title & Meta */}
-            <h1 className="text-3xl lg:text-4xl font-black text-white leading-tight mb-4">{post.title}</h1>
+            <h1 className="mb-4 text-3xl font-black leading-tight text-white sm:text-4xl">{post.title}</h1>
 
-            <div className="flex flex-wrap items-center gap-4 text-sm text-white/60 mb-6">
+            <div className="mb-6 flex flex-wrap items-center gap-4 text-sm text-white/60">
               <div className="flex items-center gap-3">
                 <Avatar className="h-10 w-10">
                   <AvatarImage src={post.author.image} />
@@ -170,14 +164,14 @@ export default async function BlogPostPage({ params }: Props) {
             </div>
 
             {/* Tags */}
-            <div className="flex flex-wrap gap-2 mb-8">
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-400">
+            <div className="mb-8 flex flex-wrap gap-2">
+              <span className="inline-flex items-center border-s-2 border-cyan-bright bg-cyan-500/10 px-3 py-1.5 text-xs font-semibold text-cyan-300">
                 {post.category}
               </span>
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/70"
+                  className="inline-flex items-center border-s-2 border-white/20 bg-white/5 px-3 py-1.5 text-xs font-semibold text-white/70"
                 >
                   {tag}
                 </span>
@@ -186,7 +180,7 @@ export default async function BlogPostPage({ params }: Props) {
           </header>
 
           {/* Featured Image */}
-          <div className="mb-8 lg:mb-12 rounded-2xl overflow-hidden border border-white/10">
+          <div className="mb-8 overflow-hidden border border-white/10 lg:mb-12">
             <Image
               src={post.image}
               alt={post.title}
@@ -199,12 +193,12 @@ export default async function BlogPostPage({ params }: Props) {
 
           {/* Content */}
           <article
-            className="prose prose-invert max-w-none mb-12 [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h3]:mt-6 [&_h3]:mb-3 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-white [&_p]:text-white/70 [&_p]:leading-7 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:list-inside [&_ul]:mb-4 [&_li]:text-white/70 [&_li]:mb-2 [&_a]:text-cyan-400 [&_a]:hover:text-cyan-300 [&_code]:bg-white/10 [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_code]:text-cyan-300 [&_pre]:bg-white/5 [&_pre]:border [&_pre]:border-white/10 [&_pre]:rounded-lg [&_pre]:p-4 [&_pre]:overflow-x-auto [&_blockquote]:border-r-4 [&_blockquote]:border-cyan-500 [&_blockquote]:pr-4 [&_blockquote]:text-white/60"
+            className="prose prose-invert mb-12 max-w-none [&_h2]:mb-4 [&_h2]:mt-8 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-white [&_h3]:mb-3 [&_h3]:mt-6 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-white [&_p]:mb-4 [&_p]:leading-8 [&_p]:text-white/70 [&_ul]:mb-4 [&_ul]:list-inside [&_ul]:list-disc [&_li]:mb-2 [&_li]:text-white/70 [&_a]:text-cyan-300 [&_a]:hover:text-cyan-200 [&_code]:rounded [&_code]:bg-white/10 [&_code]:px-2 [&_code]:py-1 [&_code]:text-cyan-300 [&_pre]:overflow-x-auto [&_pre]:rounded-md [&_pre]:border [&_pre]:border-white/10 [&_pre]:bg-white/5 [&_pre]:p-4 [&_blockquote]:border-e-4 [&_blockquote]:border-cyan-bright [&_blockquote]:pe-4 [&_blockquote]:text-white/60"
             dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           />
 
           {/* Author Bio */}
-          <Card className="mb-12 border border-white/10 bg-white/5 backdrop-blur-sm">
+          <Card className="mb-12 border border-white/10 bg-deep-navy">
             <CardContent className="pt-6">
               <div className="flex gap-4">
                 <Avatar className="h-16 w-16">
@@ -231,7 +225,7 @@ export default async function BlogPostPage({ params }: Props) {
               <div className="grid md:grid-cols-3 gap-6">
                 {relatedPosts.map((relatedPost) => (
                   <Link key={relatedPost.slug} href={`/blog/${relatedPost.slug}`}>
-                    <Card className="group h-full overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition-all duration-300 hover:border-cyan-500/30 hover:shadow-lg hover:shadow-cyan-500/10 flex flex-col">
+                    <Card className="group flex h-full flex-col overflow-hidden border border-white/10 bg-deep-navy transition-colors hover:border-cyan-500/30">
                       {/* Image */}
                       <div className="h-40 overflow-hidden">
                         <Image
@@ -265,7 +259,7 @@ export default async function BlogPostPage({ params }: Props) {
           {/* Back to Blog */}
           <div className="mt-12 pt-8 border-t border-white/10">
             <Link href="/blog">
-              <Button className="bg-cyan-600 hover:bg-cyan-700 text-white rounded-lg inline-flex items-center gap-2">
+              <Button className="inline-flex items-center gap-2 rounded-md bg-cyan-primary text-[#07111b] hover:bg-cyan-bright">
                 <ArrowRight className="h-4 w-4" />
                 بازگشت به وبلاگ
               </Button>

@@ -13,7 +13,7 @@ import {
   SelectValue,
 } from "@mlbb/ui/select";
 import { cn } from "@mlbb/shared/utils";
-import { Swords, Users, Zap } from "lucide-react";
+import { Swords, Users } from "lucide-react";
 import {
   Item,
   ItemActions,
@@ -26,17 +26,14 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/avatar";
 import { Progress } from "@mlbb/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/tabs";
-import { SingleHeroCounter, SingleHeroData, SingleHeroSkill } from "@mlbb/shared/types/mlbb.io";
+import { SingleHeroCounter, SingleHeroData } from "@mlbb/shared/types/mlbb.io";
 import SkillCard from "./hero-skill-card";
 
 interface HeroMatchupsProps {
   hero: SingleHeroData;
 }
 
-type Tab = "جزئیات" | "ساختار" | "مقابله";
-
 export function HeroMatchups({ hero }: HeroMatchupsProps) {
-  const [activeTab, setActiveTab] = useState<Tab>("مقابله");
   const [counterSort, setCounterSort] = useState("score");
   const [weakSort, setWeakSort] = useState("score");
   const [synergySort, setSynergySort] = useState("score");
@@ -47,23 +44,23 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
-      <TabsList className="w-full h-12 gap-2 rounded-xl border border-white/10 bg-white/5 p-1.5 backdrop-blur-sm">
+      <TabsList className="sticky top-[4.5rem] z-20 h-12 w-full gap-1 border border-white/10 bg-deep-navy p-1 sm:static sm:gap-2">
         <TabsTrigger
           value="مقابله"
-          className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-cyan-500/10 data-[state=active]:text-cyan-400 data-[state=active]:border data-[state=active]:border-cyan-500/30 hover:bg-white/5"
+          className="rounded-md px-2 py-2.5 text-xs font-medium text-white/70 transition-colors data-[state=active]:border data-[state=active]:border-cyan-500/30 data-[state=active]:bg-cyan-500/10 data-[state=active]:text-cyan-300 hover:bg-white/5 sm:px-4 sm:text-sm"
         >
           <Swords className="me-2 size-4" />
           مقابله
         </TabsTrigger>
         <TabsTrigger
           value="جزئیات"
-          className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-purple-500/10 data-[state=active]:text-purple-400 data-[state=active]:border data-[state=active]:border-purple-500/30 hover:bg-white/5"
+          className="rounded-md px-2 py-2.5 text-xs font-medium text-white/70 transition-colors data-[state=active]:border data-[state=active]:border-purple-500/30 data-[state=active]:bg-purple-500/10 data-[state=active]:text-purple-300 hover:bg-white/5 sm:px-4 sm:text-sm"
         >
           جزئیات
         </TabsTrigger>
         <TabsTrigger
           value="ساختار"
-          className="rounded-lg px-4 py-2.5 text-sm font-medium text-white/70 transition-all data-[state=active]:bg-amber-500/10 data-[state=active]:text-amber-400 data-[state=active]:border data-[state=active]:border-amber-500/30 hover:bg-white/5"
+          className="rounded-md px-2 py-2.5 text-xs font-medium text-white/70 transition-colors data-[state=active]:border data-[state=active]:border-draft-amber/30 data-[state=active]:bg-draft-amber/10 data-[state=active]:text-draft-amber hover:bg-white/5 sm:px-4 sm:text-sm"
         >
           ساختار
         </TabsTrigger>
@@ -152,7 +149,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
         `}</style>
       </TabsContent>
       <TabsContent value="ساختار" className="mt-6">
-        <Card className="rounded-2xl border border-white/10 bg-white/5 p-8 backdrop-blur-sm">
+        <Card className="border border-white/10 bg-deep-navy p-8">
           <div className="flex flex-col items-center justify-center py-8">
             <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10">
               <span className="text-3xl">🛡️</span>
