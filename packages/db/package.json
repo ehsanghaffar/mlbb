@@ -4,9 +4,7 @@
   "private": true,
   "exports": {
     "./client": "./src/client.ts",
-    "./actions/mlbb-io": "./src/actions/mlbb-io.actions.ts",
     "./actions/own-api": "./src/actions/own-api.actions.ts",
-    "./actions/parse-bot": "./src/actions/parse-bot.actions.ts",
     "./generated/client": "./src/generated/client/index.js"
   },
   "scripts": {

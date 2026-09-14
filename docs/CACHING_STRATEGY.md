@@ -311,7 +311,7 @@ vercel logs --tail
 
 ```javascript
 // In a Node.js script or Next.js API route
-import { clearRedisCache } from "@/lib/actions/mlbb-io.actions";
+import { clearRedisCache } from "@/lib/actions/own-api.actions";
 
 await clearRedisCache("mlbb:hero-tiers");
 ```
@@ -473,7 +473,7 @@ rate(refresh_successes_total[1h]) / rate(refresh_attempts_total[1h])
 
 ## Additional Resources
 
-- **Source Code**: [src/lib/actions/mlbb-io.actions.ts](../src/lib/actions/mlbb-io.actions.ts)
+- **Source Code**: [src/lib/actions/own-api.actions.ts](../src/lib/actions/own-api.actions.ts)
 - **Scheduler**: [src/lib/scheduler.ts](../src/lib/scheduler.ts)
 - **Configuration**: [src/lib/config.ts](../src/lib/config.ts)
 - **Logging Utilities**: [src/lib/utils.ts](../src/lib/utils.ts)

@@ -11,18 +11,14 @@
     "@mlbb/web#build": {
       "env": [
         "NEXT_PUBLIC_APP_URL",
-        "NEXT_PUBLIC_MLBB_IO_API",
         "AUTH_SECRET",
         "AUTH_GOOGLE_ID",
         "AUTH_GOOGLE_SECRET",
-        "MLBB_X_CLIENT_SECRET",
         "RAPID_API_KEY",
         "REDIS_URL",
         "MLBB_DATABASE_POSTGRES_URL",
         "MLBB_DATABASE_PRISMA_DATABASE_URL",
         "DATABASE_URL",
-        "PARSE_MLBB_API_BASE_URL",
-        "PARSE_API_KEY",
         "CACHE_ENABLED",
         "CACHE_REFRESH_INTERVAL",
         "CACHE_REFRESH_CRON",
