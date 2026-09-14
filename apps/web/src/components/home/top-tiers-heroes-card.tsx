@@ -57,12 +57,12 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
 
       <CardContent className="relative z-10 pb-4">
         {/* Hero Grid */}
-        <div className="grid grid-cols-3 gap-3 sm:grid-cols-6">
+        <div className="flex gap-3 overflow-x-auto pb-2 sm:grid sm:grid-cols-6 sm:overflow-visible sm:pb-0">
           {topHeroes.map((hero, i) => (
             <Link
               key={hero.id ?? i}
               href={`/heroes/${hero.hero_name}`}
-              className="group/hero flex flex-col items-center gap-2 rounded-xl border border-white/5 bg-white/5 p-3 transition-all duration-300 hover:border-cyan-500/30 hover:bg-white/10"
+              className="group/hero flex min-w-24 shrink-0 flex-col items-center gap-2 rounded-xl border border-white/5 bg-white/5 p-3 transition-all duration-300 hover:border-cyan-500/30 hover:bg-white/10 sm:min-w-0"
             >
               <div className="relative">
                 <Avatar className="h-14 w-14 rounded-full border-2 border-cyan-500/30 ring-2 ring-cyan-500/10 transition-all duration-300 group-hover/hero:border-cyan-400 group-hover/hero:ring-cyan-500/30 md:h-16 md:w-16">

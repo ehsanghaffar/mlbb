@@ -1,68 +1,73 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
+import { ArrowLeft, Crosshair, Radio, Zap } from "lucide-react";
 import { Button } from "@mlbb/ui/button";
-import { Sparkles, Zap, Target, TrendingUp } from "lucide-react";
 
 export function HeroSection() {
   return (
-    <section className="relative w-full overflow-hidden">
-      {/* Animated background gradients */}
-      <div className="absolute inset-0 -z-10">
-        <div className="absolute top-0 start-1/4 h-72 w-72 animate-pulse rounded-full bg-cyan-500/20 blur-3xl" />
-        <div className="absolute top-10 end-1/4 h-64 w-64 animate-pulse rounded-full bg-purple-500/15 blur-3xl delay-1000" />
-        <div className="absolute bottom-0 start-1/3 h-56 w-56 animate-pulse rounded-full bg-blue-500/10 blur-3xl delay-500" />
-      </div>
+    <section className="relative grid w-full gap-8 overflow-hidden lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:gap-12">
+      <div className="pointer-events-none absolute -inset-x-24 -top-28 h-72 bg-[radial-gradient(circle_at_50%_0%,rgba(62,230,216,0.15),transparent_65%)]" />
 
-      {/* Main hero content */}
-      <div className="relative mx-auto max-w-4xl text-center">
-        {/* Badge */}
-        <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-500/10 px-4 py-2 backdrop-blur-sm">
-          <Sparkles className="h-4 w-4 text-cyan-400" />
-          <span className="text-xs font-medium text-cyan-300">آپدیت فصل ۴۱ - متا جدید</span>
+      <div className="relative z-10 max-w-2xl text-right">
+        <div className="mb-5 inline-flex items-center gap-2 border border-[#65e6d8]/30 bg-[#65e6d8]/8 px-3 py-1.5 text-xs font-semibold text-[#8af2e7]">
+          <Radio className="h-3.5 w-3.5" />
+          <span>فصل ۴۱ · گزارش متای زنده</span>
         </div>
-
-        {/* Main heading */}
-        <h1 className="mb-6 font-black text-3xl md:text-4xl lg:text-5xl leading-tight">
-          <span className="bg-linear-to-b from-white via-white to-white/60 bg-clip-text text-transparent">
-            مرجع تخصصی
-          </span>
-          {" "}
-          <span className="bg-linear-to-r from-cyan-300 via-cyan-400 to-blue-400 bg-clip-text text-transparent glow-text-cyan">
-            موبایل لجندز
-          </span>
+        <h1 className="max-w-xl text-4xl font-black leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-6xl">
+          قبل از شروع بازی،
+          <br />
+          انتخابت را قطعی کن.
         </h1>
-
-        {/* Subtitle */}
-        <p className="mx-auto mb-8 max-w-2xl text-sm md:text-lg text-muted-foreground/90 leading-relaxed">
-          بهترین هیروها را برای تیمت انتخاب کن، بیلدهای حرفه‌ای بساز و با استراتژی‌های برنده رنک بزن!
+        <p className="mt-5 max-w-lg text-sm leading-7 text-slate-300 sm:text-base">
+          رده‌بندی هیروها، نرخ برد و انتخاب‌های مطمئن را یک‌جا ببین؛ برای هر رنک، تصمیمی که روی نقشه جواب می‌دهد.
         </p>
 
-        {/* CTA Buttons */}
-        <div className=" flex flex-col sm:flex-row items-center justify-center gap-4">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-start">
           <Button
             size="lg"
-            className="group relative h-12 min-w-44 overflow-hidden rounded-xl bg-linear-to-r from-cyan-500 to-cyan-600 px-8 font-bold text-white shadow-lg shadow-cyan-500/25 transition-all hover:shadow-xl hover:shadow-cyan-500/30"
+            className="h-12 w-full rounded-none bg-[#65e6d8] px-6 font-bold text-[#07131b] shadow-[0_10px_30px_rgba(101,230,216,0.18)] hover:bg-[#8af2e7] sm:w-auto"
             asChild
           >
-            <Link href="/hero-tier" className="flex items-center gap-2">
-              <Zap className="h-5 w-5 transition-transform group-hover:scale-110" />
-              <span>لیست رده‌بندی هیروها</span>
+            <Link href="/hero-tier" className="flex items-center justify-center gap-2">
+              <Zap className="h-4 w-4" />
+              <span>دیدن متای این فصل</span>
+              <ArrowLeft className="h-4 w-4" />
             </Link>
           </Button>
           <Button
             size="lg"
             variant="outline"
-            className="h-12 min-w-44 rounded-xl border-white/20 bg-white/5 px-8 font-semibold backdrop-blur-sm transition-all hover:border-white/30 hover:bg-white/10"
+            className="h-12 w-full rounded-none border-white/15 bg-white/5 px-6 font-semibold text-white hover:bg-white/10 sm:w-auto"
             asChild
           >
-            <Link href="/blog" className="flex items-center gap-2">
-              <Target className="h-5 w-5" />
-              <span>راهنما و استراتژی</span>
+            <Link href="/blog" className="flex items-center justify-center gap-2">
+              <Crosshair className="h-4 w-4 text-[#ffc857]" />
+              <span>راهنمای بازی</span>
             </Link>
           </Button>
         </div>
+      </div>
 
+      <div className="relative min-h-72 overflow-hidden border border-white/10 bg-[#0d1425] shadow-2xl shadow-black/30 sm:min-h-96">
+        <Image
+          src="/mlbb-hero-absidia.webp"
+          alt="نمایی از قهرمانان Mobile Legends"
+          fill
+          priority
+          className="object-cover object-center opacity-75"
+          sizes="(max-width: 1024px) 100vw, 45vw"
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-[#07101b] via-[#07101b]/25 to-transparent" />
+        <div className="absolute inset-0 bg-linear-to-l from-[#07101b]/80 via-transparent to-transparent" />
+        <div className="absolute bottom-4 start-4 end-4 flex items-end justify-between border-t border-white/15 pt-3 text-xs">
+          <div>
+            <p className="text-[#8af2e7]">آخرین سیگنال</p>
+            <p className="mt-1 text-white">Absidia · کنترل تیم‌فایت</p>
+          </div>
+          <span className="border border-[#ffc857]/40 bg-[#ffc857]/10 px-2 py-1 text-[#ffc857]">S+</span>
+        </div>
       </div>
     </section>
   );

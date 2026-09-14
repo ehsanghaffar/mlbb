@@ -27,14 +27,14 @@ export default async function Home() {
   return (
     <main className="flex-1">
       {/* Hero Section with full-width background */}
-      <div className="relative overflow-hidden border-b border-white/5 bg-linear-to-b from-slate-900 via-slate-900/95 to-background pb-16 pt-8">
-        <div className="mx-auto max-w-350 px-4 lg:px-8">
+      <div className="relative overflow-hidden border-b border-white/8 bg-[#08111f] pb-12 pt-8 sm:pb-16 sm:pt-12">
+        <div className="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
           <HeroSection />
         </div>
       </div>
 
       {/* Main content */}
-      <div className="mx-auto max-w-350 space-y-12 px-4 py-12 lg:px-8">
+      <div className="mx-auto max-w-350 space-y-10 px-4 py-8 pb-28 sm:space-y-12 sm:px-6 sm:py-12 lg:px-8">
         {errorMessage && (
           <div className="rounded-3xl border border-amber-400/20 bg-amber-500/10 px-6 py-4 text-sm text-amber-100">
             <p className="font-semibold">داده‌ها در دسترس نیستند.</p>
