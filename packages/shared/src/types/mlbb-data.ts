@@ -148,6 +148,30 @@ export interface SingleHeroData {
   weakAgainst: SingleHeroCounter[];
   synergies: SingleHeroCounter[];
   skills: SingleHeroSkill[];
+  extraSkills: ExtraSkill[];
+  ranks: HeroRank[];
+  discussionPosts: DiscussionPost[];
+  relatedHeroes: RelatedHero[];
+  guides: HeroGuide[];
+  primary_role?: string | null;
+  ban_rate?: number | null;
+  contested?: boolean | null;
+  lore?: string | null;
+  region?: string | null;
+  releaseDate?: string | null;
+  priceGold?: number | null;
+  priceDiamond?: number | null;
+  damageType?: string | null;
+  basicAttackType?: string | null;
+  skillResource?: string | null;
+  baseStats?: unknown;
+  ratings?: unknown;
+  statsLevel15?: unknown;
+  statsGrowth?: unknown;
+  tierScore?: number | null;
+  tierBanRate?: number | null;
+  insight?: unknown;
+  statisticsUpdatedAt?: Date | null;
 }
 
 export interface SingleHeroCounter {
@@ -175,7 +199,69 @@ export interface SingleHeroSkill {
   skill_description: string;
   skill_image_path: string;
   skill_scaling: SkillScaling | null;
-  skill_effects: null;
+  skill_effects: unknown;
+  image_url?: string | null;
+  cooldown?: string | null;
+  cost?: string | null;
+  fandom_type?: string | null;
+  fandom_name?: string | null;
+}
+
+export interface ExtraSkill {
+  skill_key: string;
+  source_skill_key: string;
+  skill_name: string;
+  skill_type: string;
+  skill_description: string;
+  cooldown: string | null;
+  cost: string | null;
+  skill_scaling: unknown;
+  skill_effects: unknown;
+}
+
+export interface HeroRank {
+  id: number;
+  name: string;
+}
+
+export interface DiscussionPost {
+  id: number;
+  title: string;
+  slug: string;
+  views_count: number;
+  created_at: Date;
+  author: string;
+}
+
+export interface RelatedHero {
+  id: number;
+  hero_name: string;
+  img_src: string;
+  role: string;
+  primary_role: string;
+  tier: string;
+  score: number;
+}
+
+export interface HeroGuide {
+  id: number;
+  title: string;
+  slug: string;
+  description: string | null;
+  gameplayStrategy: string;
+  upvotes: number;
+  downvotes: number;
+  createdAt: Date;
+  updatedAt: Date;
+  author: unknown;
+  builds: HeroGuideBuild[];
+}
+
+export interface HeroGuideBuild {
+  id: number;
+  title: string;
+  battleSpell: string | null;
+  emblem: unknown;
 }
 
 export interface SkillScaling {
