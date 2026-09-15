@@ -61,10 +61,10 @@ export function HeroSection() {
         />
         <div className="absolute inset-0 bg-linear-to-t from-[#07101b] via-[#07101b]/25 to-transparent" />
         <div className="absolute inset-0 bg-linear-to-l from-[#07101b]/80 via-transparent to-transparent" />
-        <div className="absolute bottom-4 start-4 end-4 flex items-end justify-between border-t border-white/15 pt-3 text-xs">
+        <div className="absolute bottom-4 inset-s-4 inset-e-4 flex items-end justify-between border-t border-white/15 pt-3 text-xs">
           <div>
             <p className="text-[#8af2e7]">آخرین سیگنال</p>
-            <p className="mt-1 text-white">Absidia · کنترل تیم‌فایت</p>
+            <p className="mt-1 text-white">Obsidia · کنترل تیم‌فایت</p>
           </div>
           <span className="border border-[#ffc857]/40 bg-[#ffc857]/10 px-2 py-1 text-[#ffc857]">S+</span>
         </div>

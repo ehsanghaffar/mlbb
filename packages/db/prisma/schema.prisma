@@ -2,8 +2,8 @@
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
 generator client {
-  provider = "prisma-client"
-  output   = "../generated/client"
+  provider            = "prisma-client"
+  output              = "../generated/client"
   importFileExtension = "ts"
 }
 
@@ -12,21 +12,46 @@ datasource db {
 }
 
 model Hero {
-  id            Int     @id
+  id            Int      @id
   hero_name     String
   channel_id    Int
   img_src       String
+  primary_role  String?
   tier          String
   previous_tier String?
   score         Float
+  ban_rate      Float?
+  contested     Boolean?
 
   role       Json
   lane       Json
   speciality Json
 
-  statistics Statistic[]
-  relations  Relation[]  @relation("HeroRelations")
-  skills     Skill[]
+  lore                  String?
+  region                String?
+  release_date          String?
+  price_gold            Int?
+  price_diamond         Int?
+  damage_type           String?
+  basic_attack_type     String?
+  skill_resource        String?
+  base_stats            Json?
+  ratings               Json?
+  stats_level_15        Json?
+  stats_growth          Json?
+  tier_score            Float?
+  tier_ban_rate         Float?
+  insight               Json?
+  statistics_updated_at DateTime?
+
+  statistics       Statistic[]
+  relations        Relation[]       @relation("HeroRelations")
+  skills           Skill[]
+  extra_skills     ExtraSkill[]
+  ranks            Rank[]
+  discussion_posts DiscussionPost[]
+  related_heroes   RelatedHero[]    @relation("HeroRelatedHeroes")
+  guides           Guide[]
 }
 
 model Statistic {
@@ -42,6 +67,8 @@ model Statistic {
   created_at     DateTime
 
   hero Hero @relation(fields: [hero_id], references: [id])
+
+  @@unique([hero_id, timeframe_id, rank_id, created_at])
 }
 
 model Relation {
@@ -58,6 +85,8 @@ model Relation {
   speciality      Json
 
   hero Hero @relation("HeroRelations", fields: [hero_id], references: [id])
+
+  @@unique([hero_id, related_hero_id, type])
 }
 
 enum RelationType {
@@ -76,30 +105,127 @@ model Skill {
   skill_image_path  String
   skill_scaling     Json?
   skill_effects     Json?
+  image_url         String?
+  cooldown          String?
+  cost              String?
+  fandom_type       String?
+  fandom_name       String?
 
   hero Hero @relation(fields: [hero_id], references: [id])
+
+  @@unique([hero_id, skill_key])
+}
+
+model ExtraSkill {
+  id                Int     @id @default(autoincrement())
+  hero_id           Int
+  skill_key         String
+  source_skill_key  String
+  skill_name        String
+  skill_type        String
+  skill_description String
+  cooldown          String?
+  cost              String?
+  skill_scaling     Json?
+  skill_effects     Json?
+
+  hero Hero @relation(fields: [hero_id], references: [id])
+
+  @@unique([hero_id, skill_key, skill_name])
+}
+
+model Rank {
+  id      Int
+  hero_id Int
+  name    String
+
+  hero Hero @relation(fields: [hero_id], references: [id])
+
+  @@id([hero_id, id])
+}
+
+model DiscussionPost {
+  id          Int
+  hero_id     Int
+  title       String
+  slug        String
+  views_count Int
+  created_at  DateTime
+  author      String
+
+  hero Hero @relation(fields: [hero_id], references: [id])
+
+  @@id([hero_id, id])
+}
+
+model RelatedHero {
+  id              Int    @id @default(autoincrement())
+  hero_id         Int
+  related_hero_id Int
+  hero_name       String
+  img_src         String
+  role            String
+  primary_role    String
+  tier            String
+  score           Float
+
+  hero Hero @relation("HeroRelatedHeroes", fields: [hero_id], references: [id])
+
+  @@unique([hero_id, related_hero_id])
+}
+
+model Guide {
+  id                Int
+  hero_id           Int
+  title             String
+  slug              String
+  description       String?
+  gameplay_strategy String
+  upvotes           Int
+  downvotes         Int
+  created_at        DateTime
+  updated_at        DateTime
+  author            Json
+
+  hero   Hero         @relation(fields: [hero_id], references: [id])
+  builds GuideBuild[]
+
+  @@id([hero_id, id])
+}
+
+model GuideBuild {
+  id            Int
+  guide_hero_id Int
+  guide_id      Int
+  title         String
+  battle_spell  String?
+  emblem        Json
+
+  guide Guide @relation(fields: [guide_hero_id, guide_id], references: [hero_id, id])
+
+  @@id([guide_hero_id, guide_id, id])
 }
 
 // Store items from MLBB API initial data so we have a local baseline
 model Item {
-  id             Int    @id
-  name           String
-  display_name   String
-  category       String
-  stats          Json?
-  passive_name   String?
-  passive_type   String?
-  passive_desc   String?
-  price_total    Int?
-  price_sell     Int?
-  sellable       Int?
-  tags           Json?
-  image_path     String?
+  id           Int     @id
+  name         String
+  display_name String
+  category     String
+  stats        Json?
+  passive_name String?
+  passive_type String?
+  passive_desc String?
+  price_total  Int?
+  price_sell   Int?
+  sellable     Int?
+  tags         Json?
+  image_path   String?
 }
 
 // Emblems and their ability/emblem lists
 model Emblem {
-  id         Int    @id
+  id         Int     @id
   name       String
   img_src    String?
   attributes Json?
