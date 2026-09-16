@@ -29,7 +29,10 @@ export default async function Home() {
       {/* Hero Section with full-width background */}
       <div className="relative overflow-hidden border-b border-white/8 bg-[#08111f] pb-12 pt-8 sm:pb-16 sm:pt-12">
         <div className="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
-          <HeroSection />
+          <HeroSection
+            recommendedHero={safeData.topTierHeroes[0]}
+            recommendedHeroRate={safeData.topHeroesByWinRate[0]}
+          />
         </div>
       </div>
 
