@@ -78,6 +78,7 @@ export interface HeroTier {
   lane: Lane[];
   speciality: Speciality[];
   tier: HeroTierTier;
+  previous_tier?: string | null;
   score: number;
 }
 
@@ -289,4 +290,37 @@ export enum TimeframeName {
   Past30Days = "Past 30 days",
   Past3Days = "Past 3 days",
   Past7Days = "Past 7 days",
+}
+
+// Release/patch metadata
+export interface PatchRelease {
+  id: string;
+  label: string;
+  version?: string | null;
+  source: string;
+  source_url?: string | null;
+  published_at?: Date | null;
+  captured_at: Date;
+  notes?: string | null;
+  created_at: Date;
+  updated_at: Date;
+  patch_changes?: PatchChange[];
+}
+
+export interface PatchChange {
+  id: string;
+  patch_release_id: string;
+  subject_type: "hero" | "item" | "system" | "ui";
+  subject_identifier: string;
+  change_type: "buff" | "nerf" | "rework" | "new" | "removed" | "adjusted";
+  summary: string;
+  excerpt?: string | null;
+  created_at: Date;
+}
+
+export interface MetaSnapshot {
+  patch_release: PatchRelease;
+  captured_at: Date;
+  rank_scope?: string;
+  timeframe_scope?: string;
 }

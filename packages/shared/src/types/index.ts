@@ -81,3 +81,32 @@ export interface HeroDetail extends PartialHero {
   synergies: Synergy[]
   skills: Skill[]
 }
+
+// Release/patch metadata
+export interface PatchRelease {
+  id: string
+  label: string
+  version?: string | null
+  source: string
+  source_url?: string | null
+  published_at?: string | null
+  captured_at: string
+  notes?: string | null
+}
+
+export interface PatchChange {
+  id: string
+  patch_release_id: string
+  subject_type: "hero" | "item" | "system" | "ui"
+  subject_identifier: string
+  change_type: "buff" | "nerf" | "rework" | "new" | "removed" | "adjusted"
+  summary: string
+  excerpt?: string | null
+}
+
+export interface MetaSnapshot {
+  patch_release: PatchRelease
+  captured_at: string
+  rank_scope?: string
+  timeframe_scope?: string
+}

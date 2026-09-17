@@ -43,6 +43,7 @@ function toHeroTier(hero: {
   lane: unknown;
   speciality: unknown;
   tier: string;
+  previous_tier?: string | null;
   score: number;
 }): HeroTier {
   return {
@@ -53,6 +54,7 @@ function toHeroTier(hero: {
     lane: parseLaneArray(hero.lane),
     speciality: parseJsonArray(hero.speciality) as HeroTier["speciality"],
     tier: hero.tier as HeroTier["tier"],
+    previous_tier: hero.previous_tier ?? null,
     score: hero.score,
   };
 }
@@ -116,6 +118,7 @@ export async function fetchOwnHeroTierData(): Promise<HeroTiersResponse> {
       lane: true,
       speciality: true,
       tier: true,
+      previous_tier: true,
       score: true,
     },
   });
@@ -319,4 +322,60 @@ export async function fetchOwnHeroesBatch(heroes: string[]): Promise<{
       count: results.filter(Boolean).length,
     },
   };
+}
+
+// Patch release and metadata functions
+export async function fetchLatestPatchRelease() {
+  const release = await prisma.patchRelease.findFirst({
+    orderBy: { captured_at: "desc" },
+    include: { patch_changes: true },
+  });
+
+  if (!release) return null;
+
+  return {
+    id: release.id,
+    label: release.label,
+    version: release.version,
+    source: release.source,
+    source_url: release.source_url,
+    published_at: release.published_at,
+    captured_at: release.captured_at,
+    notes: release.notes,
+    patch_changes: release.patch_changes,
+  };
+}
+
+export async function fetchPatchReleaseByLabel(label: string) {
+  const release = await prisma.patchRelease.findUnique({
+    where: { label },
+    include: { patch_changes: true },
+  });
+
+  if (!release) return null;
+
+  return {
+    id: release.id,
+    label: release.label,
+    version: release.version,
+    source: release.source,
+    source_url: release.source_url,
+    published_at: release.published_at,
+    captured_at: release.captured_at,
+    notes: release.notes,
+    patch_changes: release.patch_changes,
+  };
+}
+
+export async function fetchPatchChangesByHero(heroName: string) {
+  const changes = await prisma.patchChange.findMany({
+    where: {
+      subject_type: "hero",
+      subject_identifier: heroName,
+    },
+    include: { patch_release: true },
+    orderBy: { created_at: "desc" },
+  });
+
+  return changes;
 }

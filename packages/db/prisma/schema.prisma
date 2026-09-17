@@ -230,3 +230,34 @@ model Emblem {
   img_src    String?
   attributes Json?
 }
+
+// Release/patch metadata and provenance
+model PatchRelease {
+  id           String       @id @default(cuid())
+  label        String       @unique
+  version      String?
+  source       String
+  source_url   String?
+  published_at DateTime?
+  captured_at  DateTime     @default(now())
+  notes        String?
+  created_at   DateTime     @default(now())
+  updated_at   DateTime     @updatedAt
+
+  patch_changes PatchChange[]
+}
+
+model PatchChange {
+  id                String       @id @default(cuid())
+  patch_release_id  String
+  subject_type      String
+  subject_identifier String
+  change_type       String
+  summary           String
+  excerpt           String?
+  created_at        DateTime     @default(now())
+
+  patch_release PatchRelease @relation(fields: [patch_release_id], references: [id])
+
+  @@unique([patch_release_id, subject_identifier])
+}

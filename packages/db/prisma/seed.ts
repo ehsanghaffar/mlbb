@@ -498,6 +498,7 @@ async function main() {
     await seedStatistics();
     await seedItems();
     await seedEmblems();
+    await seedSession42PatchMetadata();
     console.log("Seeding complete.");
   } catch (err) {
     console.error("Seed failed:", err);
@@ -505,6 +506,163 @@ async function main() {
   } finally {
     await prisma.$disconnect();
   }
+}
+
+async function seedSession42PatchMetadata() {
+  console.log("Seeding Session 42 patch metadata...");
+
+  // Upsert the Session 42 PatchRelease
+  const release = await prisma.patchRelease.upsert({
+    where: { label: "Session 42" },
+    update: {
+      source: "mobilelegends.com",
+      source_url: "https://www.mobilelegends.com/news/articleldetail?newsid=3503357",
+      captured_at: new Date(),
+    },
+    create: {
+      label: "Session 42",
+      source: "mobilelegends.com",
+      source_url: "https://www.mobilelegends.com/news/articleldetail?newsid=3503357",
+      captured_at: new Date(),
+      notes: "Session 42 release with art overhaul and hero balance adjustments for 10th anniversary celebration.",
+    },
+  });
+
+  // Patch changes from the official announcement
+  const patchChanges = [
+    {
+      subject_type: "hero",
+      subject_identifier: "Masha",
+      change_type: "rework",
+      summary: "Multi-HP bar mechanic with Feral state and wound-breaking mechanics",
+      excerpt: "Masha has 3 HP bars and dies only when the last one is depleted. Masha gains Feral when dealing damage to heroes or creeps.",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Bruno",
+      change_type: "rework",
+      summary: "Kit and control optimizations for improved agility and striker capabilities",
+      excerpt: "Energy Ball now prioritizes enemy heroes when bouncing between enemy units.",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Aulus",
+      change_type: "buff",
+      summary: "Early-game combat capability and income improvements",
+      excerpt: "Jungler buff to help with early-game performance.",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Argus",
+      change_type: "buff",
+      summary: "Underperforming Jungler improvement",
+      excerpt: "Jungler buff",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Aldous",
+      change_type: "buff",
+      summary: "Exp Lane early-game combat capability and farming with 20% Movement Speed bonus toward heroes",
+      excerpt: "Gains 20% Movement Speed when moving toward enemy heroes while the skill is active. Gains 5 stacks of Soul Steal if the attack hits an enemy hero.",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Lukas",
+      change_type: "buff",
+      summary: "Jungler buff",
+      excerpt: "Jungler buff",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Odette",
+      change_type: "adjusted",
+      summary: "Minor adjustments",
+      excerpt: "Minor balance adjustments",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Sun",
+      change_type: "adjusted",
+      summary: "Adjustments to Doppelganger cooldown and attributes",
+      excerpt: "Adjusted some values of Sun's Passive to keep its overall effectiveness unchanged.",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Marcel",
+      change_type: "adjusted",
+      summary: "Improved skill synergy and skill interrupt capabilities, reduced early-game damage",
+      excerpt: "Marcel can now interrupt skills that require selecting a target location before dealing damage (e.g., Eudora's Ultimate and Vexana's Skill 2).",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Kalea",
+      change_type: "buff",
+      summary: "Comprehensive buff for Fighter-Support damage and survivability",
+      excerpt: "Increased the hero's early-to-mid-game damage against high-HP units, the speed of killing the EXP Crab in the early game, and sustainability in team fights.",
+    },
+    {
+      subject_type: "hero",
+      subject_identifier: "Hanabi",
+      change_type: "adjusted",
+      summary: "Bounce damage falloff to limit sustained single-target output",
+      excerpt: "Added a bounce damage falloff: when a Basic Attack or skill bounces repeatedly hits the same target, subsequent bounces deal less damage.",
+    },
+    {
+      subject_type: "system",
+      subject_identifier: "Vision Wisps",
+      change_type: "new",
+      summary: "Pickable Vision Wisps available across the map to reveal hidden enemy heroes",
+      excerpt: "Pickable Vision Wisps are available across the map. Upon picking one up, the wisp circles around the hero for several seconds.",
+    },
+    {
+      subject_type: "system",
+      subject_identifier: "Turtle Mechanic",
+      change_type: "adjusted",
+      summary: "Turtle no longer grants shield; spawns allied Turtle on enemy's strongest lane",
+      excerpt: "Defeating the Turtle no longer grants a shield. Instead, an allied Turtle will spawn on the enemy's strongest lane to help push it.",
+    },
+    {
+      subject_type: "system",
+      subject_identifier: "Enhanced Basic Attacks",
+      change_type: "adjusted",
+      summary: "Enhanced Basic Attacks triggered by skills can now hit turrets and apply HP Regen effects",
+      excerpt: "All heroes' Enhanced Basic Attacks triggered by their own skills can now hit Turrets and apply their HP Regen effects.",
+    },
+    {
+      subject_type: "system",
+      subject_identifier: "Basic Attack Targeting",
+      change_type: "adjusted",
+      summary: "Improved targeting mechanics to reduce target-switching and prioritize hero pursuit",
+      excerpt: "After a Basic Attack hits a hero, tapping the Basic Attack button repeatedly within a short time will now prioritize pursuing and re-attacking that same target.",
+    },
+  ];
+
+  // Upsert patch changes
+  for (const change of patchChanges) {
+    await prisma.patchChange.upsert({
+      where: {
+        patch_release_id_subject_identifier: {
+          patch_release_id: release.id,
+          subject_identifier: change.subject_identifier,
+        },
+      },
+      update: {
+        change_type: change.change_type,
+        summary: change.summary,
+        excerpt: change.excerpt,
+      },
+      create: {
+        patch_release_id: release.id,
+        subject_type: change.subject_type,
+        subject_identifier: change.subject_identifier,
+        change_type: change.change_type,
+        summary: change.summary,
+        excerpt: change.excerpt,
+      },
+    });
+  }
+
+  console.log(`Seeded Session 42 release and ${patchChanges.length} patch changes.`);
 }
 
 if (require.main === module) {
