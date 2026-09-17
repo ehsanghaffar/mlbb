@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Trophy, Users, Star, User } from "lucide-react";
+import { Home, Trophy, Users, Star, User, Shield } from "lucide-react";
 import { cn } from "@mlbb/shared/utils";
 
 const navItems = [
@@ -23,6 +23,12 @@ const navItems = [
     href: "/heroes",
     icon: Users,
     color: "blue",
+  },
+  {
+    name: "امبلم‌ها",
+    href: "/emblem",
+    icon: Shield,
+    color: "amber",
   },
   {
     name: "علاقه‌مندی‌ها",

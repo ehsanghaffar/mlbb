@@ -265,6 +265,18 @@ export interface HeroGuideBuild {
   emblem: unknown;
 }
 
+export interface EmblemAttribute {
+  label: string;
+  value: string;
+}
+
+export interface Emblem {
+  id: number;
+  name: string;
+  imgSrc: string | null;
+  attributes: EmblemAttribute[];
+}
+
 export interface SkillScaling {
   levels: number[];
   cooldown: string;

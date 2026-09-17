@@ -16,6 +16,7 @@ import {
   HeroRank,
   RelatedHero,
   DiscussionPost,
+  Emblem,
 } from "@mlbb/shared/types/mlbb-data";
 
 function parseJsonArray(value: unknown): string[] {
@@ -33,6 +34,37 @@ function parseJsonArray(value: unknown): string[] {
 
 function parseLaneArray(value: unknown): Lane[] {
   return parseJsonArray(value).map((lane) => lane as Lane);
+}
+
+function formatAttributeLabel(value: string): string {
+  return value
+    .replace(/[_-]+/g, " ")
+    .replace(/([a-z])([A-Z])/g, "$1 $2")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function normalizeEmblemAttributes(value: unknown): Emblem["attributes"] {
+  if (!value || typeof value !== "object") return [];
+
+  const attributes: Emblem["attributes"] = [];
+  const append = (label: string, item: unknown) => {
+    if (item === null || item === undefined) return;
+    if (typeof item === "string" || typeof item === "number" || typeof item === "boolean") {
+      attributes.push({ label: formatAttributeLabel(label), value: String(item) });
+      return;
+    }
+    if (Array.isArray(item)) {
+      item.forEach((entry, index) => append(`${label} ${index + 1}`, entry));
+      return;
+    }
+    if (typeof item === "object") {
+      Object.entries(item).forEach(([key, entry]) => append(label ? `${label}: ${key}` : key, entry));
+    }
+  };
+
+  Object.entries(value).forEach(([key, item]) => append(key, item));
+  return attributes.slice(0, 12);
 }
 
 function toHeroTier(hero: {
@@ -321,6 +353,33 @@ export async function fetchOwnHeroesBatch(heroes: string[]): Promise<{
       heroes: results.filter(Boolean),
       count: results.filter(Boolean).length,
     },
+  };
+}
+
+export async function fetchOwnEmblems(): Promise<{
+  success: boolean;
+  message: string;
+  data: Emblem[];
+}> {
+  const emblems = await prisma.emblem.findMany({
+    orderBy: [{ name: "asc" }, { id: "asc" }],
+    select: {
+      id: true,
+      name: true,
+      img_src: true,
+      attributes: true,
+    },
+  });
+
+  return {
+    success: true,
+    message: "Fetched from own API",
+    data: emblems.map((emblem) => ({
+      id: emblem.id,
+      name: emblem.name || `Emblem ${emblem.id}`,
+      imgSrc: emblem.img_src || null,
+      attributes: normalizeEmblemAttributes(emblem.attributes),
+    })),
   };
 }
 

@@ -1,4 +1,4 @@
-import { Crown, Home, Newspaper, Swords, BarChart3, BookOpen, Sparkles, Users } from "lucide-react";
+import { Crown, Home, Newspaper, Swords, BarChart3, BookOpen, Sparkles, Users, Shield } from "lucide-react";
 
 import {
   Sidebar,
@@ -38,6 +38,13 @@ const mainItems = [
     icon: Users,
     color: "text-cyan-300",
     bgColor: "bg-cyan-500/10",
+  },
+  {
+    title: "امبلم‌ها",
+    url: "/emblem",
+    icon: Shield,
+    color: "text-amber-300",
+    bgColor: "bg-amber-500/10",
   },
   {
     title: "وبلاگ",
