@@ -29,18 +29,22 @@ const tierColors: Record<string, {
 export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCardProps) {
   const tierColor = tierColors[hero.tier] || tierColors.C;
 
-  // Determine if hero moved up or down (this would come from your data)
-  const hasMoved = false; // Placeholder - implement based on your data
-  const movedUp = false;
+  const tierRank: Record<string, number> = { SS: 5, S: 4, A: 3, B: 2, C: 1, D: 0 };
+  const previousTier = hero.previous_tier ?? hero.tier;
+  const currentTierRank = tierRank[hero.tier] ?? 0;
+  const previousTierRank = tierRank[previousTier] ?? 0;
+  const movedUp = previousTier && previousTier !== hero.tier && currentTierRank > previousTierRank;
+  // const movedDown = previousTier && previousTier !== hero.tier && currentTierRank < previousTierRank;
+  const hasMoved = Boolean(previousTier && previousTier !== hero.tier);
 
   if (variant === "detailed") {
     return (
       <Link
         href={`/heroes/${hero.hero_name}`}
         className={cn(
-          "group relative flex flex-col overflow-hidden border border-white/10 bg-[#122638]",
+          "group relative flex flex-col overflow-hidden border border-white/10 bg-glass-dark",
           "transition-colors duration-200 ease-out",
-          "hover:border-white/25 hover:bg-[#193247]",
+          "hover:border-white/25 hover:bg-charcoal",
           "min-h-45 sm:min-h-50"
         )}
       >
@@ -61,7 +65,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
 
           {/* Role Icon */}
           {roleIcon && (
-            <div className="absolute top-2 inset-e-2 flex h-8 w-8 items-center justify-center rounded-md bg-[#07111b]/90 border border-white/10">
+            <div className="absolute top-2 inset-e-2 flex h-8 w-8 items-center justify-center rounded-md bg-rich-black/90 border border-white/10">
               <Image
                 src={roleIcon}
                 alt={`${hero.role} role icon`}
@@ -94,7 +98,7 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
         </div>
 
         {/* Hero Info */}
-        <div className="relative border-t border-white/10 bg-[#0d1b2a] p-3">
+        <div className="relative border-t border-white/10 bg-deep-navy p-3">
           <h3 className="font-bold text-white text-sm truncate group-hover:text-cyan-400 transition-colors">
             {hero.hero_name}
           </h3>
@@ -143,6 +147,18 @@ export function HeroGridCard({ hero, roleIcon, variant = "compact" }: HeroGridCa
               height={12}
               className="sm:w-3.5 sm:h-3.5"
             />
+          </div>
+        )}
+
+        {hasMoved && (
+          <div
+            className={cn(
+              "absolute -bottom-1 -inset-s-1 flex h-4 items-center justify-center rounded-full border border-white/10 px-1.5 text-[8px] font-bold",
+              movedUp ? "bg-green-500/90 text-white" : "bg-red-500/90 text-white"
+            )}
+            title={movedUp ? `بالا رفت از ${previousTier}` : `پایین آمد از ${previousTier}`}
+          >
+            {movedUp ? <TrendingUp className="h-2.5 w-2.5" /> : <TrendingDown className="h-2.5 w-2.5" />}
           </div>
         )}
 

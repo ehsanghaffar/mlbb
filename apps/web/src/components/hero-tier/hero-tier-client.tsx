@@ -66,9 +66,10 @@ const TIER_ORDER = ["SS", "S", "A", "B", "C", "D"];
 interface HeroTierClientProps {
   initialHeroes: HeroTier[];
   lastUpdate: string | Date;
+  patchReleaseLabel?: string | null;
 }
 
-export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProps) {
+export function HeroTierClient({ initialHeroes, lastUpdate, patchReleaseLabel }: HeroTierClientProps) {
   const [heroes] = useState<HeroTier[] | []>(initialHeroes);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
@@ -156,7 +157,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate }: HeroTierClientProp
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-draft-amber" />
                 </span>
                 <span className="text-xs font-medium text-amber-400">
-                  {/* 2026-06-09T21:04:06.000Z to Persian Date */}
+                  {patchReleaseLabel ? `${patchReleaseLabel} · ` : ""}
                   آخرین بروزرسانی: {new Date(lastUpdate).toLocaleDateString("fa-IR", { year: "numeric", month: "long", day: "numeric" })}
                 </span>
               </div>

@@ -1,15 +1,17 @@
 import { HeroSection } from "@/components/home/hero-section";
-import { fetchOwnHomeData } from "@mlbb/db/actions/own-api";
+import { fetchOwnHomeData, fetchLatestPatchRelease } from "@mlbb/db/actions/own-api";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 import { QuickStats } from "@/components/home/quick-stats";
 import { FeatureSection } from "@/components/home/feature-section";
 
 export default async function Home() {
   let homeData = null;
+  let patchRelease = null;
   let errorMessage: string | null = null;
 
   try {
     homeData = await fetchOwnHomeData();
+    patchRelease = await fetchLatestPatchRelease();
   } catch (error) {
     console.error("Failed to load home data:", error);
     errorMessage = "داده‌های صفحه اصلی در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";
@@ -32,6 +34,7 @@ export default async function Home() {
           <HeroSection
             recommendedHero={safeData.topTierHeroes[0]}
             recommendedHeroRate={safeData.topHeroesByWinRate[0]}
+            patchReleaseLabel={patchRelease?.label}
           />
         </div>
       </div>
