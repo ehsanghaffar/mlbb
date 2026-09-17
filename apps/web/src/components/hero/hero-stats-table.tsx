@@ -298,7 +298,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
             </div>
           </div>
 
-          <div className="space-y-4">
+          {/*<div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-1 w-8 bg-linear-to-r from-amber-400 to-red-400 rounded-full" />
               <h3 className="text-xl font-bold text-white tracking-wide">
@@ -365,7 +365,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
                 </div>
               )}
             </div>
-          </div>
+          </div>*/}
 
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -481,7 +481,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
                   </span>
                 </p>
                 {hero.lore ? (
-                  <p className="pt-2 text-white/60">{hero.lore}</p>
+                  <TranslatedBadge value={hero.lore} />
                 ) : null}
               </div>
             </Card>
