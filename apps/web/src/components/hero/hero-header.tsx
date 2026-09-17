@@ -3,11 +3,24 @@ import { ArrowLeft, Star, Swords, MapPin, Sparkles, ArrowRight } from "lucide-re
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState } from "react";
 import { Button } from "@mlbb/ui/button";
 import { SingleHeroData } from "@mlbb/shared/types/mlbb-data";
+import { translateBatch } from "@mlbb/shared/translate";
+
+interface PatchHeaderChange {
+  summary: string;
+  change_type?: string | null;
+  excerpt?: string | null;
+  patch_release?: {
+    label?: string | null;
+  } | null;
+}
 
 interface HeroHeaderProps {
   hero: SingleHeroData;
+  patchChanges?: PatchHeaderChange[] | null;
+  releaseLabel?: string | null;
 }
 
 const tierConfig: Record<string, { bg: string; glow: string; border: string }> = {
@@ -23,9 +36,65 @@ const tierConfig: Record<string, { bg: string; glow: string; border: string }> =
   D: { bg: "bg-threat-coral", glow: "shadow-threat-coral/20", border: "border-threat-coral/50" },
 };
 
-export function HeroHeader({ hero }: HeroHeaderProps) {
+function toDisplayValues(values: string[] | string | undefined | null): string[] {
+  if (!values) return [];
+  if (Array.isArray(values)) return values.filter(Boolean);
+  return [values].filter(Boolean);
+}
+
+export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps) {
   const shouldReduceMotion = useReducedMotion();
   const tier = tierConfig[hero.tier] || tierConfig.D;
+  const safePatchChanges = patchChanges ?? [];
+  const primaryPatch = safePatchChanges[0];
+  const [translatedMeta, setTranslatedMeta] = useState({ role: "", lane: "", speciality: "" });
+  const [translatedPatchSummary, setTranslatedPatchSummary] = useState(primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است");
+
+  useEffect(() => {
+    const texts = [
+      ...toDisplayValues(hero.role),
+      ...toDisplayValues(hero.lane),
+      ...toDisplayValues(hero.speciality),
+      ...(primaryPatch?.summary ? [primaryPatch.summary] : []),
+    ];
+
+    if (!texts.length) return;
+
+    translateBatch(texts)
+      .then((translationMap) => {
+        const translatedRole = toDisplayValues(hero.role)
+          .map((value) => translationMap[value] ?? value)
+          .join(" / ");
+        const translatedLane = toDisplayValues(hero.lane)
+          .map((value) => translationMap[value] ?? value)
+          .join(" / ");
+        const translatedSpeciality = toDisplayValues(hero.speciality)
+          .map((value) => translationMap[value] ?? value)
+          .join(" / ");
+
+        setTranslatedMeta({
+          role: translatedRole || hero.role?.toString() || "نامشخص",
+          lane: translatedLane || hero.lane?.toString() || "نامشخص",
+          speciality: translatedSpeciality || hero.speciality?.toString() || "نامشخص",
+        });
+
+        if (primaryPatch?.summary) {
+          setTranslatedPatchSummary(translationMap[primaryPatch.summary] ?? primaryPatch.summary);
+        }
+      })
+      .catch(() => {
+        setTranslatedMeta({
+          role: hero.role?.toString() || "نامشخص",
+          lane: hero.lane?.toString() || "نامشخص",
+          speciality: hero.speciality?.toString() || "نامشخص",
+        });
+        setTranslatedPatchSummary(primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است");
+      });
+  }, [hero.role, hero.lane, hero.speciality, primaryPatch?.summary]);
+
+  const patchSummary = translatedPatchSummary;
+  const patchType = primaryPatch?.change_type ? primaryPatch.change_type.toLowerCase() : "update";
+  const patchLabel = releaseLabel || primaryPatch?.patch_release?.label || "Session 42";
 
   return (
     <div className="relative overflow-hidden border border-white/10 bg-deep-navy">
@@ -51,7 +120,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
         {/* Tier Badge on Mobile Header */}
         <div
-          className={`rounded-md ${tier?.bg} px-3 py-1.5 font-black text-[#07111b] shadow-lg ${tier?.glow}`}
+          className={`rounded-md ${tier?.bg} px-3 py-1.5 font-black text-rich-black shadow-lg ${tier?.glow}`}
         >
           {hero.tier}
         </div>
@@ -88,7 +157,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
 
                 {/* Tier Badge - Hidden on mobile (shown in header instead) */}
                 <div
-                  className={`absolute top-2 inset-s-2 hidden rounded-md ${tier?.bg} px-3 py-1.5 font-black text-[#07111b] shadow-lg sm:block ${tier?.glow}`}
+                  className={`absolute top-2 inset-s-2 hidden rounded-md ${tier?.bg} px-3 py-1.5 font-black text-rich-black shadow-lg sm:block ${tier?.glow}`}
                 >
                   {hero.tier}
                 </div>
@@ -133,6 +202,25 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                 </Button>
               </div>
 
+              {/* Patch health / metadata badge */}
+              {safePatchChanges.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-cyan-300">
+                    {patchLabel}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-amber-300">
+                    {patchType === "buff" ? "باف" : patchType === "nerf" ? "نرف" : patchType === "rework" ? "بازطراحی" : "پچ"}
+                  </span>
+                </div>
+              )}
+
+              {safePatchChanges.length > 0 && (
+                <p className="max-w-2xl text-sm leading-7 text-white/75">
+                  {patchSummary}
+                  {primaryPatch?.excerpt ? ` — ${primaryPatch.excerpt}` : ""}
+                </p>
+              )}
+
               {/* Stats Grid - Mobile-first: 1 column, then 2, then 3 */}
               <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pointer-coarse:gap-3">
                 {/* Role */}
@@ -143,7 +231,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">نقش</p>
                     <p className="text-sm font-medium text-white truncate">
-                      {hero.role?.toString()}
+                      {translatedMeta.role}
                     </p>
                   </div>
                 </div>
@@ -156,7 +244,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">لاین</p>
                     <p className="text-sm font-medium text-white truncate">
-                      {hero.lane?.toString()}
+                      {translatedMeta.lane}
                     </p>
                   </div>
                 </div>
@@ -169,7 +257,7 @@ export function HeroHeader({ hero }: HeroHeaderProps) {
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">ویژگی</p>
                     <p className="text-sm font-medium text-white truncate">
-                      {hero.speciality?.toString()}
+                      {translatedMeta.speciality}
                     </p>
                   </div>
                 </div>

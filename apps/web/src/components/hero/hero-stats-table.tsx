@@ -2,7 +2,7 @@
 
 import type React from "react";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@mlbb/ui/card";
 import { Button } from "@mlbb/ui/button";
 import {
@@ -27,10 +27,119 @@ import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/avatar";
 import { Progress } from "@mlbb/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/tabs";
 import { SingleHeroCounter, SingleHeroData } from "@mlbb/shared/types/mlbb-data";
+import { translateBatch } from "@mlbb/shared/translate";
 import SkillCard from "./hero-skill-card";
 
 interface HeroMatchupsProps {
   hero: SingleHeroData;
+}
+
+function getLatestStatistic(hero: SingleHeroData) {
+  return [...hero.statistics].sort(
+    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+  )[0] ?? null;
+}
+
+function toStatEntries(value: unknown): Array<{ label: string; value: string }> {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return [];
+  }
+
+  const entries = Object.entries(value as Record<string, unknown>)
+    .slice(0, 8)
+    .map(([key, entryValue]) => ({
+      label: key
+        .replace(/([A-Z])/g, " $1")
+        .replace(/^./, (char) => char.toUpperCase())
+        .trim(),
+      value:
+        typeof entryValue === "number"
+          ? entryValue.toLocaleString("fa-IR")
+          : typeof entryValue === "string"
+            ? entryValue
+            : String(entryValue ?? "—"),
+    }));
+
+  return entries;
+}
+
+const MAIN_EMBLEM_NAMES: Record<number, string> = {
+  1: "Common",
+  2: "Tank",
+  3: "Assassin",
+  4: "Mage",
+  5: "Fighter",
+  6: "Support",
+  7: "Marksman",
+};
+
+const ABILITY_EMBLEM_NAMES: Record<number, string> = {
+  1: "Thrill",
+  2: "Swift",
+  3: "Vitality",
+  4: "Rupture",
+  5: "Inspire",
+  6: "Firmness",
+  7: "Agility",
+  8: "Fatal",
+  9: "Wilderness Blessing",
+  10: "Ranger",
+  11: "Sage",
+  12: "Berserker",
+  13: "Courage",
+  14: "Timing",
+  15: "Aegis",
+  16: "Precision",
+  17: "Tenacity",
+  18: "Reckless",
+  19: "Nimble",
+  20: "Fury",
+};
+
+function resolveBuildCatalog(build: { battleSpell?: string | null; emblem?: unknown }) {
+  const spell = build.battleSpell || "نامشخص";
+
+  if (typeof build.emblem === "string") {
+    return { spell, emblem: build.emblem || "نامشخص" };
+  }
+
+  if (build.emblem && typeof build.emblem === "object") {
+    const emblemData = build.emblem as Record<string, unknown>;
+    const mainId = Number(emblemData.main_emblem_id ?? emblemData.mainEmblemId ?? 0);
+    const abilityIds = Array.isArray(emblemData.ability_emblem_ids)
+      ? emblemData.ability_emblem_ids
+      : Array.isArray(emblemData.abilityEmblemIds)
+        ? emblemData.abilityEmblemIds
+        : [];
+
+    const mainName = mainId ? MAIN_EMBLEM_NAMES[mainId] ?? `Emblem ${mainId}` : "نامشخص";
+    const abilityNames = abilityIds
+      .slice(0, 3)
+      .map((id) => Number(id))
+      .filter((id) => Number.isFinite(id))
+      .map((id) => ABILITY_EMBLEM_NAMES[id] ?? `Ability ${id}`)
+      .join(" / ");
+
+    return {
+      spell,
+      emblem: abilityNames ? `${mainName} • ${abilityNames}` : mainName,
+    };
+  }
+
+  return { spell, emblem: "نامشخص" };
+}
+
+function TranslatedBadge({ value, className }: { value: string; className?: string }) {
+  const [translatedValue, setTranslatedValue] = useState(value);
+
+  useEffect(() => {
+    if (!value) return;
+    translateBatch([value])
+      .then((map) => setTranslatedValue(map[value] ?? value))
+      .catch(() => setTranslatedValue(value));
+  }, [value]);
+
+  return <span className={className}>{translatedValue}</span>;
 }
 
 export function HeroMatchups({ hero }: HeroMatchupsProps) {
@@ -40,7 +149,32 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
   const [showAllCounters, setShowAllCounters] = useState(false);
   const [showAllWeak, setShowAllWeak] = useState(false);
   const [showAllSynergies, setShowAllSynergies] = useState(false);
+  const [localizedHeroMeta, setLocalizedHeroMeta] = useState({
+    role: hero.role?.join(" / ") || "نامشخص",
+    lane: hero.lane?.join(" / ") || "نامشخص",
+    speciality: hero.speciality?.join(" / ") || "نامشخص",
+  });
 
+  useEffect(() => {
+    const texts = [...(hero.role ?? []), ...(hero.lane ?? []), ...(hero.speciality ?? [])].filter(Boolean);
+    if (!texts.length) return;
+
+    translateBatch(texts)
+      .then((map) => {
+        setLocalizedHeroMeta({
+          role: (hero.role ?? []).map((value) => map[value] ?? value).join(" / ") || "نامشخص",
+          lane: (hero.lane ?? []).map((value) => map[value] ?? value).join(" / ") || "نامشخص",
+          speciality: (hero.speciality ?? []).map((value) => map[value] ?? value).join(" / ") || "نامشخص",
+        });
+      })
+      .catch(() => {
+        setLocalizedHeroMeta({
+          role: hero.role?.join(" / ") || "نامشخص",
+          lane: hero.lane?.join(" / ") || "نامشخص",
+          speciality: hero.speciality?.join(" / ") || "نامشخص",
+        });
+      });
+  }, [hero.role, hero.lane, hero.speciality]);
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
@@ -109,15 +243,87 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
       </TabsContent>
       <TabsContent value="جزئیات" className="mt-6">
         <div className="space-y-8" dir="rtl">
-          {/* Skills Section - Premium Grid Layout */}
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-1 w-8 bg-linear-to-r from-cyan-400 to-purple-400 rounded-full" />
+              <h3 className="text-xl font-bold text-white tracking-wide">وضعیت فعلی</h3>
+              <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-3">
+              {[
+                { label: "تایر", value: hero.tier, tone: "amber" },
+                { label: "امتیاز", value: hero.score.toLocaleString("fa-IR"), tone: "cyan" },
+                { label: "پیشرفت", value: hero.previous_tier && hero.previous_tier !== hero.tier ? `${hero.previous_tier} → ${hero.tier}` : "بدون تغییر", tone: "purple" },
+                { label: "برد", value: `${getLatestStatistic(hero)?.win_rate ?? "—"}%`, tone: "green" },
+                { label: "انتخاب", value: `${getLatestStatistic(hero)?.pick_rate ?? "—"}%`, tone: "blue" },
+                { label: "بن", value: `${getLatestStatistic(hero)?.ban_rate ?? "—"}%`, tone: "red" },
+              ].map((item) => (
+                <div key={item.label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                  <p className="text-[11px] text-white/50">{item.label}</p>
+                  <p className="mt-2 text-lg font-black text-white">{item.value}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-1 w-8 bg-linear-to-r from-amber-400 to-red-400 rounded-full" />
+              <h3 className="text-xl font-bold text-white tracking-wide">بیلد پیشنهادی</h3>
+              <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
+            </div>
+
+            <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+              {hero.guides.length > 0 ? hero.guides.slice(0, 4).map((guide) => (
+                <div key={guide.id} className="rounded-2xl border border-white/10 bg-deep-navy p-4">
+                  <div className="mb-3 flex items-center justify-between gap-3">
+                    <div>
+                      <p className="text-sm font-bold text-white">{guide.title}</p>
+                      {guide.description && (
+                        <p className="mt-1 text-xs text-white/60">{guide.description}</p>
+                      )}
+                    </div>
+                    <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-1 text-[10px] font-bold text-cyan-300">
+                      {guide.builds.length} بیلد
+                    </span>
+                  </div>
+
+                  <div className="space-y-2">
+                    {guide.builds.map((build) => {
+                      const catalog = resolveBuildCatalog(build);
+
+                      return (
+                        <div key={build.id} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                          <p className="text-sm font-medium text-white">{build.title}</p>
+                          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-white/70">
+                            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
+                              اسپِل: <TranslatedBadge value={catalog.spell} />
+                            </span>
+                            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
+                              امبلم: <TranslatedBadge value={catalog.emblem} />
+                            </span>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )) : (
+                <div className="rounded-2xl border border-dashed border-white/15 bg-white/5 p-5 text-sm text-white/60">
+                  برای این هیرو هنوز بیلد رسمی منظم نشده است. داده‌های آیتم و مسیر build در نسخه فعلی هنوز کامل نیستند.
+                </div>
+              )}
+            </div>
+          </div>
+
+          <div className="space-y-4">
+            <div className="flex items-center gap-3">
+              <div className="h-1 w-8 bg-linear-to-r from-purple-400 to-cyan-400 rounded-full" />
               <h3 className="text-xl font-bold text-white tracking-wide">مهارت‌های هیرو</h3>
               <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
             </div>
 
-            {/* Premium grid with better spacing */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 auto-rows-max">
               {hero.skills.map((skill, index) => (
                 <div
@@ -125,7 +331,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
                   className="animate-fade-in"
                   style={{
                     animationDelay: `${index * 50}ms`,
-                    animation: `fadeInUp 0.5s ease-out ${index * 50}ms both`
+                    animation: `fadeInUp 0.5s ease-out ${index * 50}ms both`,
                   }}
                 >
                   <SkillCard skill={skill} />
@@ -149,15 +355,69 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
         `}</style>
       </TabsContent>
       <TabsContent value="ساختار" className="mt-6">
-        <Card className="border border-white/10 bg-deep-navy p-8">
-          <div className="flex flex-col items-center justify-center py-8">
-            <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-500/10">
-              <span className="text-3xl">🛡️</span>
-            </div>
-            <p className="text-lg font-medium text-white">ساختار هیرو</p>
-            <p className="text-center text-muted-foreground">به زودی...</p>
+        <div className="grid grid-cols-1 xl:grid-cols-[1.3fr_0.7fr] gap-6" dir="rtl">
+          <div className="space-y-6">
+            <Card className="border border-white/10 bg-deep-navy p-5">
+              <h3 className="mb-4 text-xl font-bold text-white">چک‌لیست وضعیت متا</h3>
+              <div className="space-y-3 text-sm text-white/75">
+                <p>
+                  <span className="font-bold text-cyan-300">نقش:</span> {localizedHeroMeta.role}
+                </p>
+                <p>
+                  <span className="font-bold text-amber-300">لاین:</span> {localizedHeroMeta.lane}
+                </p>
+                <p>
+                  <span className="font-bold text-purple-300">ویژگی:</span> {localizedHeroMeta.speciality}
+                </p>
+                {hero.insight ? (
+                  <p>
+                    <span className="font-bold text-white">یادداشت:</span> {String(hero.insight)}
+                  </p>
+                ) : null}
+              </div>
+            </Card>
+
+            <Card className="border border-white/10 bg-deep-navy p-5">
+              <h3 className="mb-4 text-xl font-bold text-white">آمار پایه</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {toStatEntries(hero.baseStats).length > 0 ? (
+                  toStatEntries(hero.baseStats).map((stat) => (
+                    <div key={stat.label} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                      <p className="text-[11px] text-white/50">{stat.label}</p>
+                      <p className="mt-1 text-base font-bold text-white">{stat.value}</p>
+                    </div>
+                  ))
+                ) : (
+                  <div className="col-span-full rounded-xl border border-dashed border-white/10 bg-white/5 p-4 text-sm text-white/60">
+                    آمار پایه برای این هیرو هنوز در دیتابیس کامل نشده است.
+                  </div>
+                )}
+              </div>
+            </Card>
           </div>
-        </Card>
+
+          <div className="space-y-6">
+            <Card className="border border-white/10 bg-deep-navy p-5">
+              <h3 className="mb-4 text-xl font-bold text-white">روند اخیر</h3>
+              <div className="space-y-3 text-sm text-white/70">
+                <p>تایر فعلی: <span className="font-bold text-white">{hero.tier}</span></p>
+                <p>آخرین آمار: <span className="font-bold text-white">{getLatestStatistic(hero)?.timeframe_name || "نامشخص"}</span></p>
+                <p>آخرین بروزرسانی: <span className="font-bold text-white">{hero.statisticsUpdatedAt ? new Date(hero.statisticsUpdatedAt).toLocaleDateString("fa-IR") : "نامشخص"}</span></p>
+                {hero.lore ? <p className="pt-2 text-white/60">{hero.lore}</p> : null}
+              </div>
+            </Card>
+
+            <Card className="border border-white/10 bg-deep-navy p-5">
+              <h3 className="mb-4 text-xl font-bold text-white">نکات پچ</h3>
+              <div className="space-y-2 text-sm text-white/70">
+                <p>استاندارد داده‌ها از snapshot فعلی گرفته می‌شود و تغییرات پچ فقط در صورت ثبت رسمی و تاییدشده در دیتابیس نمایش داده می‌شوند.</p>
+                <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-white/60">
+                  مسیر آیتم‌ها و ساختار کامل بیلدها هنوز به‌صورت رسمی ثبت نشده‌اند؛ از حدس‌زدن در این بخش خودداری شده است.
+                </p>
+              </div>
+            </Card>
+          </div>
+        </div>
       </TabsContent>
     </Tabs>
   );

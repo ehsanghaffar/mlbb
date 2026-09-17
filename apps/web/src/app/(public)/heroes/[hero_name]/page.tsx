@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HeroHeader } from "@/components/hero/hero-header";
 import { HeroMatchups } from "@/components/hero/hero-stats-table";
-import { fetchOwnHeroByName } from "@mlbb/db/actions/own-api";
+import { fetchLatestPatchRelease, fetchOwnHeroByName, fetchPatchChangesByHero } from "@mlbb/db/actions/own-api";
 import { notFound } from "next/navigation";
 import { HeroSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 
@@ -121,6 +121,8 @@ export default async function HeroDetailPage({ params }: Props) {
   }
 
   const heroData = hero.data;
+  const patchChanges = await fetchPatchChangesByHero(heroData.hero_name);
+  const latestRelease = await fetchLatestPatchRelease();
 
   const breadcrumbs = [
     { name: "خانه", url: "https://mlbbhub.ir" },
@@ -135,7 +137,11 @@ export default async function HeroDetailPage({ params }: Props) {
 
       <main className="flex-1 min-h-screen bg-background">
         <div className="max-w-350 mx-auto px-4 lg:px-8 py-6 space-y-6">
-          <HeroHeader hero={heroData} />
+          <HeroHeader
+            hero={heroData}
+            patchChanges={patchChanges}
+            releaseLabel={latestRelease?.label ?? "Session 42"}
+          />
           <HeroMatchups hero={heroData} />
         </div>
       </main>
