@@ -1,3 +1,4 @@
+import { jest } from "@jest/globals"
 /**
  * Mock Prisma Client for testing
  * Provides a mock implementation of Prisma's database operations
@@ -39,8 +40,8 @@ export const mockHeroes = [
 // Create a factory function that returns mocks with jest.fn()
 // This ensures jest.fn() is called when the mock is actually used
 function createMock() {
-  // eslint-disable-next-line @typescript-eslint/no-var-requires
-  const jest = require('@jest/globals').jest
+  // const jest = require('@jest/globals').jest
+
   return {
     hero: {
       findMany: jest.fn(),
