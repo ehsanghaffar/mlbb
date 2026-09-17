@@ -43,6 +43,10 @@ async function fetchWithRetry(
       },
       body: JSON.stringify(body),
     });
+    if (res.status === 451) {
+      console.log("Translate API failed: 451");
+      throw new Error("Translate API failed: 451");
+    }
 
     if (res.status === 429 && attempt < retries) {
       await sleep(backoffMs * (attempt + 1));

@@ -1,5 +1,12 @@
 "use client";
-import { ArrowLeft, Star, Swords, MapPin, Sparkles, ArrowRight } from "lucide-react";
+import {
+  ArrowLeft,
+  Star,
+  Swords,
+  MapPin,
+  Sparkles,
+  ArrowRight,
+} from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
@@ -7,6 +14,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@mlbb/ui/button";
 import { SingleHeroData } from "@mlbb/shared/types/mlbb-data";
 import { translateBatch } from "@mlbb/shared/translate";
+import { TranslatedBadge } from "../tranlate-badge";
 
 interface PatchHeaderChange {
   summary: string;
@@ -23,32 +31,65 @@ interface HeroHeaderProps {
   releaseLabel?: string | null;
 }
 
-const tierConfig: Record<string, { bg: string; glow: string; border: string }> = {
-  SS: {
-    bg: "bg-draft-amber",
-    glow: "shadow-draft-amber/20",
-    border: "border-draft-amber/50",
-  },
-  S: { bg: "bg-draft-amber", glow: "shadow-draft-amber/20", border: "border-draft-amber/50" },
-  A: { bg: "bg-cyan-primary", glow: "shadow-cyan-primary/20", border: "border-cyan-primary/50" },
-  B: { bg: "bg-blue-glow", glow: "shadow-blue-glow/20", border: "border-blue-glow/50" },
-  C: { bg: "bg-slate-500", glow: "shadow-slate-500/20", border: "border-slate-500/50" },
-  D: { bg: "bg-threat-coral", glow: "shadow-threat-coral/20", border: "border-threat-coral/50" },
-};
+const tierConfig: Record<string, { bg: string; glow: string; border: string }> =
+  {
+    SS: {
+      bg: "bg-draft-amber",
+      glow: "shadow-draft-amber/20",
+      border: "border-draft-amber/50",
+    },
+    S: {
+      bg: "bg-draft-amber",
+      glow: "shadow-draft-amber/20",
+      border: "border-draft-amber/50",
+    },
+    A: {
+      bg: "bg-cyan-primary",
+      glow: "shadow-cyan-primary/20",
+      border: "border-cyan-primary/50",
+    },
+    B: {
+      bg: "bg-blue-glow",
+      glow: "shadow-blue-glow/20",
+      border: "border-blue-glow/50",
+    },
+    C: {
+      bg: "bg-slate-500",
+      glow: "shadow-slate-500/20",
+      border: "border-slate-500/50",
+    },
+    D: {
+      bg: "bg-threat-coral",
+      glow: "shadow-threat-coral/20",
+      border: "border-threat-coral/50",
+    },
+  };
 
-function toDisplayValues(values: string[] | string | undefined | null): string[] {
+function toDisplayValues(
+  values: string[] | string | undefined | null,
+): string[] {
   if (!values) return [];
   if (Array.isArray(values)) return values.filter(Boolean);
   return [values].filter(Boolean);
 }
 
-export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps) {
+export function HeroHeader({
+  hero,
+  patchChanges,
+  releaseLabel,
+}: HeroHeaderProps) {
   const shouldReduceMotion = useReducedMotion();
   const tier = tierConfig[hero.tier] || tierConfig.D;
   const safePatchChanges = patchChanges ?? [];
   const primaryPatch = safePatchChanges[0];
-  const [translatedMeta, setTranslatedMeta] = useState({ role: "", lane: "", speciality: "" });
-  const [translatedPatchSummary, setTranslatedPatchSummary] = useState(primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است");
+  const [translatedMeta, setTranslatedMeta] = useState({
+    role: "",
+    lane: "",
+    speciality: "",
+  });
+  const [translatedPatchSummary, setTranslatedPatchSummary] = useState(
+    primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است",
+  );
 
   useEffect(() => {
     const texts = [
@@ -75,11 +116,14 @@ export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps
         setTranslatedMeta({
           role: translatedRole || hero.role?.toString() || "نامشخص",
           lane: translatedLane || hero.lane?.toString() || "نامشخص",
-          speciality: translatedSpeciality || hero.speciality?.toString() || "نامشخص",
+          speciality:
+            translatedSpeciality || hero.speciality?.toString() || "نامشخص",
         });
 
         if (primaryPatch?.summary) {
-          setTranslatedPatchSummary(translationMap[primaryPatch.summary] ?? primaryPatch.summary);
+          setTranslatedPatchSummary(
+            translationMap[primaryPatch.summary] ?? primaryPatch.summary,
+          );
         }
       })
       .catch(() => {
@@ -88,13 +132,18 @@ export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps
           lane: hero.lane?.toString() || "نامشخص",
           speciality: hero.speciality?.toString() || "نامشخص",
         });
-        setTranslatedPatchSummary(primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است");
+        setTranslatedPatchSummary(
+          primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است",
+        );
       });
   }, [hero.role, hero.lane, hero.speciality, primaryPatch?.summary]);
 
   const patchSummary = translatedPatchSummary;
-  const patchType = primaryPatch?.change_type ? primaryPatch.change_type.toLowerCase() : "update";
-  const patchLabel = releaseLabel || primaryPatch?.patch_release?.label || "Session 42";
+  const patchType = primaryPatch?.change_type
+    ? primaryPatch.change_type.toLowerCase()
+    : "update";
+  const patchLabel =
+    releaseLabel || primaryPatch?.patch_release?.label || "Session 42";
 
   return (
     <div className="relative overflow-hidden border border-white/10 bg-deep-navy">
@@ -184,9 +233,11 @@ export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps
                   <div className="inline-flex items-center gap-2 border border-draft-amber/30 bg-draft-amber/10 px-3 py-2 sm:px-4 sm:py-2 pointer-coarse:px-4 pointer-coarse:py-2.5">
                     <Star className="h-4 w-4 fill-draft-amber text-draft-amber sm:h-5 sm:w-5" />
                     <span className="text-base font-bold text-draft-amber sm:text-lg">
-                      {Math.floor(hero.score).toLocaleString('fa-IR')}
+                      {Math.floor(hero.score).toLocaleString("fa-IR")}
                     </span>
-                    <span className="text-xs sm:text-sm text-amber-400/70">امتیاز</span>
+                    <span className="text-xs sm:text-sm text-amber-400/70">
+                      امتیاز
+                    </span>
                   </div>
                 </div>
 
@@ -202,36 +253,17 @@ export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps
                 </Button>
               </div>
 
-              {/* Patch health / metadata badge */}
-              {safePatchChanges.length > 0 && (
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-cyan-300">
-                    {patchLabel}
-                  </span>
-                  <span className="inline-flex items-center rounded-full border border-amber-400/30 bg-amber-500/10 px-2.5 py-1 text-[10px] font-bold tracking-[0.12em] text-amber-300">
-                    {patchType === "buff" ? "باف" : patchType === "nerf" ? "نرف" : patchType === "rework" ? "بازطراحی" : "پچ"}
-                  </span>
-                </div>
-              )}
-
-              {safePatchChanges.length > 0 && (
-                <p className="max-w-2xl text-sm leading-7 text-white/75">
-                  {patchSummary}
-                  {primaryPatch?.excerpt ? ` — ${primaryPatch.excerpt}` : ""}
-                </p>
-              )}
-
               {/* Stats Grid - Mobile-first: 1 column, then 2, then 3 */}
               <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 pointer-coarse:gap-3">
                 {/* Role */}
                 <div className="flex min-h-14 items-center gap-3 border border-white/10 bg-white/5 p-3 transition-colors active:bg-white/10 sm:p-3.5 pointer-coarse:min-h-15 pointer-coarse:p-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-cyan-500/10 sm:size-9">
+                  <div className="flex size-10 shrink-0 items-center justify-center rounded-md bg-cyan-500/10 sm:size-9">
                     <Swords className="size-5 sm:size-4 text-cyan-400" />
                   </div>
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">نقش</p>
                     <p className="text-sm font-medium text-white truncate">
-                      {translatedMeta.role}
+                      <TranslatedBadge value={hero.role?.toString() || "نامشخص"} />
                     </p>
                   </div>
                 </div>
@@ -244,7 +276,7 @@ export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">لاین</p>
                     <p className="text-sm font-medium text-white truncate">
-                      {translatedMeta.lane}
+                      <TranslatedBadge value={hero.lane?.toString() || "نامشخص"} />
                     </p>
                   </div>
                 </div>
@@ -257,7 +289,7 @@ export function HeroHeader({ hero, patchChanges, releaseLabel }: HeroHeaderProps
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">ویژگی</p>
                     <p className="text-sm font-medium text-white truncate">
-                      {translatedMeta.speciality}
+                      <TranslatedBadge value={hero.speciality?.toString() || "نامشخص"} />
                     </p>
                   </div>
                 </div>

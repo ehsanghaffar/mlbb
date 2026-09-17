@@ -3,7 +3,13 @@
 import type React from "react";
 
 import { useEffect, useState } from "react";
-import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@mlbb/ui/card";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@mlbb/ui/card";
 import { Button } from "@mlbb/ui/button";
 import {
   Select,
@@ -26,7 +32,10 @@ import {
 import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/avatar";
 import { Progress } from "@mlbb/ui/progress";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/tabs";
-import { SingleHeroCounter, SingleHeroData } from "@mlbb/shared/types/mlbb-data";
+import {
+  SingleHeroCounter,
+  SingleHeroData,
+} from "@mlbb/shared/types/mlbb-data";
 import { translateBatch } from "@mlbb/shared/translate";
 import SkillCard from "./hero-skill-card";
 
@@ -35,12 +44,17 @@ interface HeroMatchupsProps {
 }
 
 function getLatestStatistic(hero: SingleHeroData) {
-  return [...hero.statistics].sort(
-    (a, b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
-  )[0] ?? null;
+  return (
+    [...hero.statistics].sort(
+      (a, b) =>
+        new Date(b.created_at).getTime() - new Date(a.created_at).getTime(),
+    )[0] ?? null
+  );
 }
 
-function toStatEntries(value: unknown): Array<{ label: string; value: string }> {
+function toStatEntries(
+  value: unknown,
+): Array<{ label: string; value: string }> {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     return [];
   }
@@ -96,7 +110,10 @@ const ABILITY_EMBLEM_NAMES: Record<number, string> = {
   20: "Fury",
 };
 
-function resolveBuildCatalog(build: { battleSpell?: string | null; emblem?: unknown }) {
+function resolveBuildCatalog(build: {
+  battleSpell?: string | null;
+  emblem?: unknown;
+}) {
   const spell = build.battleSpell || "نامشخص";
 
   if (typeof build.emblem === "string") {
@@ -105,14 +122,18 @@ function resolveBuildCatalog(build: { battleSpell?: string | null; emblem?: unkn
 
   if (build.emblem && typeof build.emblem === "object") {
     const emblemData = build.emblem as Record<string, unknown>;
-    const mainId = Number(emblemData.main_emblem_id ?? emblemData.mainEmblemId ?? 0);
+    const mainId = Number(
+      emblemData.main_emblem_id ?? emblemData.mainEmblemId ?? 0,
+    );
     const abilityIds = Array.isArray(emblemData.ability_emblem_ids)
       ? emblemData.ability_emblem_ids
       : Array.isArray(emblemData.abilityEmblemIds)
         ? emblemData.abilityEmblemIds
         : [];
 
-    const mainName = mainId ? MAIN_EMBLEM_NAMES[mainId] ?? `Emblem ${mainId}` : "نامشخص";
+    const mainName = mainId
+      ? (MAIN_EMBLEM_NAMES[mainId] ?? `Emblem ${mainId}`)
+      : "نامشخص";
     const abilityNames = abilityIds
       .slice(0, 3)
       .map((id) => Number(id))
@@ -129,7 +150,13 @@ function resolveBuildCatalog(build: { battleSpell?: string | null; emblem?: unkn
   return { spell, emblem: "نامشخص" };
 }
 
-function TranslatedBadge({ value, className }: { value: string; className?: string }) {
+function TranslatedBadge({
+  value,
+  className,
+}: {
+  value: string;
+  className?: string;
+}) {
   const [translatedValue, setTranslatedValue] = useState(value);
 
   useEffect(() => {
@@ -149,36 +176,10 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
   const [showAllCounters, setShowAllCounters] = useState(false);
   const [showAllWeak, setShowAllWeak] = useState(false);
   const [showAllSynergies, setShowAllSynergies] = useState(false);
-  const [localizedHeroMeta, setLocalizedHeroMeta] = useState({
-    role: hero.role?.join(" / ") || "نامشخص",
-    lane: hero.lane?.join(" / ") || "نامشخص",
-    speciality: hero.speciality?.join(" / ") || "نامشخص",
-  });
-
-  useEffect(() => {
-    const texts = [...(hero.role ?? []), ...(hero.lane ?? []), ...(hero.speciality ?? [])].filter(Boolean);
-    if (!texts.length) return;
-
-    translateBatch(texts)
-      .then((map) => {
-        setLocalizedHeroMeta({
-          role: (hero.role ?? []).map((value) => map[value] ?? value).join(" / ") || "نامشخص",
-          lane: (hero.lane ?? []).map((value) => map[value] ?? value).join(" / ") || "نامشخص",
-          speciality: (hero.speciality ?? []).map((value) => map[value] ?? value).join(" / ") || "نامشخص",
-        });
-      })
-      .catch(() => {
-        setLocalizedHeroMeta({
-          role: hero.role?.join(" / ") || "نامشخص",
-          lane: hero.lane?.join(" / ") || "نامشخص",
-          speciality: hero.speciality?.join(" / ") || "نامشخص",
-        });
-      });
-  }, [hero.role, hero.lane, hero.speciality]);
 
   return (
     <Tabs defaultValue="مقابله" dir="rtl">
-      <TabsList className="sticky top-[4.5rem] z-20 h-12 w-full gap-1 border border-white/10 bg-deep-navy p-1 sm:static sm:gap-2">
+      <TabsList className="sticky top-18 z-20 h-12 w-full gap-1 border border-white/10 bg-deep-navy p-1 sm:static sm:gap-2">
         <TabsTrigger
           value="مقابله"
           className="rounded-md px-2 py-2.5 text-xs font-medium text-white/70 transition-colors data-[state=active]:border data-[state=active]:border-cyan-500/30 data-[state=active]:bg-cyan-500/10 data-[state=active]:text-cyan-300 hover:bg-white/5 sm:px-4 sm:text-sm"
@@ -229,7 +230,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
 
           {/* Synergies Column */}
           <MatchupColumn
-            title="هم‌افزایی‌ها"
+            title="بهترین هم‌افزایی‌ها"
             icon={<Users className="size-4" />}
             heroes={hero.synergies}
             type="synergy"
@@ -246,22 +247,52 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-1 w-8 bg-linear-to-r from-cyan-400 to-purple-400 rounded-full" />
-              <h3 className="text-xl font-bold text-white tracking-wide">وضعیت فعلی</h3>
+              <h3 className="text-xl font-bold text-white tracking-wide">
+                وضعیت فعلی
+              </h3>
               <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-6 gap-3">
               {[
-                { label: "تایر", value: hero.tier, tone: "amber" },
-                { label: "امتیاز", value: hero.score.toLocaleString("fa-IR"), tone: "cyan" },
-                { label: "پیشرفت", value: hero.previous_tier && hero.previous_tier !== hero.tier ? `${hero.previous_tier} → ${hero.tier}` : "بدون تغییر", tone: "purple" },
-                { label: "برد", value: `${getLatestStatistic(hero)?.win_rate ?? "—"}%`, tone: "green" },
-                { label: "انتخاب", value: `${getLatestStatistic(hero)?.pick_rate ?? "—"}%`, tone: "blue" },
-                { label: "بن", value: `${getLatestStatistic(hero)?.ban_rate ?? "—"}%`, tone: "red" },
+                { label: "رده", value: hero.tier, tone: "amber" },
+                {
+                  label: "امتیاز",
+                  value: hero.score.toLocaleString("fa-IR"),
+                  tone: "cyan",
+                },
+                {
+                  label: "پیشرفت",
+                  value:
+                    hero.previous_tier && hero.previous_tier !== hero.tier
+                      ? `${hero.previous_tier} → ${hero.tier}`
+                      : "بدون تغییر",
+                  tone: "purple",
+                },
+                {
+                  label: "برد",
+                  value: `${getLatestStatistic(hero)?.win_rate ?? "—"}%`,
+                  tone: "green",
+                },
+                {
+                  label: "انتخاب",
+                  value: `${getLatestStatistic(hero)?.pick_rate ?? "—"}%`,
+                  tone: "blue",
+                },
+                {
+                  label: "بن",
+                  value: `${getLatestStatistic(hero)?.ban_rate ?? "—"}%`,
+                  tone: "red",
+                },
               ].map((item) => (
-                <div key={item.label} className="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div
+                  key={item.label}
+                  className="rounded-2xl border border-white/10 bg-white/5 p-4"
+                >
                   <p className="text-[11px] text-white/50">{item.label}</p>
-                  <p className="mt-2 text-lg font-black text-white">{item.value}</p>
+                  <p className="mt-2 text-lg font-black text-white">
+                    {item.value}
+                  </p>
                 </div>
               ))}
             </div>
@@ -270,48 +301,67 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-1 w-8 bg-linear-to-r from-amber-400 to-red-400 rounded-full" />
-              <h3 className="text-xl font-bold text-white tracking-wide">بیلد پیشنهادی</h3>
+              <h3 className="text-xl font-bold text-white tracking-wide">
+                بیلد پیشنهادی
+              </h3>
               <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
             </div>
 
             <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-              {hero.guides.length > 0 ? hero.guides.slice(0, 4).map((guide) => (
-                <div key={guide.id} className="rounded-2xl border border-white/10 bg-deep-navy p-4">
-                  <div className="mb-3 flex items-center justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-bold text-white">{guide.title}</p>
-                      {guide.description && (
-                        <p className="mt-1 text-xs text-white/60">{guide.description}</p>
-                      )}
+              {hero.guides.length > 0 ? (
+                hero.guides.slice(0, 4).map((guide) => (
+                  <div
+                    key={guide.id}
+                    className="rounded-2xl border border-white/10 bg-deep-navy p-4"
+                  >
+                    <div className="mb-3 flex items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-bold text-white">
+                          {guide.title}
+                        </p>
+                        {guide.description && (
+                          <p className="mt-1 text-xs text-white/60">
+                            {guide.description}
+                          </p>
+                        )}
+                      </div>
+                      <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-1 text-[10px] font-bold text-cyan-300">
+                        {guide.builds.length} بیلد
+                      </span>
                     </div>
-                    <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-2 py-1 text-[10px] font-bold text-cyan-300">
-                      {guide.builds.length} بیلد
-                    </span>
-                  </div>
 
-                  <div className="space-y-2">
-                    {guide.builds.map((build) => {
-                      const catalog = resolveBuildCatalog(build);
+                    <div className="space-y-2">
+                      {guide.builds.map((build) => {
+                        const catalog = resolveBuildCatalog(build);
 
-                      return (
-                        <div key={build.id} className="rounded-xl border border-white/10 bg-white/5 p-3">
-                          <p className="text-sm font-medium text-white">{build.title}</p>
-                          <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-white/70">
-                            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
-                              اسپِل: <TranslatedBadge value={catalog.spell} />
-                            </span>
-                            <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
-                              امبلم: <TranslatedBadge value={catalog.emblem} />
-                            </span>
+                        return (
+                          <div
+                            key={build.id}
+                            className="rounded-xl border border-white/10 bg-white/5 p-3"
+                          >
+                            <p className="text-sm font-medium text-white">
+                              {build.title}
+                            </p>
+                            <div className="mt-2 flex flex-wrap gap-2 text-[11px] text-white/70">
+                              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
+                                {" "}
+                                اسپِل: <TranslatedBadge value={catalog.spell} />
+                              </span>
+                              <span className="rounded-full border border-white/10 bg-white/5 px-2 py-1">
+                                امبلم:{" "}
+                                <TranslatedBadge value={catalog.emblem} />
+                              </span>
+                            </div>
                           </div>
-                        </div>
-                      );
-                    })}
+                        );
+                      })}
+                    </div>
                   </div>
-                </div>
-              )) : (
+                ))
+              ) : (
                 <div className="rounded-2xl border border-dashed border-white/15 bg-white/5 p-5 text-sm text-white/60">
-                  برای این هیرو هنوز بیلد رسمی منظم نشده است. داده‌های آیتم و مسیر build در نسخه فعلی هنوز کامل نیستند.
+                  برای این هیرو هنوز بیلد رسمی منظم نشده است. داده‌های آیتم و
+                  مسیر build در نسخه فعلی هنوز کامل نیستند.
                 </div>
               )}
             </div>
@@ -320,7 +370,9 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <div className="h-1 w-8 bg-linear-to-r from-purple-400 to-cyan-400 rounded-full" />
-              <h3 className="text-xl font-bold text-white tracking-wide">مهارت‌های هیرو</h3>
+              <h3 className="text-xl font-bold text-white tracking-wide">
+                مهارت‌های هیرو
+              </h3>
               <div className="flex-1 h-px bg-linear-to-r from-white/20 to-transparent" />
             </div>
 
@@ -355,23 +407,32 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
         `}</style>
       </TabsContent>
       <TabsContent value="ساختار" className="mt-6">
-        <div className="grid grid-cols-1 xl:grid-cols-[1.3fr_0.7fr] gap-6" dir="rtl">
+        <div
+          className="grid grid-cols-1 xl:grid-cols-[1.3fr_0.7fr] gap-6"
+          dir="rtl"
+        >
           <div className="space-y-6">
             <Card className="border border-white/10 bg-deep-navy p-5">
-              <h3 className="mb-4 text-xl font-bold text-white">چک‌لیست وضعیت متا</h3>
+              <h3 className="mb-4 text-xl font-bold text-white">
+                چک‌لیست وضعیت متا
+              </h3>
               <div className="space-y-3 text-sm text-white/75">
                 <p>
-                  <span className="font-bold text-cyan-300">نقش:</span> {localizedHeroMeta.role}
+                  <span className="font-bold text-cyan-300">نقش:</span>{" "}
+                  <TranslatedBadge value={hero.role?.toString() || "نامشخص"} />
                 </p>
                 <p>
-                  <span className="font-bold text-amber-300">لاین:</span> {localizedHeroMeta.lane}
+                  <span className="font-bold text-amber-300">لاین:</span>{" "}
+                  <TranslatedBadge value={hero.lane?.toString() || "نامشخص"} />
                 </p>
                 <p>
-                  <span className="font-bold text-purple-300">ویژگی:</span> {localizedHeroMeta.speciality}
+                  <span className="font-bold text-purple-300">ویژگی:</span>{" "}
+                  <TranslatedBadge value={hero.speciality?.toString() || "نامشخص"} />
                 </p>
                 {hero.insight ? (
                   <p>
-                    <span className="font-bold text-white">یادداشت:</span> {String(hero.insight)}
+                    <span className="font-bold text-white">یادداشت:</span>{" "}
+                    {String(hero.insight)}
                   </p>
                 ) : null}
               </div>
@@ -382,9 +443,14 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {toStatEntries(hero.baseStats).length > 0 ? (
                   toStatEntries(hero.baseStats).map((stat) => (
-                    <div key={stat.label} className="rounded-xl border border-white/10 bg-white/5 p-3">
+                    <div
+                      key={stat.label}
+                      className="rounded-xl border border-white/10 bg-white/5 p-3"
+                    >
                       <p className="text-[11px] text-white/50">{stat.label}</p>
-                      <p className="mt-1 text-base font-bold text-white">{stat.value}</p>
+                      <p className="mt-1 text-base font-bold text-white">
+                        {stat.value}
+                      </p>
                     </div>
                   ))
                 ) : (
@@ -400,19 +466,36 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
             <Card className="border border-white/10 bg-deep-navy p-5">
               <h3 className="mb-4 text-xl font-bold text-white">روند اخیر</h3>
               <div className="space-y-3 text-sm text-white/70">
-                <p>تایر فعلی: <span className="font-bold text-white">{hero.tier}</span></p>
-                <p>آخرین آمار: <span className="font-bold text-white">{getLatestStatistic(hero)?.timeframe_name || "نامشخص"}</span></p>
-                <p>آخرین بروزرسانی: <span className="font-bold text-white">{hero.statisticsUpdatedAt ? new Date(hero.statisticsUpdatedAt).toLocaleDateString("fa-IR") : "نامشخص"}</span></p>
-                {hero.lore ? <p className="pt-2 text-white/60">{hero.lore}</p> : null}
+                <p>
+                  رده فعلی:{" "}
+                  <span className="font-bold text-white">{hero.tier}</span>
+                </p>
+                <p>
+                  آخرین بروزرسانی:{" "}
+                  <span className="font-bold text-white">
+                    {hero.statisticsUpdatedAt
+                      ? new Date(hero.statisticsUpdatedAt).toLocaleDateString(
+                          "fa-IR",
+                        )
+                      : "نامشخص"}
+                  </span>
+                </p>
+                {hero.lore ? (
+                  <p className="pt-2 text-white/60">{hero.lore}</p>
+                ) : null}
               </div>
             </Card>
 
             <Card className="border border-white/10 bg-deep-navy p-5">
               <h3 className="mb-4 text-xl font-bold text-white">نکات پچ</h3>
               <div className="space-y-2 text-sm text-white/70">
-                <p>استاندارد داده‌ها از snapshot فعلی گرفته می‌شود و تغییرات پچ فقط در صورت ثبت رسمی و تاییدشده در دیتابیس نمایش داده می‌شوند.</p>
+                <p>
+                  استاندارد داده‌ها از snapshot فعلی گرفته می‌شود و تغییرات پچ
+                  فقط در صورت ثبت رسمی و تاییدشده در دیتابیس نمایش داده می‌شوند.
+                </p>
                 <p className="rounded-xl border border-white/10 bg-white/5 p-3 text-white/60">
-                  مسیر آیتم‌ها و ساختار کامل بیلدها هنوز به‌صورت رسمی ثبت نشده‌اند؛ از حدس‌زدن در این بخش خودداری شده است.
+                  مسیر آیتم‌ها و ساختار کامل بیلدها هنوز به‌صورت رسمی ثبت
+                  نشده‌اند؛ از حدس‌زدن در این بخش خودداری شده است.
                 </p>
               </div>
             </Card>
@@ -458,14 +541,14 @@ function MatchupColumn({
             tier === "SS"
               ? "bg-purple-500"
               : tier === "S"
-              ? "bg-red-500"
-              : tier === "B"
-              ? "bg-blue-500"
-              : tier === "A"
-              ? "bg-orange-500"
-              : tier === "C"
-              ? "bg-green-500"
-              : "bg-slate-500",
+                ? "bg-red-500"
+                : tier === "B"
+                  ? "bg-blue-500"
+                  : tier === "A"
+                    ? "bg-orange-500"
+                    : tier === "C"
+                      ? "bg-green-500"
+                      : "bg-slate-500",
         };
       case "weak":
         return {
@@ -477,14 +560,14 @@ function MatchupColumn({
             tier === "SS"
               ? "bg-purple-500"
               : tier === "S"
-              ? "bg-red-500"
-              : tier === "B"
-              ? "bg-blue-500"
-              : tier === "A"
-              ? "bg-orange-500"
-              : tier === "C"
-              ? "bg-green-500"
-              : "bg-slate-500",
+                ? "bg-red-500"
+                : tier === "B"
+                  ? "bg-blue-500"
+                  : tier === "A"
+                    ? "bg-orange-500"
+                    : tier === "C"
+                      ? "bg-green-500"
+                      : "bg-slate-500",
         };
       case "synergy":
         return {
@@ -496,14 +579,14 @@ function MatchupColumn({
             tier === "SS"
               ? "bg-purple-500"
               : tier === "S"
-              ? "bg-red-500"
-              : tier === "B"
-              ? "bg-blue-500"
-              : tier === "A"
-              ? "bg-orange-500"
-              : tier === "C"
-              ? "bg-green-500"
-              : "bg-slate-500",
+                ? "bg-red-500"
+                : tier === "B"
+                  ? "bg-blue-500"
+                  : tier === "A"
+                    ? "bg-orange-500"
+                    : tier === "C"
+                      ? "bg-green-500"
+                      : "bg-slate-500",
         };
     }
   };
@@ -512,12 +595,12 @@ function MatchupColumn({
 
   // Tier order for sorting (SS is highest)
   const tierOrder: Record<string, number> = {
-    "SS": 6,
-    "S": 5,
-    "A": 4,
-    "B": 3,
-    "C": 2,
-    "D": 1,
+    SS: 6,
+    S: 5,
+    A: 4,
+    B: 3,
+    C: 2,
+    D: 1,
   };
 
   // Sort heroes based on selected sort value
@@ -528,7 +611,10 @@ function MatchupColumn({
       case "name":
         return a.hero_name.localeCompare(b.hero_name);
       case "tier":
-        return (tierOrder[b.tier as string] ?? 0) - (tierOrder[a.tier as string] ?? 0);
+        return (
+          (tierOrder[b.tier as string] ?? 0) -
+          (tierOrder[a.tier as string] ?? 0)
+        );
       default:
         return 0;
     }
@@ -540,32 +626,54 @@ function MatchupColumn({
   return (
     <Card className="group relative overflow-hidden rounded-2xl border border-white/10 bg-white/5 p-0 backdrop-blur-sm transition-all duration-300 hover:border-white/20">
       {/* Background glow */}
-      <div className={cn(
-        "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100",
-        type === "counter" ? "bg-emerald-500/5" : type === "weak" ? "bg-red-500/5" : "bg-purple-500/5"
-      )} />
+      <div
+        className={cn(
+          "pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100",
+          type === "counter"
+            ? "bg-emerald-500/5"
+            : type === "weak"
+              ? "bg-red-500/5"
+              : "bg-purple-500/5",
+        )}
+      />
 
       {/* Header */}
       <CardHeader className="relative border-b border-white/10 p-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className={cn("flex h-10 w-10 items-center justify-center rounded-xl", colors.iconBg)}>
+            <div
+              className={cn(
+                "flex h-10 w-10 items-center justify-center rounded-xl",
+                colors.iconBg,
+              )}
+            >
               <div className={colors.iconColor}>{icon}</div>
             </div>
-            <CardTitle className="text-base font-bold text-white">{title}</CardTitle>
+            <CardTitle className="text-base font-bold text-white">
+              {title}
+            </CardTitle>
           </div>
           <Select dir="rtl" value={sortValue} onValueChange={onSortChange}>
             <SelectTrigger className="h-9 w-36 rounded-lg border-white/10 bg-white/5 text-xs backdrop-blur-sm hover:bg-white/10">
               <SelectValue placeholder="بر اساس امتیاز" />
             </SelectTrigger>
             <SelectContent className="rounded-xl border-white/10 bg-slate-900/95 backdrop-blur-xl">
-              <SelectItem value="score" className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10">
+              <SelectItem
+                value="score"
+                className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10"
+              >
                 بر اساس امتیاز
               </SelectItem>
-              <SelectItem value="name" className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10">
+              <SelectItem
+                value="name"
+                className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10"
+              >
                 بر اساس نام
               </SelectItem>
-              <SelectItem value="tier" className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10">
+              <SelectItem
+                value="tier"
+                className="rounded-lg text-white/80 hover:bg-white/10 focus:bg-white/10"
+              >
                 بر اساس سطح
               </SelectItem>
             </SelectContent>
@@ -589,25 +697,32 @@ function MatchupColumn({
                   alt={`${hero.hero_name} avatar`}
                   className="rounded-lg object-cover border border-white/10"
                 />
-                <AvatarFallback className="rounded-lg bg-white/10 text-white">{hero.hero_name.charAt(0)}</AvatarFallback>
+                <AvatarFallback className="rounded-lg bg-white/10 text-white">
+                  {hero.hero_name.charAt(0)}
+                </AvatarFallback>
               </Avatar>
             </ItemMedia>
             <ItemContent>
               <ItemTitle className="text-white">{hero.hero_name}</ItemTitle>
-              <ItemDescription className="text-white/60">امتیاز: {hero.weighted_score}</ItemDescription>
+              <ItemDescription className="text-white/60">
+                امتیاز: {hero.weighted_score}
+              </ItemDescription>
             </ItemContent>
             <ItemActions>
               <div
                 className={cn(
                   "rounded-md px-2 py-1 text-xs font-bold text-white shadow-sm",
-                  colors.tierBg(hero.tier as string)
+                  colors.tierBg(hero.tier as string),
                 )}
               >
                 {hero.tier}
               </div>
             </ItemActions>
             <ItemFooter>
-              <Progress value={(hero.weighted_score! / 10) * 100} className="h-1.5" />
+              <Progress
+                value={(hero.weighted_score! / 10) * 100}
+                className="h-1.5"
+              />
             </ItemFooter>
           </Item>
         ))}
