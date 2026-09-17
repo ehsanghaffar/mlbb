@@ -24,7 +24,7 @@ export function HeroSection({
   const heroImage = recommendedHero?.img_src ?? "/mlbb-hero-absidia.webp";
   const heroTier = recommendedHero?.tier ?? "S+";
   const heroRate = recommendedHeroRate?.win_rate;
-  const releaseLabel = patchReleaseLabel ?? "فصل ۴۱";
+  // const releaseLabel = patchReleaseLabel ?? "فصل ۴۱";
 
   return (
     <section className="relative grid w-full gap-6 overflow-hidden lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:gap-12">
@@ -36,7 +36,7 @@ export function HeroSection({
             <Radio className="h-3.5 w-3.5" />
             <span>متای زنده</span>
           </span>
-          <span className="text-slate-400">{releaseLabel}</span>
+          <span className="text-slate-400">فصل ۴۲</span>
         </div>
 
         <h1 className="max-w-xl text-[2.15rem] font-black leading-[1.2] tracking-tight text-white sm:text-5xl lg:text-6xl">

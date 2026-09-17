@@ -42,7 +42,7 @@ export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {
     },
     {
       label: "آخرین آپدیت",
-      value: "فصل ۴۱",
+      value: "فصل ۴۲",
       subValue: "به‌روز",
       icon: TrendingUp,
       bgColor: "bg-green-500/10",
