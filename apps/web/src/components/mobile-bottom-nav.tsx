@@ -31,14 +31,7 @@ const navItems = [
     color: "amber",
   },
   {
-    name: "علاقه‌مندی‌ها",
-    href: "/favorites",
-    icon: Star,
-    color: "purple",
-    disabled: true,
-  },
-  {
-    name: "حساب",
+    name: "پروفایل",
     href: "/profile",
     icon: User,
     color: "emerald",
@@ -81,7 +74,7 @@ export default function MobileBottomNav() {
     <div className="fixed inset-x-0 bottom-0 z-40 md:hidden pb-[env(safe-area-inset-bottom)]">
       {/* Main nav container */}
       <div className="mx-auto max-w-lg px-3 pb-2">
-        <nav className="relative border border-white/15 bg-[#0d1b2a]/97 p-1.5 shadow-[0_-12px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
+        <nav className="relative border border-white/15 bg-deep-navy/97 p-1.5 shadow-[0_-12px_30px_rgba(0,0,0,0.2)] backdrop-blur-xl">
           {/* Nav items */}
           <ul className="relative flex items-center justify-around gap-1">
             {navItems.map((item) => {
