@@ -24,20 +24,28 @@
     "prisma:studio": "pnpm --filter @mlbb/db exec prisma studio",
     "prisma:seed": "pnpm --filter @mlbb/db exec tsx prisma/seed.ts",
     "prisma:reset": "pnpm --filter @mlbb/db exec prisma migrate reset",
-    "build:deploy": "turbo run build"
+    "build:deploy": "turbo run build",
+    "ai:analyze": "pnpm run typecheck && echo 'AI Analysis Complete'",
+    "debug:next": "NODE_OPTIONS='--inspect' pnpm --filter=web dev"
   },
   "devDependencies": {
     "prettier": "^3.5.0",
     "turbo": "^2.5.0"
   },
   "devEngines": {
-    "packageManager":{
+    "packageManager": {
       "name": "pnpm",
       "version": "10.27.0"
     }
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["@prisma/client", "@prisma/engines", "esbuild", "prisma", "sharp"],
+    "onlyBuiltDependencies": [
+      "@prisma/client",
+      "@prisma/engines",
+      "esbuild",
+      "prisma",
+      "sharp"
+    ],
     "overrides": {
       "@types/react": "19.2.7",
       "@types/react-dom": "19.2.3"
