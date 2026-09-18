@@ -40,6 +40,13 @@ const mainItems = [
     bgColor: "bg-cyan-500/10",
   },
   {
+    title: "کانتر پیک",
+    url: "/counter-pick",
+    icon: Swords,
+    color: "text-threat-coral",
+    bgColor: "bg-threat-coral/10",
+  },
+  {
     title: "امبلم‌ها",
     url: "/emblem",
     icon: Shield,
@@ -56,13 +63,6 @@ const mainItems = [
 ];
 
 const comingSoonItems = [
-  {
-    title: "کانتر پیک",
-    url: "#",
-    icon: Swords,
-    color: "text-purple-400",
-    bgColor: "bg-purple-500/10",
-  },
   {
     title: "آمار و ارقام",
     url: "#",

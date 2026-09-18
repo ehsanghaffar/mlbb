@@ -187,6 +187,17 @@ export interface SingleHeroCounter {
   tier: string;
 }
 
+export interface CounterPickHero {
+  id: number;
+  hero_name: string;
+  img_src: string;
+  role: string[];
+  lane: Lane[];
+  tier: string;
+  score: number;
+  counters: SingleHeroCounter[];
+}
+
 export enum SingleHeroCounterType {
   Counters = "counters",
   WeakAgainst = "weak_against",

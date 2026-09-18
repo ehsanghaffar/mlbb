@@ -17,6 +17,7 @@ import {
   RelatedHero,
   DiscussionPost,
   Emblem,
+  CounterPickHero,
 } from "@mlbb/shared/types/mlbb-data";
 
 function parseJsonArray(value: unknown): string[] {
@@ -163,6 +164,55 @@ export async function fetchOwnHeroTierData(): Promise<HeroTiersResponse> {
       lastUpdated: new Date().toISOString(),
     },
   };
+}
+
+export async function fetchOwnCounterPickData(): Promise<CounterPickHero[]> {
+  const heroes = await prisma.hero.findMany({
+    orderBy: { hero_name: "asc" },
+    select: {
+      id: true,
+      hero_name: true,
+      img_src: true,
+      role: true,
+      lane: true,
+      tier: true,
+      score: true,
+      relations: {
+        where: { type: "weak_against" },
+        orderBy: { weighted_score: "desc" },
+        select: {
+          related_hero_id: true,
+          hero_name: true,
+          img_src: true,
+          role: true,
+          lane: true,
+          speciality: true,
+          weighted_score: true,
+          tier: true,
+        },
+      },
+    },
+  });
+
+  return heroes.map((hero) => ({
+    id: hero.id,
+    hero_name: hero.hero_name,
+    img_src: hero.img_src,
+    role: parseJsonArray(hero.role),
+    lane: parseLaneArray(hero.lane),
+    tier: hero.tier,
+    score: hero.score,
+    counters: hero.relations.map((relation): SingleHeroCounter => ({
+      id: relation.related_hero_id,
+      hero_name: relation.hero_name,
+      img_src: relation.img_src,
+      role: parseJsonArray(relation.role),
+      lane: parseLaneArray(relation.lane),
+      speciality: parseJsonArray(relation.speciality),
+      weighted_score: relation.weighted_score,
+      tier: relation.tier,
+    })),
+  }));
 }
 
 export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {

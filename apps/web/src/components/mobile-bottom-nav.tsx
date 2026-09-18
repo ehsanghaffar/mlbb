@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Trophy, Users, Star, User, Shield } from "lucide-react";
+import { Home, Trophy, Users, Shield, Swords } from "lucide-react";
 import { cn } from "@mlbb/shared/utils";
 
 const navItems = [
@@ -31,11 +31,11 @@ const navItems = [
     color: "amber",
   },
   {
-    name: "پروفایل",
-    href: "/profile",
-    icon: User,
-    color: "emerald",
-    disabled: true,
+    name: "کانتر",
+    href: "/counter-pick",
+    icon: Swords,
+    color: "purple",
+    disabled: false,
   },
 ];
 

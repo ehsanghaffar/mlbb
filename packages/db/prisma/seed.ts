@@ -22,7 +22,7 @@ loadEnv({
 });
 
 const DATA_DIR = path.join(process.cwd(), "prisma", "initial-data");
-const HEROES_DATA_FILE = path.join(repoRoot, "heroes-data.json");
+const HEROES_DATA_FILE = path.join(DATA_DIR, "heroes-data.json");
 
 function readJson(file: string) {
   const p = path.join(DATA_DIR, file);
