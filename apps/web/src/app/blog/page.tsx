@@ -1,7 +1,7 @@
-import { Button } from "@mlbb/ui/button";
-import { Input } from "@mlbb/ui/input";
-import { Card } from "@mlbb/ui/card";
-import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/avatar";
+import { Button } from "@mlbb/ui/components/button";
+import { Input } from "@mlbb/ui/components/input";
+import { Card } from "@mlbb/ui/components/card";
+import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/components/avatar";
 import Image from "next/image";
 import { Search, Clock } from "lucide-react";
 import Link from "next/link";

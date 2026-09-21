@@ -4,7 +4,7 @@ import {
   Avatar,
   AvatarFallback,
   AvatarImage,
-} from "@mlbb/ui/avatar";
+} from "@mlbb/ui/components/avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -13,8 +13,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@mlbb/ui/dropdown-menu";
-import { Button } from "@mlbb/ui/button";
+} from "@mlbb/ui/components/dropdown-menu";
+import { Button } from "@mlbb/ui/components/button";
 import { LogOut, UserCircle, ChevronDown, Settings, Star } from "lucide-react";
 import { signOut } from "next-auth/react";
 

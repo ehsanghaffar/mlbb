@@ -2,7 +2,7 @@
 
 import { TrendingUp, Trophy, Users, Target } from "lucide-react";
 import { TopHeroesByRate } from "@mlbb/shared/types/mlbb-data";
-import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/components/avatar";
 
 interface QuickStatsProps {
   topByWinRate: TopHeroesByRate[];

@@ -4,7 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { cn } from "@mlbb/shared/utils";
 import { Filter, Swords, MapPin, RotateCcw } from "lucide-react";
-import { Button } from "@mlbb/ui/button";
+import { Button } from "@mlbb/ui/components/button";
 import {
   Sheet,
   SheetContent,
@@ -13,7 +13,7 @@ import {
   SheetTrigger,
   SheetFooter,
   SheetClose,
-} from "@mlbb/ui/sheet";
+} from "@mlbb/ui/components/sheet";
 
 interface FilterDrawerProps {
   roles: string[];

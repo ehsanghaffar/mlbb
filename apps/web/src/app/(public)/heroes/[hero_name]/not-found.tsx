@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Button } from "@mlbb/ui/button"
+import { Button } from "@mlbb/ui/components/button"
 import { AlertCircle } from "lucide-react"
 
 export default function NotFound() {

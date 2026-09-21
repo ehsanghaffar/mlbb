@@ -4,13 +4,13 @@ import * as React from "react";
 import { Moon, Sun } from "lucide-react";
 import { useTheme } from "next-themes";
 
-import { Button } from "@mlbb/ui/button";
+import { Button } from "@mlbb/ui/components/button";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
-} from "@mlbb/ui/dropdown-menu";
+} from "@mlbb/ui/components/dropdown-menu";
 
 export function ModeToggle() {
   const { setTheme } = useTheme();
