@@ -9,11 +9,11 @@
   <p>A comprehensive web application for Mobile Legends: Bang Bang players — hero tiers, counter picks, build guides, and meta analysis.</p>
 
   <p>
-    <a href="https://mlbb-hub.vercel.app"><strong>Live Demo →</strong></a>
+    <a href="https://mlbbhub.ir"><strong>Live Demo →</strong></a>
     <span> · </span>
-    <a href="https://github.com/ehsanghaffar/mlbb-hub/issues">Report Bug</a>
+    <a href="https://github.com/ehsanghaffar/mlbb/issues">Report Bug</a>
     <span> · </span>
-    <a href="https://github.com/ehsanghaffar/mlbb-hub/issues">Request Feature</a>
+    <a href="https://github.com/ehsanghaffar/mlbb/issues">Request Feature</a>
   </p>
 </div>
 
@@ -100,8 +100,8 @@ mlbb-hub/
 
 ```bash
 # Clone the repository
-git clone https://github.com/ehsanghaffar/mlbb-hub.git
-cd mlbb-hub
+git clone https://github.com/ehsanghaffar/mlbb.git
+cd mlbb
 
 # Install dependencies
 pnpm install
