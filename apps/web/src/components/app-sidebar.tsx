@@ -11,10 +11,10 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarFooter,
-} from "@mlbb/ui/sidebar";
+} from "@mlbb/ui/components/sidebar";
 import Link from "next/link";
 import Image from "next/image";
-import { Badge } from "@mlbb/ui/badge";
+import { Badge } from "@mlbb/ui/components/badge";
 
 // Menu items with categories
 const mainItems = [

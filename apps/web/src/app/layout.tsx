@@ -1,16 +1,16 @@
 import type React from "react";
 import type { Metadata } from "next";
 import { Vazirmatn } from "next/font/google";
-import "./globals.css";
+import "@mlbb/ui/globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
-import { Toaster } from "@mlbb/ui/sonner";
 import { Analytics } from "@vercel/analytics/next";
-import { SidebarProvider } from "@mlbb/ui/sidebar";
 import { AppSidebar } from "@/components/app-sidebar";
 import MobileBottomNav from "@/components/mobile-bottom-nav";
 import { WebsiteSchema } from "@/components/seo/structured-data";
 import { initializeScheduler } from "@/lib/scheduler";
+import { SidebarProvider } from "@mlbb/ui/components/sidebar";
+import { Toaster } from "sonner";
 
 // Initialize cache scheduler on server startup
 // This runs once when the server starts and sets up background refresh jobs

@@ -69,7 +69,7 @@ export function TierCard({
               {tier}
             </span>
             {tier === "SS" && (
-              <Sparkles className="absolute -top-2 -end-2 h-4 w-4 text-amber-300 animate-pulse" />
+              <Sparkles className="absolute -top-2 -inset-e-2 h-4 w-4 text-amber-300 animate-pulse" />
             )}
           </div>
           <span className={cn(
@@ -243,7 +243,7 @@ function HeroCard({ hero, tierConfig }: { hero: Hero; tierConfig: TierConfigValu
         </div>
 
         {/* Tooltip arrow */}
-        <div className="absolute -bottom-2 start-1/2 transform -translate-x-1/2 w-4 h-4 bg-slate-900/95 border-e border-b border-white/10 rotate-45" />
+        <div className="absolute -bottom-2 inset-s-1/2 transform -translate-x-1/2 w-4 h-4 bg-slate-900/95 border-e border-b border-white/10 rotate-45" />
       </div>
     </Link>
   );

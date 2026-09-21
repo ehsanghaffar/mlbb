@@ -1,17 +1,17 @@
 import { Search } from "lucide-react";
-import { Input } from "@mlbb/ui/input";
 import Link from "next/link";
 import { auth } from "@/lib/auth";
 import { NavUser } from "./nav-user";
 import Image from "next/image";
 import SignInButton from "./sign-in";
-import { SidebarTrigger } from "@mlbb/ui/sidebar";
+import { SidebarTrigger } from "@mlbb/ui/components/sidebar";
+import { Input } from "@mlbb/ui/components/input";
 
 export async function Header() {
   const session = await auth();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#0d1b2a]/95 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-deep-navy/95 backdrop-blur-xl">
 
       <div className="relative flex h-14 items-center px-4 sm:h-16 lg:px-6">
         <div className="flex w-full mx-auto flex-row items-center justify-between gap-3 md:gap-6">
@@ -47,7 +47,7 @@ export async function Header() {
                   className="h-10 w-full rounded-md border-white/15 bg-black/10 pe-4 ps-10 text-sm text-white placeholder:text-muted-foreground/70 transition-colors hover:border-white/25 focus:border-cyan-500/50 focus:bg-black/20 focus:ring-1 focus:ring-cyan-500/30"
                   dir="rtl"
                 />
-                <div className="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2">
+                <div className="pointer-events-none absolute inset-s-3 top-1/2 -translate-y-1/2">
                   <Search className="size-4 text-muted-foreground/70" />
                 </div>
               </div>

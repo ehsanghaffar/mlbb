@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Crosshair, Radio, Zap } from "lucide-react";
-import { Button } from "@mlbb/ui/button";
+import { Button } from "@mlbb/ui/components/button";
 import type {
   TopHeroesByRate,
   TopTierHero,

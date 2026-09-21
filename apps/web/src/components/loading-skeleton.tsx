@@ -1,5 +1,5 @@
-import { Card } from "@mlbb/ui/card";
-import { Skeleton } from "@mlbb/ui/skeleton";
+import { Card } from "@mlbb/ui/components/card";
+import { Skeleton } from "@mlbb/ui/components/skeleton";
 import { cn } from "@mlbb/shared/utils";
 
 interface LoadingSkeletonProps {

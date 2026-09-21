@@ -44,7 +44,7 @@
     "@jest/globals": "^30.2.0",
     "@mlbb/eslint-config": "workspace:*",
     "@mlbb/typescript-config": "workspace:*",
-    "@tailwindcss/postcss": "^4.1.18",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/jest": "^30.0.0",
     "@types/node": "^20.19.27",
     "@types/node-cron": "^3.0.11",

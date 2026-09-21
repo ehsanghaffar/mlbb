@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { Button } from "@mlbb/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/avatar";
-import { Card, CardContent } from "@mlbb/ui/card";
+import { Button } from "@mlbb/ui/components/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/components/avatar";
+import { Card, CardContent } from "@mlbb/ui/components/card";
 import { Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/seo/structured-data";

@@ -2,9 +2,9 @@
 
 import Link from "next/link";
 import { Newspaper, Swords, BarChart3, BookOpen, ChevronLeft, Sparkles } from "lucide-react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@mlbb/ui/card";
-import { Button } from "@mlbb/ui/button";
-import { Badge } from "@mlbb/ui/badge";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@mlbb/ui/components/card";
+import { Button } from "@mlbb/ui/components/button";
+import { Badge } from "@mlbb/ui/components/badge";
 
 const features = [
   {

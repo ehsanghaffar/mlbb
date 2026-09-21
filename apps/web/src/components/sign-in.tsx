@@ -1,5 +1,5 @@
 import { signIn } from "@/lib/auth";
-import { Button } from "@mlbb/ui/button";
+import { Button } from "@mlbb/ui/components/button";
 
 export default function SignInButton() {
   return (

@@ -4,40 +4,20 @@ import type React from "react";
 
 import { useEffect, useState } from "react";
 import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@mlbb/ui/card";
-import { Button } from "@mlbb/ui/button";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@mlbb/ui/select";
-import { cn } from "@mlbb/shared/utils";
-import { Swords, Users } from "lucide-react";
-import {
-  Item,
-  ItemActions,
-  ItemContent,
-  ItemDescription,
-  ItemFooter,
-  ItemMedia,
-  ItemTitle,
-} from "@mlbb/ui/item";
-import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/avatar";
-import { Progress } from "@mlbb/ui/progress";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/tabs";
-import {
   SingleHeroCounter,
   SingleHeroData,
 } from "@mlbb/shared/types/mlbb-data";
 import { translateBatch } from "@mlbb/shared/translate";
 import SkillCard from "./hero-skill-card";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/components/tabs";
+import { cn } from "@mlbb/shared/utils";
+import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/components/avatar";
+import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@mlbb/ui/components/card";
+import { Item, ItemActions, ItemContent, ItemDescription, ItemFooter, ItemMedia, ItemTitle } from "@mlbb/ui/components/item";
+import { Progress } from "@mlbb/ui/components/progress";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mlbb/ui/components/select";
+import { Swords, Users } from "lucide-react";
+import { Button } from "@mlbb/ui/components/button";
 
 interface HeroMatchupsProps {
   hero: SingleHeroData;

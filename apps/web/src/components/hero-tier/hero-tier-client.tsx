@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useMemo } from "react";
-import { Button } from "@mlbb/ui/button";
+import { Button } from "@mlbb/ui/components/button";
 import Link from "next/link";
 import { Search, X, LayoutGrid, Grid3X3, Sparkles, TrendingUp, ArrowRight } from "lucide-react";
 import { HeroTier } from "@mlbb/shared/types/mlbb-data";

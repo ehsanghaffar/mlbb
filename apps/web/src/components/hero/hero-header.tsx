@@ -11,10 +11,10 @@ import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Button } from "@mlbb/ui/button";
 import { SingleHeroData } from "@mlbb/shared/types/mlbb-data";
 import { translateBatch } from "@mlbb/shared/translate";
 import { TranslatedBadge } from "../tranlate-badge";
+import { Button } from "@mlbb/ui/components/button";
 
 interface PatchHeaderChange {
   summary: string;

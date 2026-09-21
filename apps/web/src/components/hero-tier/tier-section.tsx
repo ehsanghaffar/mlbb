@@ -3,7 +3,7 @@
 import { cn } from "@mlbb/shared/utils";
 import { HeroGridCard } from "./hero-grid-card";
 import { HeroTier } from "@mlbb/shared/types/mlbb-data";
-import { Separator } from "@mlbb/ui/separator";
+import { Separator } from "@mlbb/ui/components/separator";
 
 interface TierSectionProps {
   tier: string;

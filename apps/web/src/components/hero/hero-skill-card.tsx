@@ -4,9 +4,9 @@ import { cn } from "@mlbb/shared/utils";
 import { SingleHeroSkill } from "@mlbb/shared/types/mlbb-data";
 import { Zap, ChevronDown, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Button } from "@mlbb/ui/button";
-import { Card, CardDescription, CardHeader, CardTitle } from "@mlbb/ui/card";
 import { translateSkillData } from "@mlbb/shared/translate";
+import { Button } from "@mlbb/ui/components/button";
+import { Card, CardDescription, CardHeader, CardTitle } from "@mlbb/ui/components/card";
 
 interface SkillCardProps {
   skill: SingleHeroSkill;
