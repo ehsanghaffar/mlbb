@@ -2,7 +2,7 @@ import React, { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
 
 import { AppSidebar } from "@/components/app-sidebar";
-import { SidebarProvider } from "@mlbb/ui/sidebar";
+import { SidebarProvider } from "@mlbb/ui/components/sidebar";
 
 describe("AppSidebar", () => {
   let container: HTMLDivElement;
