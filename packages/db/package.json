@@ -4,8 +4,8 @@
   "private": true,
   "exports": {
     "./client": "./src/client.ts",
-    "./actions/own-api": "./src/actions/own-api.actions.ts",
-    "./generated/client": "./src/generated/client/index.js"
+    "./types": "./src/types.ts",
+    "./generated/client": "./generated/client/client.ts"
   },
   "scripts": {
     "build": "prisma generate",
@@ -18,13 +18,11 @@
     "db:reset": "prisma migrate reset"
   },
   "dependencies": {
-    "@mlbb/shared": "workspace:*",
-    "@prisma/adapter-pg": "7.9.1",
+    "@prisma/adapter-pg": "^7.9.1",
     "@prisma/client": "^7.9.1",
     "@types/pg": "^8.20.4",
-    "@vercel/functions": "^3.9.3",
-    "dotenv": "^17.2.3",
-    "pg": "^8.23.0"
+    "pg": "^8.23.0",
+     "dotenv": "^17.2.3"
   },
   "devDependencies": {
     "@mlbb/typescript-config": "workspace:*",
