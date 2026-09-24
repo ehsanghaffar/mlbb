@@ -3,6 +3,7 @@ import path from "path";
 import { config as loadEnv } from "dotenv";
 // Use generated client directly to avoid resolution issues in dev/test environments
 import { prisma } from "../src/client.ts";
+import { upsertPatchSnapshot } from "../src/queries/patches.ts";
 
 function findRepoRoot(): string {
   let dir = process.cwd();
@@ -511,23 +512,6 @@ async function main() {
 async function seedSession42PatchMetadata() {
   console.log("Seeding Session 42 patch metadata...");
 
-  // Upsert the Session 42 PatchRelease
-  const release = await prisma.patchRelease.upsert({
-    where: { label: "Session 42" },
-    update: {
-      source: "mobilelegends.com",
-      source_url: "https://www.mobilelegends.com/news/articleldetail?newsid=3503357",
-      captured_at: new Date(),
-    },
-    create: {
-      label: "Session 42",
-      source: "mobilelegends.com",
-      source_url: "https://www.mobilelegends.com/news/articleldetail?newsid=3503357",
-      captured_at: new Date(),
-      notes: "Session 42 release with art overhaul and hero balance adjustments for 10th anniversary celebration.",
-    },
-  });
-
   // Patch changes from the official announcement
   const patchChanges = [
     {
@@ -637,30 +621,21 @@ async function seedSession42PatchMetadata() {
     },
   ];
 
-  // Upsert patch changes
-  for (const change of patchChanges) {
-    await prisma.patchChange.upsert({
-      where: {
-        patch_release_id_subject_identifier: {
-          patch_release_id: release.id,
-          subject_identifier: change.subject_identifier,
-        },
-      },
-      update: {
-        change_type: change.change_type,
-        summary: change.summary,
-        excerpt: change.excerpt,
-      },
-      create: {
-        patch_release_id: release.id,
-        subject_type: change.subject_type,
-        subject_identifier: change.subject_identifier,
-        change_type: change.change_type,
-        summary: change.summary,
-        excerpt: change.excerpt,
-      },
-    });
-  }
+  await upsertPatchSnapshot({
+    label: "Session 42",
+    source: "mobilelegends.com",
+    sourceUrl: "https://www.mobilelegends.com/news/articleldetail?newsid=3503357",
+    capturedAt: new Date(),
+    notes: "Session 42 release with art overhaul and hero balance adjustments for 10th anniversary celebration.",
+    replaceChanges: false,
+    changes: patchChanges.map((change) => ({
+      subjectType: change.subject_type,
+      subjectIdentifier: change.subject_identifier,
+      changeType: change.change_type,
+      summary: change.summary,
+      excerpt: change.excerpt,
+    })),
+  });
 
   console.log(`Seeded Session 42 release and ${patchChanges.length} patch changes.`);
 }
