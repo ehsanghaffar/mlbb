@@ -1,23 +1,15 @@
-import { config } from 'dotenv';
-import path from 'node:path';
-import { defineConfig } from 'prisma/config';
-import { getPrismaDatabaseUrl } from './src/database-url.ts';
+import "dotenv/config";
+import { defineConfig, env } from "prisma/config";
 
-const repoRoot = path.resolve(__dirname, '../../');
-
-config({ path: [
-  path.join(repoRoot, '.env.development.local'),
-  path.join(repoRoot, '.env.local'),
-  path.join(repoRoot, '.env'),
-] });
+const DATABASE_URL = env("DATABASE_URL") || process.env.DATABASE_URL;
 
 export default defineConfig({
-  schema: 'prisma/schema.prisma',
+  schema: "prisma/schema.prisma",
   migrations: {
-    path: 'prisma/migrations',
-    seed: 'tsx prisma/seed.ts',
+    path: "prisma/migrations",
+    seed: "tsx prisma/seed.ts",
   },
   datasource: {
-    url: getPrismaDatabaseUrl(),
+    url: DATABASE_URL,
   },
 });
