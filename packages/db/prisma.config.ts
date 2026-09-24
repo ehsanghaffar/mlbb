@@ -1,3 +1,4 @@
+import "dotenv/config";
 import { defineConfig, env } from "prisma/config";
 
 const DATABASE_URL = env("DATABASE_URL") || process.env.DATABASE_URL;

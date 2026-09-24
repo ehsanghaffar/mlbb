@@ -7,17 +7,15 @@
     "build": {
       "dependsOn": ["^build"],
       "env": ["DATABASE_URL"],
-      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"],
-      "inputs": ["$TURBO_DEFAULT$", ".env*"]
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"]
     },
     "@mlbb/web#build": {
       "dependsOn": ["@mlbb/api-client#build", "@mlbb/db#build"],
-      "env": ["NEXT_PUBLIC_APP_URL", "NEXT_PUBLIC_API_URL", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "@mlbb/api#build": {
       "dependsOn": ["@mlbb/db#build", "@mlbb/api-client#build"],
-      "env": ["NODE_ENV", "DATABASE_URL", "AUTH_SECRET", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET", "FRONTEND_URL", "PORT"],
       "outputs": ["dist/**"]
     },
     "@mlbb/db#build": {
@@ -29,6 +27,7 @@
     },
     "dev": {
       "cache": false,
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "persistent": true
     },
     "generate": {
