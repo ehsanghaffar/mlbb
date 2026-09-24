@@ -1,14 +1,14 @@
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { NextRequest } from 'next/server';
 
-jest.mock('@mlbb/db/actions/own-api.actions', () => ({
+jest.mock('@mlbb/db/actions/own-api', () => ({
   fetchOwnHomeData: jest.fn(),
   fetchOwnHeroTierData: jest.fn(),
   fetchOwnHeroByName: jest.fn(),
   fetchOwnHeroesBatch: jest.fn(),
 }));
 
-const ownApiActions = jest.requireMock('@mlbb/db/actions/own-api.actions') as {
+const ownApiActions = jest.requireMock('@mlbb/db/actions/own-api') as {
   // @ts-nocheck
   fetchOwnHomeData: jest.MockedFunction<() => Promise<any>>;
   fetchOwnHeroTierData: jest.MockedFunction<() => Promise<any>>;
