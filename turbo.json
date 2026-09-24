@@ -1,40 +1,27 @@
 {
-  "$schema": "https://turbo.build/schema.json",
-  "globalDependencies": [".env", ".env.local", ".env.development.local", ".env.production.local"],
-  "globalEnv": ["NODE_ENV", "VERCEL", "VERCEL_ENV", "VERCEL_URL"],
+  "$schema": "https://turborepo.dev/schema.json",
+  "ui": "tui",
+  "globalDependencies": [".env"],
+  "globalEnv": ["NODE_ENV", "VERCEL", "VERCEL_ENV", "VERCEL_URL", "DATABASE_URL", "NEXT_PUBLIC_API_URL", "FRONTEND_URL", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET"],
   "tasks": {
     "build": {
       "dependsOn": ["^build"],
-      "outputs": [".next/**", "!.next/cache/**", "dist/**"],
+      "env": ["DATABASE_URL"],
+      "outputs": ["dist/**", ".next/**", "!.next/cache/**", "!.next/dev/**"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     },
     "@mlbb/web#build": {
       "dependsOn": ["@mlbb/api-client#build", "@mlbb/db#build"],
-      "env": [
-        "NEXT_PUBLIC_APP_URL",
-        "NEXT_PUBLIC_API_URL",
-        "AUTH_GOOGLE_ID",
-        "AUTH_GOOGLE_SECRET"
-      ],
+      "env": ["NEXT_PUBLIC_APP_URL", "NEXT_PUBLIC_API_URL", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET"],
       "outputs": [".next/**", "!.next/cache/**"]
     },
     "@mlbb/api#build": {
       "dependsOn": ["@mlbb/db#build", "@mlbb/api-client#build"],
-      "env": [
-        "NODE_ENV",
-        "DATABASE_URL",
-        "MLBB_DATABASE_POSTGRES_URL",
-        "MLBB_DATABASE_PRISMA_DATABASE_URL",
-        "AUTH_SECRET",
-        "AUTH_GOOGLE_ID",
-        "AUTH_GOOGLE_SECRET",
-        "FRONTEND_URL",
-        "PORT"
-      ],
+      "env": ["NODE_ENV", "DATABASE_URL", "AUTH_SECRET", "AUTH_GOOGLE_ID", "AUTH_GOOGLE_SECRET", "FRONTEND_URL", "PORT"],
       "outputs": ["dist/**"]
     },
     "@mlbb/db#build": {
-      "env": ["NODE_ENV", "DATABASE_URL", "MLBB_DATABASE_POSTGRES_URL", "MLBB_DATABASE_PRISMA_DATABASE_URL"],
+      "env": ["NODE_ENV", "DATABASE_URL"],
       "outputs": ["generated/**"]
     },
     "@mlbb/api-client#build": {
@@ -44,6 +31,12 @@
       "cache": false,
       "persistent": true
     },
+    "generate": {
+      "dependsOn": ["^generate"],
+      "env": ["DATABASE_URL"],
+      "outputs": ["generated/**"]
+    },
+
     "lint": {
       "dependsOn": ["^build"]
     },
