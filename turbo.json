@@ -20,6 +20,7 @@
     },
     "@mlbb/db#build": {
       "env": ["NODE_ENV", "DATABASE_URL"],
+      "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": ["generated/**"]
     },
     "@mlbb/api-client#build": {
