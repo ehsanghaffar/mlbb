@@ -1,16 +1,20 @@
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
-import { DatabaseQueryError } from "@mlbb/db/errors";
+import { DatabaseConflictError, DatabaseQueryError } from "@mlbb/db/errors";
 import {
   findLatestPatchRelease,
   findPatchReleaseByLabel,
   listPatchChanges,
+  upsertPatchSnapshot,
 } from "@mlbb/db/queries/patches";
 import type {
   PatchChangeRecord,
   PatchChangeWithReleaseRecord,
+  PatchReleaseDetailRecord,
   PatchReleaseSummaryRecord,
 } from "@mlbb/db/queries/patches";
+import type { PatchSnapshotInput } from "../src/contracts/patches.ts";
 import {
+  ApiConflictError,
   ApiDataAccessError,
   ApiValidationError,
 } from "../src/internal/errors.ts";
@@ -27,6 +31,7 @@ jest.mock("@mlbb/db/queries/patches", () => ({
 const findLatestMock = jest.mocked(findLatestPatchRelease);
 const findByLabelMock = jest.mocked(findPatchReleaseByLabel);
 const listChangesMock = jest.mocked(listPatchChanges);
+const upsertSnapshotMock = jest.mocked(upsertPatchSnapshot);
 
 const release: PatchReleaseSummaryRecord = {
   id: "patch-1",
@@ -50,6 +55,31 @@ const change: PatchChangeRecord = {
   created_at: new Date("2026-01-01T12:00:00.000Z"),
 };
 
+const detail: PatchReleaseDetailRecord = {
+  ...release,
+  patch_changes: [change],
+};
+
+const snapshot: PatchSnapshotInput = {
+  label: "Patch 1.0",
+  version: "1.0",
+  source: "test",
+  sourceUrl: "https://example.com/patch-1",
+  publishedAt: "2026-01-01T00:00:00.000Z",
+  capturedAt: "2026-01-02T00:00:00.000Z",
+  notes: "Release notes",
+  replaceChanges: true,
+  changes: [
+    {
+      subjectType: "hero",
+      subjectIdentifier: "Alyus",
+      changeType: "buff",
+      summary: "Alyus was buffed.",
+      excerpt: null,
+    },
+  ],
+};
+
 function makeChange(id: string): PatchChangeRecord {
   return { ...change, id };
 }
@@ -70,6 +100,7 @@ beforeEach(() => {
   findLatestMock.mockResolvedValue(null);
   findByLabelMock.mockResolvedValue(null);
   listChangesMock.mockResolvedValue([]);
+  upsertSnapshotMock.mockResolvedValue(detail);
 });
 
 describe("patchesApi", () => {
@@ -164,7 +195,56 @@ describe("patchesApi", () => {
     );
   });
 
-  it("exposes no mutation method", () => {
-    expect("upsertSnapshot" in patchesApi).toBe(false);
+  it("validates and converts a snapshot before one database invocation", async () => {
+    const result = await patchesApi.upsertSnapshot(snapshot);
+
+    expect(upsertSnapshotMock).toHaveBeenCalledTimes(1);
+    expect(upsertSnapshotMock).toHaveBeenCalledWith({
+      ...snapshot,
+      publishedAt: new Date("2026-01-01T00:00:00.000Z"),
+      capturedAt: new Date("2026-01-02T00:00:00.000Z"),
+    });
+    expect(result.patch_changes[0]?.created_at).toBe(
+      "2026-01-01T12:00:00.000Z",
+    );
+  });
+
+  it("passes explicit non-replacement semantics to persistence", async () => {
+    await patchesApi.upsertSnapshot({
+      ...snapshot,
+      replaceChanges: false,
+    });
+
+    expect(upsertSnapshotMock).toHaveBeenCalledWith(
+      expect.objectContaining({ replaceChanges: false }),
+    );
+  });
+
+  it("rejects invalid snapshots before starting persistence", async () => {
+    await expect(
+      patchesApi.upsertSnapshot({
+        ...snapshot,
+        replaceChanges: "yes",
+        arbitrary: true,
+      } as never),
+    ).rejects.toBeInstanceOf(ApiValidationError);
+    expect(upsertSnapshotMock).not.toHaveBeenCalled();
+  });
+
+  it("translates snapshot conflicts to the public conflict error", async () => {
+    upsertSnapshotMock.mockRejectedValue(
+      new DatabaseConflictError("duplicate patch change"),
+    );
+
+    await expect(patchesApi.upsertSnapshot(snapshot)).rejects.toBeInstanceOf(
+      ApiConflictError,
+    );
+  });
+
+  it("exposes only the named snapshot mutation", () => {
+    expect(patchesApi.upsertSnapshot).toEqual(expect.any(Function));
+    expect(patchesApi).not.toHaveProperty("create");
+    expect(patchesApi).not.toHaveProperty("update");
+    expect(patchesApi).not.toHaveProperty("delete");
   });
 });

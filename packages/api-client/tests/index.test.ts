@@ -5,7 +5,9 @@ jest.mock("../src/services/emblems.ts", () => ({ emblemsApi: {} }));
 jest.mock("../src/services/heroes.ts", () => ({ heroesApi: {} }));
 jest.mock("../src/services/home.ts", () => ({ homeApi: {} }));
 jest.mock("../src/services/items.ts", () => ({ itemsApi: {} }));
-jest.mock("../src/services/patches.ts", () => ({ patchesApi: {} }));
+jest.mock("../src/services/patches.ts", () => ({
+  patchesApi: { upsertSnapshot: jest.fn() },
+}));
 jest.mock("../src/services/statistics.ts", () => ({ statisticsApi: {} }));
 
 describe("server runtime facade", () => {
@@ -27,10 +29,13 @@ describe("server runtime facade", () => {
     ]);
   });
 
-  it("does not expose a patch mutation or internal helpers", async () => {
+  it("exposes only the named mutation and no internal helpers", async () => {
     const runtime = await import("../src/index.ts");
 
-    expect(runtime.patchesApi).not.toHaveProperty("upsertSnapshot");
+    expect(runtime.patchesApi).toHaveProperty("upsertSnapshot");
+    expect(runtime.patchesApi).not.toHaveProperty("create");
+    expect(runtime.patchesApi).not.toHaveProperty("update");
+    expect(runtime.patchesApi).not.toHaveProperty("delete");
     expect(runtime).not.toHaveProperty("mapPatchChange");
     expect(runtime).not.toHaveProperty("decodeCursor");
     expect(runtime).not.toHaveProperty("translateDatabaseError");
