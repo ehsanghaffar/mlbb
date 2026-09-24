@@ -9,7 +9,7 @@ import type {
   SingleHeroCounter,
 } from "@mlbb/shared/types/mlbb-data";
 import { cn } from "@mlbb/shared/utils";
-import { useIsMobile } from "@mlbb/shared/hooks/use-mobile";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 const tierStyles: Record<string, string> = {
   SS: "border-draft-amber/50 bg-draft-amber text-rich-black",

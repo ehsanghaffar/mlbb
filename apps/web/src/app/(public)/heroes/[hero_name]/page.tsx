@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { HeroHeader } from "@/components/hero/hero-header";
 import { HeroMatchups } from "@/components/hero/hero-stats-table";
-import { fetchLatestPatchRelease, fetchOwnHeroByName, fetchPatchChangesByHero } from "@mlbb/db/actions/own-api";
+import { heroesApi, patchesApi } from "@mlbb/api-client/endpoints";
 import { notFound } from "next/navigation";
 import { HeroSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 
@@ -9,29 +9,32 @@ type Props = {
   params: Promise<{ hero_name: string }>;
 };
 
+// Helper function to fetch hero data - shared between generateMetadata and page
+async function getHeroData(hero_name: string) {
+  try {
+    const hero = await heroesApi.getByName(hero_name);
+    if (!hero || !hero.data || hero.data.hero_name !== hero_name) {
+      return null;
+    }
+    return hero.data;
+  } catch (error) {
+    console.error("Failed to load hero data:", error);
+    return null;
+  }
+}
+
 // Dynamic metadata for hero pages - critical for SEO
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { hero_name } = await params;
-  let hero = null;
+  const heroData = await getHeroData(hero_name);
 
-  try {
-    hero = await fetchOwnHeroByName(hero_name);
-  } catch (error) {
-    console.error("Failed to load hero metadata:", error);
+  if (!heroData) {
     return {
       title: `${hero_name} - راهنمای هیرو | MLBB Hub`,
       description: "اطلاعات این هیرو در حال حاضر در دسترس نیست، لطفاً دوباره تلاش کنید.",
     };
   }
 
-  if (!hero || !hero.data) {
-    return {
-      title: `${hero_name} - راهنمای هیرو | MLBB Hub`,
-      description: "اطلاعات این هیرو در حال حاضر در دسترس نیست، لطفاً دوباره تلاش کنید.",
-    };
-  }
-
-  const heroData = hero.data;
   const roleText = heroData.role?.join(" / ") || "";
   const laneText = heroData.lane?.join(" / ") || "";
   const tierText = heroData.tier || "";
@@ -93,36 +96,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function HeroDetailPage({ params }: Props) {
   const { hero_name } = await params;
 
-  let hero = null;
-  let errorMessage: string | null = null;
+  // Fetch hero data once - this will be cached by Next.js
+  const heroData = await getHeroData(hero_name);
 
-  try {
-    hero = await fetchOwnHeroByName(hero_name);
-  } catch (error) {
-    console.error("Failed to load hero data:", error);
-    errorMessage = "اطلاعات این هیرو در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";
-  }
-
-  if (!hero || !hero.data || hero.data.hero_name !== hero_name) {
-    if (errorMessage) {
-      return (
-        <main className="flex-1 min-h-screen bg-background">
-          <div className="max-w-350 mx-auto px-4 lg:px-8 py-12">
-            <div className="rounded-3xl border border-amber-400/20 bg-amber-500/10 p-8 text-center text-amber-100">
-              <h1 className="mb-4 text-2xl font-bold">اطلاعات قابل بارگذاری نیست</h1>
-              <p className="text-sm text-amber-100/80">{errorMessage}</p>
-            </div>
-          </div>
-        </main>
-      );
-    }
-
+  if (!heroData) {
     return notFound();
   }
 
-  const heroData = hero.data;
-  const patchChanges = await fetchPatchChangesByHero(heroData.hero_name);
-  const latestRelease = await fetchLatestPatchRelease();
+  // Fetch patch data in parallel
+  const [patchChanges, latestRelease] = await Promise.all([
+    patchesApi.getByHero(heroData.hero_name),
+    patchesApi.getLatest(),
+  ]);
 
   const breadcrumbs = [
     { name: "خانه", url: "https://mlbbhub.ir" },

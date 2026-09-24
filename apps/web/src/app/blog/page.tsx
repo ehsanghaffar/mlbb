@@ -6,7 +6,7 @@ import Image from "next/image";
 import { Search, Clock } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getAllPosts, getFeaturedPost, getCategories } from "@mlbb/shared/blog";
+import { getAllPosts, getFeaturedPost, getCategories } from "@/lib/blog";
 
 export const metadata: Metadata = {
   title: "وبلاگ و راهنما – آموزش و استراتژی موبایل لجندز | MLBB Hub",

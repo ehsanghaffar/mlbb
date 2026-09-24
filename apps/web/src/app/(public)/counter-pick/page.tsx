@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fetchOwnCounterPickData } from "@mlbb/db/actions/own-api";
+import { heroesApi, counterPickApi } from "@mlbb/api-client/endpoints";
 import { CounterPickClient } from "@/components/counter-pick/counter-pick-client";
 
 export const metadata: Metadata = {
@@ -10,7 +10,8 @@ export const metadata: Metadata = {
 
 async function loadCounterPickData() {
   try {
-    return { heroes: await fetchOwnCounterPickData(), errorMessage: null };
+    const data = await counterPickApi.getAll();
+    return { heroes: data.data, errorMessage: null };
   } catch (error) {
     console.error("Failed to load counter pick data:", error);
     return {

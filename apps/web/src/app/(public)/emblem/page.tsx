@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fetchOwnEmblems } from "@mlbb/db/actions/own-api";
+import { emblemsApi } from "@mlbb/api-client/endpoints";
 import type { Emblem } from "@mlbb/shared/types/mlbb-data";
 import { EmblemDirectory } from "@/components/emblem/emblem-directory";
 
@@ -13,7 +13,7 @@ export default async function EmblemPage() {
   let errorMessage: string | null = null;
 
   try {
-    emblems = (await fetchOwnEmblems()).data;
+    emblems = (await emblemsApi.getAll()).data;
   } catch (error) {
     console.error("Failed to load emblems directory:", error);
     errorMessage = "اطلاعات امبلم‌ها در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";

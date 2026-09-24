@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { TierListSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
-import { fetchOwnHeroTierData } from "@mlbb/db/actions/own-api";
+import { tierApi } from "@mlbb/api-client/endpoints";
 import { HeroTier } from "@mlbb/shared/types/mlbb-data";
 
 export const metadata: Metadata = {
@@ -55,7 +55,7 @@ export default async function HeroTierLayout({
   let heroes: HeroTier[] = []
 
   try {
-    const data = await fetchOwnHeroTierData();
+    const data = await tierApi.getList();
     heroes = data.data.heroes || []
   } catch (error) {
     console.error("Failed to fetch heroes for structured data:", error);

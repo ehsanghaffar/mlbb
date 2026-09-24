@@ -189,6 +189,65 @@ export function ArticleSchema({
   );
 }
 
+// ArticleSchema for BlogPost object
+interface BlogPost {
+  title: string;
+  slug: string;
+  excerpt: string;
+  author: {
+    name: string;
+    role: string;
+    image: string;
+    bio?: string;
+  };
+  date: string;
+  category: string;
+  tags: string[];
+  image: string;
+  featured?: boolean;
+  published: boolean;
+  content: string;
+  contentHtml: string;
+  readingTime: string;
+}
+
+export function ArticleSchemaPost({ post }: { post: BlogPost }) {
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: post.title,
+    description: post.excerpt,
+    author: {
+      "@type": "Person",
+      name: post.author.name,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "MLBB Hub",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://mlbbhub.ir/mlbbhub.png",
+      },
+    },
+    datePublished: post.date,
+    dateModified: post.date,
+    image: post.image || "https://mlbbhub.ir/mlbbhub.png",
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://mlbbhub.ir/blog/${post.slug}`,
+    },
+    articleSection: post.category || "Gaming",
+    inLanguage: "fa",
+  };
+
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+    />
+  );
+}
+
 // HowTo Schema - for game guides
 interface HowToStep {
   name: string;

@@ -76,3 +76,28 @@ export const mockHeroesApiResponse = mockHeroesData.map((hero) => ({
   score: hero.score,
 }))
 
+describe('test-data', () => {
+  it('should export mock hero data', () => {
+    expect(mockHeroData.heroName).toBe('Ling')
+    expect(mockHeroData.tier).toBe('SS')
+    expect(mockHeroData.score).toBe(950.5)
+  })
+
+  it('should export mock heroes array', () => {
+    expect(mockHeroesData).toHaveLength(3)
+    expect(mockHeroesData[0]?.heroName).toBe('Ling')
+    expect(mockHeroesData[1]?.heroName).toBe('Khufra')
+    expect(mockHeroesData[2]?.heroName).toBe('Lunox')
+  })
+
+  it('should export mock hero API response', () => {
+    expect(mockHeroApiResponse.hero_name).toBe('Ling')
+    expect(mockHeroApiResponse.tier).toBe('SS')
+  })
+
+  it('should export mock heroes API response with correct mapping', () => {
+    expect(mockHeroesApiResponse).toHaveLength(3)
+    expect(mockHeroesApiResponse[0]?.hero_name).toBe('Ling')
+    expect(mockHeroesApiResponse[0]?.role).toEqual(['Assassin'])
+  })
+})

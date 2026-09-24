@@ -1,5 +1,5 @@
 import type { HeroTier } from "@mlbb/shared/types/mlbb-data";
-import { fetchOwnHeroTierData, fetchLatestPatchRelease } from "@mlbb/db/actions/own-api";
+import { tierApi, patchesApi } from "@mlbb/api-client/endpoints";
 import { HeroTierClient } from "@/components/hero-tier/hero-tier-client";
 
 // SSR: Fetch data on the server for SEO - crawlers see full content immediately
@@ -12,8 +12,8 @@ export default async function HeroTierPage() {
   let errorMessage: string | null = null;
 
   try {
-    const data = await fetchOwnHeroTierData();
-    patchRelease = await fetchLatestPatchRelease();
+    const data = await tierApi.getList();
+    patchRelease = await patchesApi.getLatest();
     heroes = data?.data ?? heroes;
   } catch (error) {
     console.error("Failed to load hero tier data:", error);
