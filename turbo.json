@@ -9,27 +9,36 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     },
     "@mlbb/web#build": {
+      "dependsOn": ["@mlbb/api-client#build", "@mlbb/db#build"],
       "env": [
         "NEXT_PUBLIC_APP_URL",
-        "AUTH_SECRET",
+        "NEXT_PUBLIC_API_URL",
         "AUTH_GOOGLE_ID",
-        "AUTH_GOOGLE_SECRET",
-        "RAPID_API_KEY",
-        "REDIS_URL",
-        "MLBB_DATABASE_POSTGRES_URL",
-        "MLBB_DATABASE_PRISMA_DATABASE_URL",
-        "DATABASE_URL",
-        "CACHE_ENABLED",
-        "CACHE_REFRESH_INTERVAL",
-        "CACHE_REFRESH_CRON",
-        "SCHEDULER_TYPE",
-        "LOG_CACHE_EVENTS"
+        "AUTH_GOOGLE_SECRET"
       ],
       "outputs": [".next/**", "!.next/cache/**"]
     },
+    "@mlbb/api#build": {
+      "dependsOn": ["@mlbb/db#build", "@mlbb/api-client#build"],
+      "env": [
+        "NODE_ENV",
+        "DATABASE_URL",
+        "MLBB_DATABASE_POSTGRES_URL",
+        "MLBB_DATABASE_PRISMA_DATABASE_URL",
+        "AUTH_SECRET",
+        "AUTH_GOOGLE_ID",
+        "AUTH_GOOGLE_SECRET",
+        "FRONTEND_URL",
+        "PORT"
+      ],
+      "outputs": ["dist/**"]
+    },
     "@mlbb/db#build": {
       "env": ["NODE_ENV", "DATABASE_URL", "MLBB_DATABASE_POSTGRES_URL", "MLBB_DATABASE_PRISMA_DATABASE_URL"],
-      "outputs": ["src/generated/**"]
+      "outputs": ["generated/**"]
+    },
+    "@mlbb/api-client#build": {
+      "outputs": []
     },
     "dev": {
       "cache": false,
