@@ -4,8 +4,7 @@
   "private": true,
   "exports": {
     "./client": "./src/client.ts",
-    "./actions/own-api": "./src/actions/own-api.actions.ts",
-    "./generated/client": "./src/generated/client/index.js"
+    "./actions/own-api": "./src/actions/own-api.actions.ts"
   },
   "scripts": {
     "build": "prisma generate",
@@ -29,6 +28,7 @@
   "devDependencies": {
     "@mlbb/typescript-config": "workspace:*",
     "@types/node": "^20.19.27",
+    "eslint": "^9.39.2",
     "prisma": "^7.9.1",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",

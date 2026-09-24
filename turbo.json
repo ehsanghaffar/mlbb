@@ -29,7 +29,7 @@
     },
     "@mlbb/db#build": {
       "env": ["NODE_ENV", "DATABASE_URL", "MLBB_DATABASE_POSTGRES_URL", "MLBB_DATABASE_PRISMA_DATABASE_URL"],
-      "outputs": ["src/generated/**"]
+      "outputs": ["generated/**"]
     },
     "dev": {
       "cache": false,
