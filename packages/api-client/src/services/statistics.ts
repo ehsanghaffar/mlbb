@@ -16,7 +16,7 @@ import {
   statisticLeaderInputSchema,
   statisticListInputSchema,
 } from "../contracts/statistics.ts";
-import { executeDatabaseRead } from "../internal/execution.ts";
+import { executeDatabaseOperation } from "../internal/execution.ts";
 import {
   mapStatistic,
   mapStatisticLeader,
@@ -26,7 +26,7 @@ import { parseInput } from "../internal/service.ts";
 
 async function list(input: StatisticListInput): Promise<Page<StatisticDto>> {
   const parsedInput = parseInput(statisticListInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     listStatistics({
       ...parsedInput,
       cursor: decodeNumericCursor(parsedInput.cursor),
@@ -40,7 +40,7 @@ async function getLatest(
   input: StatisticLatestInput,
 ): Promise<StatisticDto | null> {
   const parsedInput = parseInput(statisticLatestInputSchema, input);
-  const record = await executeDatabaseRead(() =>
+  const record = await executeDatabaseOperation(() =>
     findLatestStatistic({
       heroId: parsedInput.heroId,
       rankId: parsedInput.rankId,
@@ -55,7 +55,7 @@ async function getLeaders(
   input: StatisticLeaderInput,
 ): Promise<StatisticLeaderDto[]> {
   const parsedInput = parseInput(statisticLeaderInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     listStatisticLeaders({
       rankId: parsedInput.rankId,
       timeframeId: parsedInput.timeframeId,

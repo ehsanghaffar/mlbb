@@ -26,7 +26,7 @@ import {
   heroListInputSchema,
   heroMatchupListInputSchema,
 } from "../contracts/heroes.ts";
-import { executeDatabaseRead } from "../internal/execution.ts";
+import { executeDatabaseOperation } from "../internal/execution.ts";
 import {
   mapCounterOption,
   mapHeroBatchResult,
@@ -40,7 +40,7 @@ import { patchesApi } from "./patches.ts";
 
 async function list(input: HeroListInput = {}): Promise<Page<HeroSummaryDto>> {
   const parsedInput = parseInput(heroListInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     listHeroes({
       ...parsedInput,
       cursor: decodeNumericCursor(parsedInput.cursor),
@@ -54,7 +54,7 @@ async function getByName(
   input: HeroDetailInput,
 ): Promise<HeroDetailDto | null> {
   const parsedInput = parseInput(heroDetailInputSchema, input);
-  const record = await executeDatabaseRead(() =>
+  const record = await executeDatabaseOperation(() =>
     findHeroByName(parsedInput.hero),
   );
 
@@ -66,7 +66,7 @@ async function getBatch(input: HeroBatchInput): Promise<HeroBatchResultDto> {
   const names = [
     ...new Set(parsedInput.names.map((name) => name.trim().toLowerCase())),
   ];
-  const result = await executeDatabaseRead(() => findHeroesByNames(names));
+  const result = await executeDatabaseOperation(() => findHeroesByNames(names));
 
   return mapHeroBatchResult(result);
 }
@@ -75,7 +75,7 @@ async function getCounterOptions(
   input: CounterOptionsInput = {},
 ): Promise<CounterOptionDto[]> {
   const parsedInput = parseInput(counterOptionsInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     findCounterOptions(parsedInput.limit),
   );
 
@@ -86,7 +86,7 @@ async function getMatchups(
   input: HeroMatchupListInput,
 ): Promise<Page<HeroRelationDto>> {
   const parsedInput = parseInput(heroMatchupListInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     findHeroMatchups({
       ...parsedInput,
       cursor: decodeNumericCursor(parsedInput.cursor),
@@ -102,7 +102,7 @@ async function getMatchups(
 
 async function getPageData(input: HeroDetailInput): Promise<HeroPageDataDto> {
   const parsedInput = parseInput(heroDetailInputSchema, input);
-  const record = await executeDatabaseRead(() =>
+  const record = await executeDatabaseOperation(() =>
     findHeroByName(parsedInput.hero),
   );
 

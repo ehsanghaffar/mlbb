@@ -9,14 +9,14 @@ import {
   emblemDetailInputSchema,
   emblemListInputSchema,
 } from "../contracts/emblems.ts";
-import { executeDatabaseRead } from "../internal/execution.ts";
+import { executeDatabaseOperation } from "../internal/execution.ts";
 import { mapEmblem } from "../internal/mappers/emblems.ts";
 import { createPage, decodeNumericCursor } from "../internal/pagination.ts";
 import { parseInput } from "../internal/service.ts";
 
 async function list(input: EmblemListInput = {}): Promise<Page<EmblemDto>> {
   const parsedInput = parseInput(emblemListInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     listEmblems({
       ...parsedInput,
       cursor: decodeNumericCursor(parsedInput.cursor),
@@ -28,7 +28,7 @@ async function list(input: EmblemListInput = {}): Promise<Page<EmblemDto>> {
 
 async function getById(input: EmblemDetailInput): Promise<EmblemDto | null> {
   const parsedInput = parseInput(emblemDetailInputSchema, input);
-  const record = await executeDatabaseRead(() =>
+  const record = await executeDatabaseOperation(() =>
     findEmblemById(parsedInput.id),
   );
 

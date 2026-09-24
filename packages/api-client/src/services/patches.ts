@@ -2,6 +2,7 @@ import {
   findLatestPatchRelease,
   findPatchReleaseByLabel,
   listPatchChanges,
+  upsertPatchSnapshot,
 } from "@mlbb/db/queries/patches";
 import type {
   PatchChangeRecord,
@@ -15,14 +16,16 @@ import type {
   PatchDetailDto,
   PatchLatestInput,
   PatchReleaseInput,
+  PatchSnapshotInput,
   PatchSummaryDto,
 } from "../contracts/patches.ts";
 import {
   patchChangeListInputSchema,
   patchLatestInputSchema,
   patchReleaseInputSchema,
+  patchSnapshotInputSchema,
 } from "../contracts/patches.ts";
-import { executeDatabaseRead } from "../internal/execution.ts";
+import { executeDatabaseOperation } from "../internal/execution.ts";
 import {
   mapPatchChange,
   mapPatchChangeWithRelease,
@@ -47,7 +50,7 @@ async function getLatest(
   input: PatchLatestInput = { includeChanges: false },
 ): Promise<PatchSummaryDto | PatchDetailDto | null> {
   const parsedInput = parseInput(patchLatestInputSchema, input);
-  const release = await executeDatabaseRead(() =>
+  const release = await executeDatabaseOperation(() =>
     findLatestPatchRelease(parsedInput.includeChanges),
   );
 
@@ -65,7 +68,7 @@ async function getByLabel(
   input: PatchReleaseInput,
 ): Promise<PatchSummaryDto | PatchDetailDto | null> {
   const parsedInput = parseInput(patchReleaseInputSchema, input);
-  const release = await executeDatabaseRead(() =>
+  const release = await executeDatabaseOperation(() =>
     findPatchReleaseByLabel(parsedInput.label, parsedInput.includeChanges),
   );
 
@@ -83,7 +86,7 @@ async function listChanges(
   input: PatchChangeListInput = {},
 ): Promise<Page<PatchChangeDto> | Page<PatchChangeWithReleaseDto>> {
   const parsedInput = parseInput(patchChangeListInputSchema, input);
-  const records = await executeDatabaseRead(() =>
+  const records = await executeDatabaseOperation(() =>
     listPatchChanges({
       ...parsedInput,
       cursor: decodeStringCursor(parsedInput.cursor),
@@ -107,8 +110,31 @@ async function listChanges(
   );
 }
 
+async function upsertSnapshot(
+  input: PatchSnapshotInput,
+): Promise<PatchDetailDto> {
+  const parsedInput = parseInput(patchSnapshotInputSchema, input);
+  const record = await executeDatabaseOperation(() =>
+    upsertPatchSnapshot({
+      ...parsedInput,
+      publishedAt:
+        parsedInput.publishedAt === undefined ||
+        parsedInput.publishedAt === null
+          ? parsedInput.publishedAt
+          : new Date(parsedInput.publishedAt),
+      capturedAt:
+        parsedInput.capturedAt === undefined
+          ? undefined
+          : new Date(parsedInput.capturedAt),
+    }),
+  );
+
+  return mapPatchDetail(record);
+}
+
 export const patchesApi = {
   getLatest,
   getByLabel,
   listChanges,
+  upsertSnapshot,
 } as const;
