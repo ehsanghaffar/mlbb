@@ -34,6 +34,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       return undefined as T
     }
 
+    console.log("res", response.json())
     return response.json()
   } catch (error) {
     // Network error or other fetch failure - return a structured error
