@@ -187,6 +187,20 @@ describe("runtime mappers", () => {
     ]);
   });
 
+  it("normalizes legacy speciality labels", () => {
+    const summary = mapHeroSummary(
+      createHeroSummary({
+        speciality: ["Crowd Control", "Magic Damage", "Mixed Damage"],
+      }),
+    );
+
+    expect(summary.speciality).toEqual([
+      "CrowdControl",
+      "MagicDamage",
+      "MixedDamage",
+    ]);
+  });
+
   it("maps hero details, relations, dates, and persisted JSON safely", () => {
     const record = createHeroDetail({
       statistics: [
@@ -227,6 +241,10 @@ describe("runtime mappers", () => {
     ).toEqual([
       { label: "critical Damage", value: "15" },
       { label: "nested: value", value: "true" },
+    ]);
+    expect(mapEmblemAttributes(["HP +500", "ATK +20"])).toEqual([
+      { label: "Attribute 1", value: "HP +500" },
+      { label: "Attribute 2", value: "ATK +20" },
     ]);
   });
 
