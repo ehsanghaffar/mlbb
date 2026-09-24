@@ -1,6 +1,22 @@
 "use server";
 
-import {prisma} from "../client.ts";
+import { DatabaseNotFoundError } from "../errors.ts";
+import {
+  findCounterOptions,
+  findHeroByName,
+  findHeroesByNames,
+  HERO_BATCH_MAX_NAMES,
+  HERO_LIST_MAX_LIMIT,
+  listHeroes,
+  type HeroDetailRecord,
+  type HeroSummaryRecord,
+} from "../queries/heroes.ts";
+import { listEmblems } from "../queries/emblems.ts";
+import {
+  findLatestPatchRelease as queryLatestPatchRelease,
+  findPatchReleaseByLabel as queryPatchReleaseByLabel,
+  listPatchChanges,
+} from "../queries/patches.ts";
 import {
   HeroTier,
   HeroTiersResponse,
@@ -68,17 +84,7 @@ function normalizeEmblemAttributes(value: unknown): Emblem["attributes"] {
   return attributes.slice(0, 12);
 }
 
-function toHeroTier(hero: {
-  id: number;
-  hero_name: string;
-  img_src: string;
-  role: unknown;
-  lane: unknown;
-  speciality: unknown;
-  tier: string;
-  previous_tier?: string | null;
-  score: number;
-}): HeroTier {
+function toHeroTier(hero: HeroSummaryRecord): HeroTier {
   return {
     hero_id: hero.id,
     hero_name: hero.hero_name,
@@ -93,17 +99,7 @@ function toHeroTier(hero: {
 }
 
 export async function fetchOwnHomeData(): Promise<MLBBHomeData> {
-  const heroes = await prisma.hero.findMany({
-    orderBy: { score: "desc" },
-    take: 6,
-    select: {
-      id: true,
-      hero_name: true,
-      img_src: true,
-      tier: true,
-      score: true,
-    },
-  });
+  const heroes = await listHeroes({ limit: 6, sort: "score_desc" });
 
   return {
     success: true,
@@ -141,19 +137,9 @@ export async function fetchOwnHomeData(): Promise<MLBBHomeData> {
 }
 
 export async function fetchOwnHeroTierData(): Promise<HeroTiersResponse> {
-  const heroes = await prisma.hero.findMany({
-    orderBy: { score: "desc" },
-    select: {
-      id: true,
-      hero_name: true,
-      img_src: true,
-      role: true,
-      lane: true,
-      speciality: true,
-      tier: true,
-      previous_tier: true,
-      score: true,
-    },
+  const heroes = await listHeroes({
+    limit: HERO_LIST_MAX_LIMIT,
+    sort: "score_desc",
   });
 
   return {
@@ -167,32 +153,7 @@ export async function fetchOwnHeroTierData(): Promise<HeroTiersResponse> {
 }
 
 export async function fetchOwnCounterPickData(): Promise<CounterPickHero[]> {
-  const heroes = await prisma.hero.findMany({
-    orderBy: { hero_name: "asc" },
-    select: {
-      id: true,
-      hero_name: true,
-      img_src: true,
-      role: true,
-      lane: true,
-      tier: true,
-      score: true,
-      relations: {
-        where: { type: "weak_against" },
-        orderBy: { weighted_score: "desc" },
-        select: {
-          related_hero_id: true,
-          hero_name: true,
-          img_src: true,
-          role: true,
-          lane: true,
-          speciality: true,
-          weighted_score: true,
-          tier: true,
-        },
-      },
-    },
-  });
+  const heroes = await findCounterOptions();
 
   return heroes.map((hero) => ({
     id: hero.id,
@@ -202,7 +163,7 @@ export async function fetchOwnCounterPickData(): Promise<CounterPickHero[]> {
     lane: parseLaneArray(hero.lane),
     tier: hero.tier,
     score: hero.score,
-    counters: hero.relations.map((relation): SingleHeroCounter => ({
+    counters: hero.counters.map((relation): SingleHeroCounter => ({
       id: relation.related_hero_id,
       hero_name: relation.hero_name,
       img_src: relation.img_src,
@@ -215,31 +176,7 @@ export async function fetchOwnCounterPickData(): Promise<CounterPickHero[]> {
   }));
 }
 
-export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
-  const heroName = hero.trim().toLowerCase();
-  const record = await prisma.hero.findFirst({
-    where: {
-      hero_name: {
-        equals: heroName,
-        mode: "insensitive",
-      },
-    },
-    include: {
-      statistics: true,
-      relations: true,
-      skills: true,
-      extra_skills: true,
-      ranks: true,
-      discussion_posts: true,
-      related_heroes: true,
-      guides: { include: { builds: true } },
-    },
-  });
-
-  if (!record) {
-    throw new Error("Hero not found");
-  }
-
+function toSingleHero(record: HeroDetailRecord): SingleHero {
   return {
     success: true,
     message: "Fetched from own API",
@@ -385,23 +322,37 @@ export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
   };
 }
 
+export async function fetchOwnHeroByName(hero: string): Promise<SingleHero> {
+  const record = await findHeroByName(hero);
+
+  if (!record) throw new DatabaseNotFoundError();
+
+  return toSingleHero(record);
+}
+
 export async function fetchOwnHeroesBatch(heroes: string[]): Promise<{
   success: boolean;
   data: { heroes: Array<unknown>; count: number };
 }> {
-  const results = await Promise.all(heroes.map(async (hero) => {
-    try {
-      return await fetchOwnHeroByName(hero);
-    } catch {
-      return null;
-    }
-  }));
+  const { records } = await findHeroesByNames(heroes);
+  const recordsByName = new Map(
+    records.map((record) => [record.hero_name.trim().toLowerCase(), record]),
+  );
+  const results = heroes
+    .map((hero) => hero.trim().toLowerCase())
+    .filter((hero) => hero.length > 0)
+    .slice(0, HERO_BATCH_MAX_NAMES)
+    .map((hero) => {
+      const record = recordsByName.get(hero);
+      return record ? toSingleHero(record) : null;
+    })
+    .filter((hero): hero is SingleHero => hero !== null);
 
   return {
     success: true,
     data: {
-      heroes: results.filter(Boolean),
-      count: results.filter(Boolean).length,
+      heroes: results,
+      count: results.length,
     },
   };
 }
@@ -411,15 +362,7 @@ export async function fetchOwnEmblems(): Promise<{
   message: string;
   data: Emblem[];
 }> {
-  const emblems = await prisma.emblem.findMany({
-    orderBy: [{ name: "asc" }, { id: "asc" }],
-    select: {
-      id: true,
-      name: true,
-      img_src: true,
-      attributes: true,
-    },
-  });
+  const emblems = await listEmblems({ limit: 200 });
 
   return {
     success: true,
@@ -433,58 +376,19 @@ export async function fetchOwnEmblems(): Promise<{
   };
 }
 
-// Patch release and metadata functions
 export async function fetchLatestPatchRelease() {
-  const release = await prisma.patchRelease.findFirst({
-    orderBy: { captured_at: "desc" },
-    include: { patch_changes: true },
-  });
-
-  if (!release) return null;
-
-  return {
-    id: release.id,
-    label: release.label,
-    version: release.version,
-    source: release.source,
-    source_url: release.source_url,
-    published_at: release.published_at,
-    captured_at: release.captured_at,
-    notes: release.notes,
-    patch_changes: release.patch_changes,
-  };
+  return queryLatestPatchRelease(true);
 }
 
 export async function fetchPatchReleaseByLabel(label: string) {
-  const release = await prisma.patchRelease.findUnique({
-    where: { label },
-    include: { patch_changes: true },
-  });
-
-  if (!release) return null;
-
-  return {
-    id: release.id,
-    label: release.label,
-    version: release.version,
-    source: release.source,
-    source_url: release.source_url,
-    published_at: release.published_at,
-    captured_at: release.captured_at,
-    notes: release.notes,
-    patch_changes: release.patch_changes,
-  };
+  return queryPatchReleaseByLabel(label, true);
 }
 
 export async function fetchPatchChangesByHero(heroName: string) {
-  const changes = await prisma.patchChange.findMany({
-    where: {
-      subject_type: "hero",
-      subject_identifier: heroName,
-    },
-    include: { patch_release: true },
-    orderBy: { created_at: "desc" },
+  return listPatchChanges({
+    subjectType: "hero",
+    subjectIdentifier: heroName,
+    includeRelease: true,
+    limit: 200,
   });
-
-  return changes;
 }
