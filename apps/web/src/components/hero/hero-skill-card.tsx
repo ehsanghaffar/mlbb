@@ -20,33 +20,7 @@ interface TranslatedSkill {
 
 export default function SkillCard({ skill }: SkillCardProps) {
   const [expanded, setExpanded] = useState(false);
-  const [translatedSkill, setTranslatedSkill] = useState<TranslatedSkill | null>(null);
   const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    const translateSkills = async () => {
-      try {
-        setIsLoading(true);
-        const result = await translateSkillData({
-          skill_name: skill.skill_name,
-          skill_type: skill.skill_type,
-          skill_description: skill.skill_description,
-        });
-        setTranslatedSkill(result);
-      } catch (error) {
-        console.error("Error translating skill:", error);
-        setTranslatedSkill({
-          translated_name: skill.skill_name,
-          translated_type: skill.skill_type,
-          translated_description: skill.skill_description,
-        });
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    translateSkills();
-  }, [skill]);
 
   const getSkillKeyColor = (key: string) => {
     const keyUpper = key.toUpperCase();
@@ -154,7 +128,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
               "transition-colors duration-300",
               "group-hover:text-white"
             )}>
-              { isLoading ? "در حال بارگذاری..." : translatedSkill?.translated_name || skill.skill_name}
+              {skill.skill_name}
             </CardTitle>
 
             {/* Type badge inline */}
@@ -167,7 +141,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
                 "transition-colors duration-300",
                 "group-hover:bg-white/15"
               )}>
-                { isLoading ? "در حال بارگذاری..." : translatedSkill?.translated_type || skill.skill_type}
+                { skill.skill_type}
               </span>
             </div>
           </div>
@@ -179,7 +153,7 @@ export default function SkillCard({ skill }: SkillCardProps) {
             expanded ? "line-clamp-none" : "line-clamp-2"
           )}>
             {
-              isLoading ? "در حال بارگذاری ترجمه..." : translatedSkill?.translated_description || skill.skill_description
+              skill.skill_description
             }
           </CardDescription>
         </CardHeader>

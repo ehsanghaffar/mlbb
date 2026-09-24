@@ -1,20 +1,10 @@
 import { Search } from "lucide-react";
 import Link from "next/link";
-import { authApi } from "@mlbb/api-client/endpoints";
-import { NavUser } from "./nav-user";
 import Image from "next/image";
-import SignInButton from "./sign-in";
 import { SidebarTrigger } from "@mlbb/ui/components/sidebar";
 import { Input } from "@mlbb/ui/components/input";
 
 export async function Header() {
-  let session = null;
-  try {
-    session = await authApi.getSession();
-  } catch (error) {
-    console.error("Failed to get session:", error);
-  }
-
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-deep-navy/95 backdrop-blur-xl">
 
@@ -61,13 +51,6 @@ export async function Header() {
 
           {/* Right side actions */}
           <div className="flex items-center gap-2">
-
-            {/* Auth */}
-            {session?.user ? (
-              <NavUser user={session.user as NonNullable<typeof session.user>} />
-            ) : (
-              <SignInButton />
-            )}
           </div>
         </div>
       </div>

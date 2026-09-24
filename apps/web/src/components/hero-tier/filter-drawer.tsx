@@ -67,7 +67,7 @@ export function FilterDrawer({
             فیلتر
           </span>
           {filterCount > 0 && (
-            <span className="absolute -top-1.5 -end-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-500 text-[10px] font-bold text-white">
+            <span className="absolute -top-1.5 -inset-e-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-cyan-500 text-[10px] font-bold text-white">
               {filterCount}
             </span>
           )}
