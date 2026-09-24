@@ -1,14 +1,15 @@
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL
-
 interface RequestOptions extends RequestInit {
   params?: Record<string, string>
 }
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<T> {
   const { params, headers, ...fetchOptions } = options
-  
-  const url = new URL(`${API_BASE_URL}${path}`)
+
+  // Use relative path for same-origin requests.
+  // In production, the API is served from the same domain (e.g. /api/v1/...).
+  // In development, Next.js rewrites proxy /api/v1/* to the API server.
+  const url = new URL(path, typeof window !== "undefined" ? window.location.origin : "http://localhost")
   if (params) {
     Object.entries(params).forEach(([key, value]) => {
       url.searchParams.append(key, value)
@@ -21,8 +22,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
       headers: {
         "Content-Type": "application/json",
         ...headers
-      },
-      credentials: "include"
+      }
     })
 
     if (!response.ok) {
@@ -40,7 +40,7 @@ async function request<T>(path: string, options: RequestOptions = {}): Promise<T
     // Network error or other fetch failure - return a structured error
     if (error instanceof TypeError && error.message.includes("fetch failed")) {
       // Network error (ECONNREFUSED, etc.) - return a default error response
-      throw new Error(`API unavailable: ${API_BASE_URL}${path}`)
+      throw new Error(`API unavailable: ${path}`)
     }
     throw error
   }

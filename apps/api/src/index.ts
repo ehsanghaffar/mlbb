@@ -1,5 +1,4 @@
 import express, { Express, Router } from "express"
-import cors from "cors"
 import helmet from "helmet"
 import { apiLimiter } from "./middleware/rate-limit.js"
 import { errorHandler } from "./middleware/error-handler.js"
@@ -15,10 +14,8 @@ const app: Express = express()
 const PORT = process.env.PORT || 3001
 
 app.use(helmet())
-app.use(cors({
-  origin: process.env.FRONTEND_URL || "http://localhost:3000",
-  credentials: true
-}))
+// CORS is not needed: the API is served same-origin in production
+// (via Vercel routing) and proxied via Next.js rewrites in development.
 app.use(express.json())
 app.use(apiLimiter)
 
