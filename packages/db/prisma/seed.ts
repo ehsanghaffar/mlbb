@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import 'dotenv/config';
 import { config as loadEnv } from "dotenv";
 // Use generated client directly to avoid resolution issues in dev/test environments
 import { prisma } from "../src/client.ts";
