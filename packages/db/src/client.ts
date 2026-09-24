@@ -2,6 +2,7 @@ import { Pool } from "pg"
 import { attachDatabasePool } from "@vercel/functions"
 import { PrismaPg } from "@prisma/adapter-pg"
 import { PrismaClient } from "../generated/client/client.ts"
+import { getRuntimeDatabaseUrl } from "./database-url.ts"
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
@@ -15,28 +16,13 @@ const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 // the `pg` default to bound connection pressure.
 const POOL_MAX = 7
 
-// The pooled/serverless connection URL documented in `.env.example` and
-// docs/reference/environment.md. When set, MLBB_DATABASE_POSTGRES_URL routes runtime
-// connections through the provider's connection pooler, which bounds the number
-// of real connections opened against PostgreSQL. DATABASE_URL remains the
-// fallback so local development keeps working against the local database.
-function runtimeDatabaseUrl(): string {
-  const url = process.env["MLBB_DATABASE_POSTGRES_URL"] || process.env["DATABASE_URL"]
-  if (!url) {
-    throw new Error(
-      "Database connection URL is not configured. Set MLBB_DATABASE_POSTGRES_URL or DATABASE_URL in the environment (see .env.example) before querying the database."
-    )
-  }
-  return url
-}
-
 function createClient(): PrismaClient {
   // Create one explicitly-bounded pg pool per execution context and hand it to
   // the adapter as an external pool (Prisma never ends it). Attaching it to
   // Vercel Fluid Compute releases idle connections before a function suspends,
   // preventing leaked connections from exhausting the database.
   const pool = new Pool({
-    connectionString: runtimeDatabaseUrl(),
+    connectionString: getRuntimeDatabaseUrl(),
     max: POOL_MAX,
   })
   attachDatabasePool(pool)
