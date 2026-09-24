@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { heroesApi, counterPickApi } from "@mlbb/api-client/endpoints";
+import { counterPickApi } from "@mlbb/api-client/endpoints";
 import { CounterPickClient } from "@/components/counter-pick/counter-pick-client";
 
 export const metadata: Metadata = {
