@@ -216,6 +216,20 @@ export interface StatisticListQuery extends StatisticScope {
 
 export type StatisticRecord = HeroStatisticRecord;
 
+export type StatisticLeaderSort = "pick_rate_desc" | "win_rate_desc";
+
+export interface StatisticLeaderQuery {
+  rankId: number;
+  timeframeId: number;
+  sort: StatisticLeaderSort;
+  limit: number;
+}
+
+export interface StatisticLeaderRecord extends StatisticRecord {
+  hero_name: string;
+  img_src: string;
+}
+
 export interface EmblemListQuery {
   search?: string;
   sort?: "name_asc" | "name_desc";
