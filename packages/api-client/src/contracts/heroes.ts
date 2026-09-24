@@ -3,6 +3,7 @@ import {
   createLimitSchema,
   cursorSchema,
   HERO_BATCH_MAX_NAMES,
+  MAX_LIST_LIMIT,
   type JsonValue,
 } from "./common.ts";
 import type { PatchChangeDto, PatchSummaryDto } from "./patches.ts";
@@ -93,6 +94,10 @@ export const heroMatchupListInputSchema = z.object({
   limit: createLimitSchema(50, 100),
 });
 
+export const counterOptionsInputSchema = z.object({
+  limit: createLimitSchema(MAX_LIST_LIMIT, MAX_LIST_LIMIT),
+});
+
 export type HeroRole = z.output<typeof heroRoleSchema>;
 export type HeroLane = z.output<typeof heroLaneSchema>;
 export type HeroTier = z.output<typeof heroTierSchema>;
@@ -100,10 +105,11 @@ export type HeroSpeciality = z.output<typeof heroSpecialitySchema>;
 export type HeroListSort = z.output<typeof heroListSortSchema>;
 export type HeroMatchupSort = z.output<typeof heroMatchupSortSchema>;
 export type HeroRelationType = z.output<typeof heroRelationTypeSchema>;
-export type HeroListInput = z.output<typeof heroListInputSchema>;
-export type HeroDetailInput = z.output<typeof heroDetailInputSchema>;
-export type HeroBatchInput = z.output<typeof heroBatchInputSchema>;
-export type HeroMatchupListInput = z.output<typeof heroMatchupListInputSchema>;
+export type HeroListInput = z.input<typeof heroListInputSchema>;
+export type HeroDetailInput = z.input<typeof heroDetailInputSchema>;
+export type HeroBatchInput = z.input<typeof heroBatchInputSchema>;
+export type HeroMatchupListInput = z.input<typeof heroMatchupListInputSchema>;
+export type CounterOptionsInput = z.input<typeof counterOptionsInputSchema>;
 
 export interface HeroSummaryDto {
   hero_id: number;

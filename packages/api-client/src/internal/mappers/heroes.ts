@@ -273,10 +273,16 @@ function mapLanes(value: unknown): HeroLane[] {
 }
 
 function mapSpecialities(value: unknown): HeroSpeciality[] {
-  return mapJsonStringArray(value).filter(
-    (entry): entry is HeroSpeciality =>
-      heroSpecialitySchema.safeParse(entry).success,
-  );
+  const aliases: Readonly<Record<string, HeroSpeciality>> = {
+    "Crowd Control": "CrowdControl",
+    "Magic Damage": "MagicDamage",
+    "Mixed Damage": "MixedDamage",
+  };
+
+  return mapJsonStringArray(value).flatMap((entry) => {
+    const parsed = heroSpecialitySchema.safeParse(aliases[entry] ?? entry);
+    return parsed.success ? [parsed.data] : [];
+  });
 }
 
 function mapTier(value: string): HeroTier {

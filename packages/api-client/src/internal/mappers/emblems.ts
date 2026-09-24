@@ -1,4 +1,5 @@
-import type { EmblemAttributeDto } from "../../contracts/emblems.ts";
+import type { EmblemAttributeDto, EmblemDto } from "../../contracts/emblems.ts";
+import type { EmblemRecord } from "@mlbb/db/queries/emblems";
 import { toReadJsonValue } from "./json.ts";
 
 export function mapEmblemAttributes(value: unknown): EmblemAttributeDto[] {
@@ -13,14 +14,6 @@ export function mapEmblemAttributes(value: unknown): EmblemAttributeDto[] {
   }
 
   const normalized = toReadJsonValue(candidate);
-  if (
-    !normalized ||
-    typeof normalized !== "object" ||
-    Array.isArray(normalized)
-  ) {
-    return [];
-  }
-
   const attributes: EmblemAttributeDto[] = [];
   const append = (label: string, item: unknown) => {
     if (item === null || item === undefined) return;
@@ -46,8 +39,24 @@ export function mapEmblemAttributes(value: unknown): EmblemAttributeDto[] {
     }
   };
 
-  Object.entries(normalized).forEach(([key, item]) => append(key, item));
+  if (Array.isArray(normalized)) {
+    normalized.forEach((entry, index) =>
+      append(`Attribute ${index + 1}`, entry),
+    );
+  } else if (normalized && typeof normalized === "object") {
+    Object.entries(normalized).forEach(([key, item]) => append(key, item));
+  }
+
   return attributes.slice(0, 12);
+}
+
+export function mapEmblem(record: EmblemRecord): EmblemDto {
+  return {
+    id: record.id,
+    name: record.name,
+    imgSrc: record.img_src,
+    attributes: mapEmblemAttributes(record.attributes),
+  };
 }
 
 function formatAttributeLabel(value: string): string {

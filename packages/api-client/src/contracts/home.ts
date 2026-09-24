@@ -1,6 +1,26 @@
+import { z } from "zod";
 import type { HeroSummaryDto } from "./heroes.ts";
 import type { ItemDto } from "./items.ts";
 import type { PatchSummaryDto } from "./patches.ts";
+
+const statisticScopeIdSchema = z.number().int().positive();
+
+export const homeSummaryInputSchema = z
+  .strictObject({
+    rankId: statisticScopeIdSchema.optional(),
+    timeframeId: statisticScopeIdSchema.optional(),
+  })
+  .superRefine((value, context) => {
+    if ((value.rankId === undefined) !== (value.timeframeId === undefined)) {
+      context.addIssue({
+        code: "custom",
+        path: [value.rankId === undefined ? "rankId" : "timeframeId"],
+        message: "rankId and timeframeId must be provided together",
+      });
+    }
+  });
+
+export type HomeSummaryInput = z.input<typeof homeSummaryInputSchema>;
 
 export interface HomeHeroRateDto {
   id: number;

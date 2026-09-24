@@ -1,5 +1,6 @@
 import type {
   PatchChangeDto,
+  PatchChangeWithReleaseDto,
   PatchChangeType,
   PatchDetailDto,
   PatchSubjectType,
@@ -11,6 +12,7 @@ import {
 } from "../../contracts/patches.ts";
 import type {
   PatchChangeRecord,
+  PatchChangeWithReleaseRecord,
   PatchReleaseSummaryRecord,
 } from "@mlbb/db/queries/patches";
 import { toIsoDateString, toRequiredIsoDateString } from "./date.ts";
@@ -25,6 +27,15 @@ export function mapPatchChange(record: PatchChangeRecord): PatchChangeDto {
     summary: record.summary,
     excerpt: record.excerpt,
     created_at: toRequiredIsoDateString(record.created_at),
+  };
+}
+
+export function mapPatchChangeWithRelease(
+  record: PatchChangeWithReleaseRecord,
+): PatchChangeWithReleaseDto {
+  return {
+    ...mapPatchChange(record),
+    patch_release: record.patch_release,
   };
 }
 

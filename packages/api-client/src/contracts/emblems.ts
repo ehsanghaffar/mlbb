@@ -10,7 +10,12 @@ export const emblemListInputSchema = z.object({
   limit: createLimitSchema(),
 });
 
-export type EmblemListInput = z.output<typeof emblemListInputSchema>;
+export const emblemDetailInputSchema = z.object({
+  id: z.number().int().positive(),
+});
+
+export type EmblemListInput = z.input<typeof emblemListInputSchema>;
+export type EmblemDetailInput = z.input<typeof emblemDetailInputSchema>;
 export type EmblemSort = z.output<typeof emblemSortSchema>;
 
 export interface EmblemAttributeDto {

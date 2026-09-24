@@ -21,9 +21,22 @@ export const statisticLatestInputSchema = z.object({
   timeframeId: z.number().int().positive(),
 });
 
-export type StatisticListInput = z.output<typeof statisticListInputSchema>;
-export type StatisticLatestInput = z.output<typeof statisticLatestInputSchema>;
+export const statisticLeaderMetricSchema = z.enum(["pick_rate", "win_rate"]);
+
+export const statisticLeaderInputSchema = z.object({
+  rankId: z.number().int().positive(),
+  timeframeId: z.number().int().positive(),
+  metric: statisticLeaderMetricSchema,
+  limit: createLimitSchema(6, 20),
+});
+
+export type StatisticListInput = z.input<typeof statisticListInputSchema>;
+export type StatisticLatestInput = z.input<typeof statisticLatestInputSchema>;
+export type StatisticLeaderInput = z.input<typeof statisticLeaderInputSchema>;
 export type StatisticSort = z.output<typeof statisticSortSchema>;
+export type StatisticLeaderMetric = z.output<
+  typeof statisticLeaderMetricSchema
+>;
 
 export interface StatisticDto {
   hero_id: number;
@@ -35,4 +48,12 @@ export interface StatisticDto {
   timeframe_name: string;
   timeframe_id: number;
   created_at: string;
+}
+
+export interface StatisticLeaderDto {
+  hero_id: number;
+  hero_name: string;
+  img_src: string;
+  pick_rate: number;
+  win_rate: number;
 }

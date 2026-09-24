@@ -19,6 +19,10 @@ export const patchChangeSortSchema = z.enum([
   "created_at_asc",
 ]);
 
+export const patchLatestInputSchema = z.object({
+  includeChanges: z.boolean().default(false),
+});
+
 export const patchReleaseInputSchema = z.object({
   label: z.string().trim().min(1).max(100),
   includeChanges: z.boolean().default(false),
@@ -54,8 +58,9 @@ export const patchSnapshotInputSchema = z.strictObject({
   changes: z.array(patchChangeInputSchema),
 });
 
-export type PatchReleaseInput = z.output<typeof patchReleaseInputSchema>;
-export type PatchChangeListInput = z.output<typeof patchChangeListInputSchema>;
+export type PatchLatestInput = z.input<typeof patchLatestInputSchema>;
+export type PatchReleaseInput = z.input<typeof patchReleaseInputSchema>;
+export type PatchChangeListInput = z.input<typeof patchChangeListInputSchema>;
 export type PatchChangeInput = z.output<typeof patchChangeInputSchema>;
 export type PatchSnapshotInput = z.output<typeof patchSnapshotInputSchema>;
 export type PatchSubjectType = z.output<typeof patchSubjectTypeSchema>;

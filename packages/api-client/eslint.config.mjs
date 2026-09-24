@@ -7,7 +7,7 @@ export default defineConfig([
   {
     files: ["src/**/*.ts"],
     rules: {
-      "no-unused-vars": "warn",
+      "@typescript-eslint/no-unused-vars": "warn",
       "no-console": "off",
     },
   },
