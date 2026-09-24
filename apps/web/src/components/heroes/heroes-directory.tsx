@@ -102,7 +102,7 @@ export function HeroesDirectory({ heroes, lastUpdated, errorMessage }: HeroesDir
               </p>
             </div>
 
-            <div className="grid grid-cols-2 border border-white/10 bg-[#07111b] sm:min-w-72">
+            <div className="grid grid-cols-2 border border-white/10 bg-rich-black sm:min-w-72">
               <div className="border-e border-white/10 p-4">
                 <p className="text-xs text-slate-400">تعداد هیروها</p>
                 <p className="mt-1 text-2xl font-black text-white">{heroes.length.toLocaleString("fa-IR")}</p>
@@ -216,9 +216,9 @@ export function HeroesDirectory({ heroes, lastUpdated, errorMessage }: HeroesDir
             <div className="grid grid-cols-2 gap-3 min-[480px]:grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 xl:grid-cols-8">
               {filteredHeroes.map((hero) => (
                 <Link key={hero.hero_id} href={`/heroes/${hero.hero_name}`} className="group overflow-hidden border border-white/10 bg-deep-navy transition-colors hover:border-cyan-bright/50">
-                  <div className="relative aspect-square overflow-hidden bg-[#07111b]">
+                  <div className="relative aspect-square overflow-hidden bg-rich-black">
                     <Image src={hero.img_src} alt={`${hero.hero_name} - هیروی موبایل لجندز`} fill className="object-cover transition-transform duration-300 group-hover:scale-105" sizes="(max-width: 480px) 45vw, (max-width: 768px) 25vw, 150px" />
-                    <span className={cn("absolute start-2 top-2 border px-1.5 py-0.5 text-[10px] font-black", tierStyles[hero.tier])}>{hero.tier}</span>
+                    <span className={cn("absolute inset-s-2 top-2 border px-1.5 py-0.5 text-[10px] font-black", tierStyles[hero.tier])}>{hero.tier}</span>
                   </div>
                   <div className="p-3">
                     <p className="truncate text-sm font-bold text-white group-hover:text-cyan-bright">{hero.hero_name}</p>

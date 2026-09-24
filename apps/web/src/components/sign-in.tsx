@@ -66,7 +66,7 @@ export default function SignInButton() {
             </div>
           )}
           <div className="relative">
-            <Mail className="absolute inset-y-3 start-3 size-4 text-slate-500" />
+            <Mail className="absolute inset-y-3 inset-s-3 size-4 text-slate-500" />
             <input
               type="email"
               value={email}
@@ -78,7 +78,7 @@ export default function SignInButton() {
             />
           </div>
           <div className="relative">
-            <Lock className="absolute inset-y-3 start-3 size-4 text-slate-500" />
+            <Lock className="absolute inset-y-3 inset-s-3 size-4 text-slate-500" />
             <input
               type="password"
               value={password}

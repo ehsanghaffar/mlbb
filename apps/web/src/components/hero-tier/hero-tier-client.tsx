@@ -128,7 +128,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate, patchReleaseLabel }:
   return (
     <>
       {/* Hero Banner */}
-      <header className="relative overflow-hidden border-b border-white/10 bg-[#0d1b2a]">
+      <header className="relative overflow-hidden border-b border-white/10 bg-deep-navy">
         {/* Background Effects */}
         <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
           <div className="absolute inset-s-0 top-0 h-px w-1/2 bg-draft-amber/50" />
