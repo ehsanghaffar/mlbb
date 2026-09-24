@@ -9,12 +9,15 @@
   "scripts": {
     "build": "prisma generate",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint \"src/**/*.ts\"",
+    "lint": "eslint \"{src,tests}/**/*.ts\"",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx prisma/seed.ts",
     "db:studio": "prisma studio",
-    "db:reset": "prisma migrate reset"
+    "db:reset": "prisma migrate reset",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@mlbb/shared": "workspace:*",
@@ -26,10 +29,14 @@
     "pg": "^8.23.0"
   },
   "devDependencies": {
+    "@jest/globals": "^30.5.2",
     "@mlbb/typescript-config": "workspace:*",
+    "@types/jest": "^30.0.0",
     "@types/node": "^20.19.27",
     "eslint": "^9.39.2",
+    "jest": "^30.5.2",
     "prisma": "7.10.0",
+    "ts-jest": "^29.4.12",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.65.0"

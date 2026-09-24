@@ -52,6 +52,7 @@
     "@types/node": "^20.19.27",
     "@types/react": "19.2.7",
     "@types/react-dom": "19.2.3",
+    "eslint": "^9.39.2",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.65.0"
   },
