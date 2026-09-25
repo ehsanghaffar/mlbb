@@ -1,8 +1,8 @@
 import { HeroSection } from "@/components/home/hero-section";
 import { getHomeSummary } from "@/lib/server/data";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
-import { QuickStats } from "@/components/home/quick-stats";
 import { FeatureSection } from "@/components/home/feature-section";
+import { QuickStats } from "@/components/home/quick-stats";
 
 export default async function Home() {
   let homeData = null;
@@ -36,6 +36,7 @@ export default async function Home() {
           <HeroSection
             recommendedHero={safeData.topTierHeroes[0]}
             recommendedHeroRate={safeData.topHeroesByWinRate[0]}
+            heroes={safeData.topTierHeroes}
             patchReleaseLabel={safeData.latestPatch?.label}
           />
         </div>
@@ -50,16 +51,15 @@ export default async function Home() {
           </div>
         )}
 
-        {/* Quick Stats Section */}
-        <QuickStats
-          topByWinRate={safeData.topHeroesByWinRate}
-          topByPickRate={safeData.topHeroesByPickRate}
-        />
-
         {/* Top Tier Heroes Section */}
         <section className="space-y-6">
           <div className="grid auto-rows-max grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
             <TopTiersHeroesCard heroes={safeData.topTierHeroes} />
+            <QuickStats
+              title="کانتر پیک"
+              description="ببین کی می تونه کیو کانتر کنه به سادگی"
+              actionLabel="کانتر پیک"
+            />
           </div>
         </section>
 

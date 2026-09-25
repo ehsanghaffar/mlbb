@@ -27,8 +27,8 @@ export default function TopTiersHeroesCard({ heroes }: TopTiersHeroesCardProps) 
     <Card className="group relative col-span-1 md:col-span-2 overflow-hidden rounded-2xl border border-white/10 bg-linear-to-br from-slate-900/80 via-slate-900/60 to-cyan-950/40 backdrop-blur-xl transition-all duration-500 hover:border-cyan-500/40 hover:shadow-lg hover:shadow-cyan-500/10">
       {/* Animated background effects */}
       <div className="absolute inset-0 -z-10">
-        <div className="absolute -end-20 -top-20 h-40 w-40 rounded-full bg-cyan-500/20 blur-3xl transition-all duration-700 group-hover:bg-cyan-500/30" />
-        <div className="absolute -bottom-10 -start-10 h-32 w-32 rounded-full bg-blue-500/15 blur-2xl transition-all duration-700 group-hover:bg-blue-500/25" />
+        <div className="absolute -inset-e-20 -top-20 h-40 w-40 rounded-full bg-cyan-500/20 blur-3xl transition-all duration-700 group-hover:bg-cyan-500/30" />
+        <div className="absolute -bottom-10 -inset-s-10 h-32 w-32 rounded-full bg-blue-500/15 blur-2xl transition-all duration-700 group-hover:bg-blue-500/25" />
       </div>
 
       <CardHeader className="relative z-10 pb-2">
