@@ -3,14 +3,6 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./types": {
-      "types": "./src/types/index.ts",
-      "default": "./src/types/index.ts"
-    },
-    "./types/*": {
-      "types": "./src/types/*.ts",
-      "default": "./src/types/*.ts"
-    },
     "./utils": {
       "types": "./src/lib/utils.ts",
       "default": "./src/lib/utils.ts"

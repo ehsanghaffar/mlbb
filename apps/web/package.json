@@ -16,7 +16,6 @@
   },
   "dependencies": {
     "@mlbb/api-client": "workspace:*",
-    "@mlbb/db": "workspace:*",
     "@mlbb/shared": "workspace:*",
     "@mlbb/ui": "workspace:*",
     "@vercel/analytics": "^1.6.1",

@@ -3,15 +3,13 @@
   "version": "0.0.0",
   "private": true,
   "exports": {
-    "./client": "./src/client.ts",
     "./errors": "./src/errors.ts",
     "./queries/heroes": "./src/queries/heroes.ts",
     "./queries/statistics": "./src/queries/statistics.ts",
     "./queries/emblems": "./src/queries/emblems.ts",
     "./queries/items": "./src/queries/items.ts",
     "./queries/patches": "./src/queries/patches.ts",
-    "./queries/types": "./src/queries/types.ts",
-    "./actions/own-api": "./src/actions/own-api.actions.ts"
+    "./queries/types": "./src/queries/types.ts"
   },
   "scripts": {
     "build": "prisma generate",
@@ -27,11 +25,9 @@
     "test:coverage": "jest --coverage"
   },
   "dependencies": {
-    "@mlbb/shared": "workspace:*",
     "@prisma/adapter-pg": "7.10.0",
     "@prisma/client": "7.10.0",
     "@types/pg": "^8.20.4",
-    "@vercel/functions": "^3.9.3",
     "dotenv": "^17.2.3",
     "pg": "^8.23.0"
   },
