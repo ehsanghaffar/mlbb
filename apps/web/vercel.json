@@ -1,11 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "turbo run build",
-  "crons": [
-    {
-      "path": "/api/cron/refresh-all",
-      "schedule": "0 0 1 * *"
-    }
-  ]
+  "buildCommand": "turbo run build"
 }

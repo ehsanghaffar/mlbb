@@ -33,7 +33,6 @@ const checks = [
   ["/api/own/heroes/Miya", 200],
   ["/api/own/heroes-batch?ids=Miya", 200],
   ["/api/own/tier", 200],
-  ["/api/cron/refresh-home", 401],
 ];
 
 function run(command, args) {
