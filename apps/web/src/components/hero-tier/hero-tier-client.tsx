@@ -4,7 +4,7 @@ import { useState, useMemo } from "react";
 import { Button } from "@mlbb/ui/components/button";
 import Link from "next/link";
 import { Search, X, LayoutGrid, Grid3X3, Sparkles, TrendingUp, ArrowRight } from "lucide-react";
-import { HeroTier } from "@mlbb/shared/types/mlbb-data";
+import type { HeroSummaryDto } from "@mlbb/api-client/contracts";
 import { TierSection, FilterDrawer, DesktopFilterBar } from "@/components/hero-tier";
 import { cn } from "@mlbb/shared/utils";
 
@@ -64,13 +64,13 @@ const laneLabels: Record<string, string> = {
 const TIER_ORDER = ["SS", "S", "A", "B", "C", "D"];
 
 interface HeroTierClientProps {
-  initialHeroes: HeroTier[];
+  initialHeroes: HeroSummaryDto[];
   lastUpdate: string | Date;
   patchReleaseLabel?: string | null;
 }
 
 export function HeroTierClient({ initialHeroes, lastUpdate, patchReleaseLabel }: HeroTierClientProps) {
-  const [heroes] = useState<HeroTier[] | []>(initialHeroes);
+  const [heroes] = useState<HeroSummaryDto[]>(initialHeroes);
   const [selectedRole, setSelectedRole] = useState<string | null>(null);
   const [selectedLane, setSelectedLane] = useState<string | null>(null);
   const [selectedTier, setSelectedTier] = useState<string | null>(null);
@@ -101,7 +101,7 @@ export function HeroTierClient({ initialHeroes, lastUpdate, patchReleaseLabel }:
         acc[hero.tier]?.push(hero);
         return acc;
       },
-      {} as Record<string, HeroTier[]>,
+      {} as Record<string, HeroSummaryDto[]>,
     );
   }, [filteredHeroes]);
 

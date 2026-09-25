@@ -1,12 +1,12 @@
 "use client";
 
 import { TrendingUp, Trophy, Users, Target } from "lucide-react";
-import { TopHeroesByRate } from "@mlbb/shared/types/mlbb-data";
+import type { HomeHeroRateDto } from "@mlbb/api-client/contracts";
 import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/components/avatar";
 
 interface QuickStatsProps {
-  topByWinRate: TopHeroesByRate[];
-  topByPickRate: TopHeroesByRate[];
+  topByWinRate: HomeHeroRateDto[];
+  topByPickRate: HomeHeroRateDto[];
 }
 
 export function QuickStats({ topByWinRate, topByPickRate }: QuickStatsProps) {

@@ -1,7 +1,7 @@
 "use client";
 
 import { cn } from "@mlbb/shared/utils";
-import { SingleHeroSkill } from "@mlbb/shared/types/mlbb-data";
+import type { HeroSkillDto } from "@mlbb/api-client/contracts";
 import { Zap, ChevronDown, Sparkles } from "lucide-react";
 import { useEffect, useState } from "react";
 import { translateSkillData } from "@mlbb/shared/translate";
@@ -9,7 +9,7 @@ import { Button } from "@mlbb/ui/components/button";
 import { Card, CardDescription, CardHeader, CardTitle } from "@mlbb/ui/components/card";
 
 interface SkillCardProps {
-  skill: SingleHeroSkill;
+  skill: HeroSkillDto;
 }
 
 interface TranslatedSkill {

@@ -10,25 +10,12 @@ import {
 import { motion, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import { SingleHeroData } from "@mlbb/shared/types/mlbb-data";
-import { translateBatch } from "@mlbb/shared/translate";
+import type { HeroDetailDto } from "@mlbb/api-client/contracts";
 import { TranslatedBadge } from "../tranlate-badge";
 import { Button } from "@mlbb/ui/components/button";
 
-interface PatchHeaderChange {
-  summary: string;
-  change_type?: string | null;
-  excerpt?: string | null;
-  patch_release?: {
-    label?: string | null;
-  } | null;
-}
-
 interface HeroHeaderProps {
-  hero: SingleHeroData;
-  patchChanges?: PatchHeaderChange[] | null;
-  releaseLabel?: string | null;
+  hero: HeroDetailDto;
 }
 
 const tierConfig: Record<string, { bg: string; glow: string; border: string }> =
@@ -65,85 +52,9 @@ const tierConfig: Record<string, { bg: string; glow: string; border: string }> =
     },
   };
 
-function toDisplayValues(
-  values: string[] | string | undefined | null,
-): string[] {
-  if (!values) return [];
-  if (Array.isArray(values)) return values.filter(Boolean);
-  return [values].filter(Boolean);
-}
-
-export function HeroHeader({
-  hero,
-  patchChanges,
-  releaseLabel,
-}: HeroHeaderProps) {
+export function HeroHeader({ hero }: HeroHeaderProps) {
   const shouldReduceMotion = useReducedMotion();
   const tier = tierConfig[hero.tier] || tierConfig.D;
-  const safePatchChanges = patchChanges ?? [];
-  const primaryPatch = safePatchChanges[0];
-  const [translatedMeta, setTranslatedMeta] = useState({
-    role: "",
-    lane: "",
-    speciality: "",
-  });
-  const [translatedPatchSummary, setTranslatedPatchSummary] = useState(
-    primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است",
-  );
-
-  useEffect(() => {
-    const texts = [
-      ...toDisplayValues(hero.role),
-      ...toDisplayValues(hero.lane),
-      ...toDisplayValues(hero.speciality),
-      ...(primaryPatch?.summary ? [primaryPatch.summary] : []),
-    ];
-
-    if (!texts.length) return;
-
-    translateBatch(texts)
-      .then((translationMap) => {
-        const translatedRole = toDisplayValues(hero.role)
-          .map((value) => translationMap[value] ?? value)
-          .join(" / ");
-        const translatedLane = toDisplayValues(hero.lane)
-          .map((value) => translationMap[value] ?? value)
-          .join(" / ");
-        const translatedSpeciality = toDisplayValues(hero.speciality)
-          .map((value) => translationMap[value] ?? value)
-          .join(" / ");
-
-        setTranslatedMeta({
-          role: translatedRole || hero.role?.toString() || "نامشخص",
-          lane: translatedLane || hero.lane?.toString() || "نامشخص",
-          speciality:
-            translatedSpeciality || hero.speciality?.toString() || "نامشخص",
-        });
-
-        if (primaryPatch?.summary) {
-          setTranslatedPatchSummary(
-            translationMap[primaryPatch.summary] ?? primaryPatch.summary,
-          );
-        }
-      })
-      .catch(() => {
-        setTranslatedMeta({
-          role: hero.role?.toString() || "نامشخص",
-          lane: hero.lane?.toString() || "نامشخص",
-          speciality: hero.speciality?.toString() || "نامشخص",
-        });
-        setTranslatedPatchSummary(
-          primaryPatch?.summary || "داده‌ای برای تغییرات پچ ثبت نشده است",
-        );
-      });
-  }, [hero.role, hero.lane, hero.speciality, primaryPatch?.summary]);
-
-  const patchSummary = translatedPatchSummary;
-  const patchType = primaryPatch?.change_type
-    ? primaryPatch.change_type.toLowerCase()
-    : "update";
-  const patchLabel =
-    releaseLabel || primaryPatch?.patch_release?.label || "Session 42";
 
   return (
     <div className="relative overflow-hidden border border-white/10 bg-deep-navy">
@@ -263,7 +174,9 @@ export function HeroHeader({
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">نقش</p>
                     <p className="text-sm font-medium text-white truncate">
-                      <TranslatedBadge value={hero.role?.toString() || "نامشخص"} />
+                      <TranslatedBadge
+                        value={hero.role?.toString() || "نامشخص"}
+                      />
                     </p>
                   </div>
                 </div>
@@ -276,7 +189,9 @@ export function HeroHeader({
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">لاین</p>
                     <p className="text-sm font-medium text-white truncate">
-                      <TranslatedBadge value={hero.lane?.toString() || "نامشخص"} />
+                      <TranslatedBadge
+                        value={hero.lane?.toString() || "نامشخص"}
+                      />
                     </p>
                   </div>
                 </div>
@@ -289,7 +204,9 @@ export function HeroHeader({
                   <div className="min-w-0 flex-1">
                     <p className="text-xs text-muted-foreground">ویژگی</p>
                     <p className="text-sm font-medium text-white truncate">
-                      <TranslatedBadge value={hero.speciality?.toString() || "نامشخص"} />
+                      <TranslatedBadge
+                        value={hero.speciality?.toString() || "نامشخص"}
+                      />
                     </p>
                   </div>
                 </div>

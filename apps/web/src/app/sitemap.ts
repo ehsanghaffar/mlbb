@@ -1,5 +1,5 @@
 import type { MetadataRoute } from 'next'
-import { fetchOwnHeroTierData } from '@mlbb/db/actions/own-api'
+import { heroesApi } from '@mlbb/api-client'
 
 const BASE_URL = 'https://mlbbhub.ir'
 
@@ -45,19 +45,28 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]
 
   // Dynamic hero pages - critical for SEO crawlability
-  let heroPages: MetadataRoute.Sitemap = []
+  const heroPages: MetadataRoute.Sitemap = []
 
   try {
-    const heroData = await fetchOwnHeroTierData()
+    let cursor: string | undefined
 
-    if (heroData?.data && Array.isArray(heroData.data.heroes)) {
-      heroPages = heroData.data.heroes.map((hero) => ({
-        url: `${BASE_URL}/heroes/${hero.hero_name}`,
-        lastModified: new Date(),
-        changeFrequency: 'weekly' as const,
-        priority: 0.8,
-      }))
-    }
+    do {
+      const heroPage = await heroesApi.list({
+        limit: 200,
+        sort: 'name_asc',
+        cursor,
+      })
+
+      heroPages.push(
+        ...heroPage.items.map((hero) => ({
+          url: `${BASE_URL}/heroes/${hero.hero_name}`,
+          lastModified: new Date(),
+          changeFrequency: 'weekly' as const,
+          priority: 0.8,
+        })),
+      )
+      cursor = heroPage.nextCursor ?? undefined
+    } while (cursor)
   } catch (error) {
     console.error('Failed to fetch heroes for sitemap:', error)
   }

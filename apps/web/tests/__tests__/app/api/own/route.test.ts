@@ -9,11 +9,12 @@ jest.mock('@mlbb/db/actions/own-api', () => ({
 }));
 
 const ownApiActions = jest.requireMock('@mlbb/db/actions/own-api') as {
-  // @ts-nocheck
-  fetchOwnHomeData: jest.MockedFunction<() => Promise<any>>;
-  fetchOwnHeroTierData: jest.MockedFunction<() => Promise<any>>;
-  fetchOwnHeroByName: jest.MockedFunction<(hero: string) => Promise<any>>;
-  fetchOwnHeroesBatch: jest.MockedFunction<(ids: string[]) => Promise<any>>;
+  fetchOwnHomeData: jest.MockedFunction<() => Promise<unknown>>;
+  fetchOwnHeroTierData: jest.MockedFunction<() => Promise<unknown>>;
+  fetchOwnHeroByName: jest.MockedFunction<(hero: string) => Promise<unknown>>;
+  fetchOwnHeroesBatch: jest.MockedFunction<
+    (ids: string[]) => Promise<unknown>
+  >;
 };
 
 describe('Own API routes', () => {

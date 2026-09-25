@@ -3,10 +3,10 @@
 import type React from "react";
 
 import { useEffect, useState } from "react";
-import {
-  SingleHeroCounter,
-  SingleHeroData,
-} from "@mlbb/shared/types/mlbb-data";
+import type {
+  HeroDetailDto,
+  HeroRelationDto,
+} from "@mlbb/api-client/contracts";
 import { translateBatch } from "@mlbb/shared/translate";
 import SkillCard from "./hero-skill-card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@mlbb/ui/components/tabs";
@@ -20,10 +20,10 @@ import { Swords, Users } from "lucide-react";
 import { Button } from "@mlbb/ui/components/button";
 
 interface HeroMatchupsProps {
-  hero: SingleHeroData;
+  hero: HeroDetailDto;
 }
 
-function getLatestStatistic(hero: SingleHeroData) {
+function getLatestStatistic(hero: HeroDetailDto) {
   return (
     [...hero.statistics].sort(
       (a, b) =>
@@ -55,79 +55,6 @@ function toStatEntries(
     }));
 
   return entries;
-}
-
-const MAIN_EMBLEM_NAMES: Record<number, string> = {
-  1: "Common",
-  2: "Tank",
-  3: "Assassin",
-  4: "Mage",
-  5: "Fighter",
-  6: "Support",
-  7: "Marksman",
-};
-
-const ABILITY_EMBLEM_NAMES: Record<number, string> = {
-  1: "Thrill",
-  2: "Swift",
-  3: "Vitality",
-  4: "Rupture",
-  5: "Inspire",
-  6: "Firmness",
-  7: "Agility",
-  8: "Fatal",
-  9: "Wilderness Blessing",
-  10: "Ranger",
-  11: "Sage",
-  12: "Berserker",
-  13: "Courage",
-  14: "Timing",
-  15: "Aegis",
-  16: "Precision",
-  17: "Tenacity",
-  18: "Reckless",
-  19: "Nimble",
-  20: "Fury",
-};
-
-function resolveBuildCatalog(build: {
-  battleSpell?: string | null;
-  emblem?: unknown;
-}) {
-  const spell = build.battleSpell || "نامشخص";
-
-  if (typeof build.emblem === "string") {
-    return { spell, emblem: build.emblem || "نامشخص" };
-  }
-
-  if (build.emblem && typeof build.emblem === "object") {
-    const emblemData = build.emblem as Record<string, unknown>;
-    const mainId = Number(
-      emblemData.main_emblem_id ?? emblemData.mainEmblemId ?? 0,
-    );
-    const abilityIds = Array.isArray(emblemData.ability_emblem_ids)
-      ? emblemData.ability_emblem_ids
-      : Array.isArray(emblemData.abilityEmblemIds)
-        ? emblemData.abilityEmblemIds
-        : [];
-
-    const mainName = mainId
-      ? (MAIN_EMBLEM_NAMES[mainId] ?? `Emblem ${mainId}`)
-      : "نامشخص";
-    const abilityNames = abilityIds
-      .slice(0, 3)
-      .map((id) => Number(id))
-      .filter((id) => Number.isFinite(id))
-      .map((id) => ABILITY_EMBLEM_NAMES[id] ?? `Ability ${id}`)
-      .join(" / ");
-
-    return {
-      spell,
-      emblem: abilityNames ? `${mainName} • ${abilityNames}` : mainName,
-    };
-  }
-
-  return { spell, emblem: "نامشخص" };
 }
 
 function TranslatedBadge({
@@ -489,7 +416,7 @@ export function HeroMatchups({ hero }: HeroMatchupsProps) {
 interface MatchupColumnProps {
   title: string;
   icon: React.ReactNode;
-  heroes: SingleHeroCounter[];
+  heroes: HeroRelationDto[];
   type: "counter" | "weak" | "synergy";
   sortValue: string;
   onSortChange: (value: string) => void;

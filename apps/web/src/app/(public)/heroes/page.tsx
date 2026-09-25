@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import { fetchOwnHeroTierData } from "@mlbb/db/actions/own-api";
-import type { HeroTier } from "@mlbb/shared/types/mlbb-data";
+import { getHeroDirectory } from "@/lib/server/data";
+import type { HeroSummaryDto } from "@mlbb/api-client/contracts";
 import { HeroesDirectory } from "@/components/heroes/heroes-directory";
 
 export const metadata: Metadata = {
@@ -9,18 +9,24 @@ export const metadata: Metadata = {
 };
 
 export default async function HeroesPage() {
-  let heroes: HeroTier[] = [];
+  let heroes: HeroSummaryDto[] = [];
   let lastUpdated: string | Date = new Date().toISOString();
   let errorMessage: string | null = null;
 
   try {
-    const response = await fetchOwnHeroTierData();
-    heroes = response.data?.heroes ?? [];
-    lastUpdated = response.data?.lastUpdated ?? lastUpdated;
+    heroes = await getHeroDirectory();
+    lastUpdated = new Date().toISOString();
   } catch (error) {
     console.error("Failed to load heroes directory:", error);
-    errorMessage = "اطلاعات هیروها در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";
+    errorMessage =
+      "اطلاعات هیروها در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.";
   }
 
-  return <HeroesDirectory heroes={heroes} lastUpdated={lastUpdated} errorMessage={errorMessage} />;
+  return (
+    <HeroesDirectory
+      heroes={heroes}
+      lastUpdated={lastUpdated}
+      errorMessage={errorMessage}
+    />
+  );
 }

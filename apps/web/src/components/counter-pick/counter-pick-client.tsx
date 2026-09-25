@@ -5,9 +5,9 @@ import Link from "next/link";
 import { Search, Swords, ArrowLeft, ShieldAlert } from "lucide-react";
 import { useMemo, useRef, useState } from "react";
 import type {
-  CounterPickHero,
-  SingleHeroCounter,
-} from "@mlbb/shared/types/mlbb-data";
+  CounterOptionDto,
+  HeroRelationDto,
+} from "@mlbb/api-client/contracts";
 import { cn } from "@mlbb/shared/utils";
 import { useIsMobile } from "@mlbb/shared/hooks/use-mobile";
 
@@ -21,7 +21,7 @@ const tierStyles: Record<string, string> = {
 };
 
 type CounterPickClientProps = {
-  heroes: CounterPickHero[];
+  heroes: CounterOptionDto[];
   errorMessage?: string | null;
 };
 
@@ -30,8 +30,8 @@ function HeroImage({
   size = "size-12",
 }: {
   hero:
-    | Pick<CounterPickHero, "hero_name" | "img_src">
-    | Pick<SingleHeroCounter, "hero_name" | "img_src">;
+    | Pick<CounterOptionDto, "hero_name" | "img_src">
+    | Pick<HeroRelationDto, "hero_name" | "img_src">;
   size?: string;
 }) {
   return (
@@ -52,7 +52,7 @@ function HeroImage({
   );
 }
 
-function CounterCard({ hero }: { hero: SingleHeroCounter }) {
+function CounterCard({ hero }: { hero: HeroRelationDto }) {
   return (
     <Link
       href={`/heroes/${hero.hero_name}`}
@@ -86,7 +86,7 @@ export function CounterPickClient({
 }: CounterPickClientProps) {
   const [query, setQuery] = useState("");
   const [selectedId, setSelectedId] = useState<number | null>(null);
-  const isMobile = useIsMobile()
+  const isMobile = useIsMobile();
   const counterRef = useRef<HTMLDivElement | null>(null);
 
   const filteredHeroes = useMemo(() => {

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fetchOwnCounterPickData } from "@mlbb/db/actions/own-api";
+import { getCounterOptions } from "@/lib/server/data";
 import { CounterPickClient } from "@/components/counter-pick/counter-pick-client";
 
 export const metadata: Metadata = {
@@ -10,12 +10,13 @@ export const metadata: Metadata = {
 
 async function loadCounterPickData() {
   try {
-    return { heroes: await fetchOwnCounterPickData(), errorMessage: null };
+    return { heroes: await getCounterOptions(), errorMessage: null };
   } catch (error) {
     console.error("Failed to load counter pick data:", error);
     return {
       heroes: [],
-      errorMessage: "اطلاعات کانتر پیک در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.",
+      errorMessage:
+        "اطلاعات کانتر پیک در حال حاضر در دسترس نیست. لطفاً بعداً دوباره تلاش کنید.",
     };
   }
 }

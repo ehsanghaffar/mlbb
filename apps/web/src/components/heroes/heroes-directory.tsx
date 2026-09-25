@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { Search, SlidersHorizontal, Sparkles, X } from "lucide-react";
-import type { HeroTier } from "@mlbb/shared/types/mlbb-data";
+import type { HeroSummaryDto } from "@mlbb/api-client/contracts";
 import { cn } from "@mlbb/shared/utils";
 
 const roleLabels: Record<string, string> = {
@@ -36,7 +36,7 @@ const tierStyles: Record<string, string> = {
 };
 
 interface HeroesDirectoryProps {
-  heroes: HeroTier[];
+  heroes: HeroSummaryDto[];
   lastUpdated: string | Date;
   errorMessage?: string | null;
 }

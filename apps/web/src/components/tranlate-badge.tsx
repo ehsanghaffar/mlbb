@@ -12,28 +12,25 @@ export function TranslatedBadge({
   value: string;
   className?: string;
 }) {
-  const [translatedValue, setTranslatedValue] = useState(value);
-  const [isLoading, setIsLoading] = useState(false);
+  const [translation, setTranslation] = useState<{
+    source: string;
+    value: string;
+  } | null>(null);
+  const isLoading = Boolean(value) && translation?.source !== value;
 
   useEffect(() => {
-    if (!value) {
-      setTranslatedValue(value);
-      setIsLoading(false);
-      return;
-    }
+    if (!value) return;
 
     let cancelled = false;
-    setIsLoading(true);
 
     translateBatch([value])
       .then((map) => {
-        if (!cancelled) setTranslatedValue(map[value] ?? value);
+        if (!cancelled) {
+          setTranslation({ source: value, value: map[value] ?? value });
+        }
       })
       .catch(() => {
-        if (!cancelled) setTranslatedValue(value);
-      })
-      .finally(() => {
-        if (!cancelled) setIsLoading(false);
+        if (!cancelled) setTranslation({ source: value, value });
       });
 
     return () => {
@@ -43,7 +40,7 @@ export function TranslatedBadge({
 
   return (
     <span className={className} aria-busy={isLoading}>
-      {isLoading ? "درحال بارگذاری..." : translatedValue}
+      {!value ? value : isLoading ? "درحال بارگذاری..." : translation?.value}
     </span>
   );
 }

@@ -3,12 +3,12 @@
 import Image from "next/image";
 import { useMemo, useState } from "react";
 import { Search, Shield, Sparkles } from "lucide-react";
-import type { Emblem } from "@mlbb/shared/types/mlbb-data";
+import type { EmblemDto } from "@mlbb/api-client/contracts";
 import { cn } from "@mlbb/shared/utils";
 import { TranslatedBadge } from "../tranlate-badge";
 
 interface EmblemDirectoryProps {
-  emblems: Emblem[];
+  emblems: EmblemDto[];
   errorMessage?: string | null;
 }
 
@@ -16,7 +16,7 @@ function EmblemMark({
   emblem,
   large = false,
 }: {
-  emblem: Emblem;
+  emblem: EmblemDto;
   large?: boolean;
 }) {
   return (
@@ -235,8 +235,7 @@ export function EmblemDirectory({
                             {attribute.value}
                           </p>
                           <p className="mt-1 text-[11px] text-slate-400">
-                            ترجمه
-                            : <TranslatedBadge value={attribute.value} />
+                            ترجمه : <TranslatedBadge value={attribute.value} />
                           </p>
                         </div>
                       ))}
