@@ -1,50 +1,35 @@
-import { NextRequest, NextResponse } from "next/server";
+import { homeApi } from "@mlbb/api-client";
 import {
-  fetchOwnHomeData,
-  fetchOwnHeroTierData,
-} from "@mlbb/db/actions/own-api";
+  executeRoute,
+  getTierRouteData,
+  isCronRequestAuthorized,
+  routeProblem,
+} from "@/lib/api";
 
-export async function GET(request: NextRequest) {
-  const authHeader = request.headers.get("authorization");
-  const isVercelCron = authHeader?.startsWith("Bearer ") || process.env.NODE_ENV !== "production";
-
-  if (process.env.NODE_ENV === "production" && !isVercelCron) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function GET(request: Request) {
+  if (!isCronRequestAuthorized(request)) {
+    return routeProblem("UNAUTHORIZED");
   }
 
-  const refreshed: string[] = [];
-  const errors: Array<{ key: string; error: string }> = [];
+  return executeRoute(async () => {
+    const [homeResult, tierResult] = await Promise.allSettled([
+      homeApi.getSummary(),
+      getTierRouteData(),
+    ]);
+    const completed: string[] = [];
+    const errors: Array<{ key: string; error: string }> = [];
 
-  try {
-    try {
-      await fetchOwnHomeData();
-      refreshed.push("home");
-    } catch (error) {
-      errors.push({ key: "mlbb:home", error: error instanceof Error ? error.message : String(error) });
-    }
+    if (homeResult.status === "fulfilled") completed.push("home");
+    else errors.push({ key: "mlbb:home", error: "Home data read failed" });
 
-    try {
-      await fetchOwnHeroTierData();
-      refreshed.push("tier-list");
-    } catch (error) {
-      errors.push({ key: "mlbb:hero-tiers", error: error instanceof Error ? error.message : String(error) });
-    }
+    if (tierResult.status === "fulfilled") completed.push("tier-list");
+    else errors.push({ key: "mlbb:hero-tiers", error: "Tier data read failed" });
 
-    return NextResponse.json({
-      success: true,
-      message: "Cache refresh completed",
-      refreshed,
-      errors: errors.length > 0 ? errors : undefined,
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    console.error("[CRON] /api/cron/refresh-all error:", error);
-    return NextResponse.json(
-      {
-        success: false,
-        error: error instanceof Error ? error.message : "Internal server error",
-      },
-      { status: 500 }
-    );
-  }
+    return {
+      completed,
+      ...(errors.length > 0 ? { errors } : {}),
+    };
+  }, {
+    message: "Scheduled reads completed",
+  });
 }

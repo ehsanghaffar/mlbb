@@ -1,11 +1,18 @@
-import { fetchOwnHomeData } from '@mlbb/db/actions/own-api';
-import { NextResponse } from 'next/server';
+import { homeApi } from "@mlbb/api-client";
+import { homeSummaryInputSchema } from "@mlbb/api-client/contracts";
+import { executeRoute, parseRouteInput, queryNumber } from "@/lib/api";
 
-export async function GET() {
-  try {
-    const data = await fetchOwnHomeData();
-    return NextResponse.json(data);
-  } catch (error) {
-    return NextResponse.json({ error: (error as Error).message }, { status: 500 });
-  }
+export async function GET(request: Request) {
+  return executeRoute(
+    async () => {
+      const { searchParams } = new URL(request.url);
+      const input = parseRouteInput(homeSummaryInputSchema, {
+        rankId: queryNumber(searchParams, "rankId"),
+        timeframeId: queryNumber(searchParams, "timeframeId"),
+      });
+
+      return homeApi.getSummary(input);
+    },
+    { message: "Fetched from own API" },
+  );
 }
