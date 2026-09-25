@@ -2,15 +2,7 @@ import { HeroSection } from "@/components/home/hero-section";
 import { getHomeSummary } from "@/lib/server/data";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 import { FeatureSection } from "@/components/home/feature-section";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@mlbb/ui/components/card";
 import { QuickStats } from "@/components/home/quick-stats";
-import { Star, StarIcon } from "lucide-react";
-import { Button } from "@mlbb/ui/components/button";
 
 export default async function Home() {
   let homeData = null;
@@ -66,8 +58,6 @@ export default async function Home() {
             <QuickStats
               title="کانتر پیک"
               description="ببین کی می تونه کیو کانتر کنه به سادگی"
-              meta=""
-              href="/counter-pick"
               actionLabel="کانتر پیک"
             />
           </div>
