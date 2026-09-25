@@ -9,6 +9,7 @@
       "inputs": ["$TURBO_DEFAULT$", ".env*"]
     },
     "@mlbb/web#build": {
+      "dependsOn": ["^build", "@mlbb/db#build"],
       "env": [
         "NEXT_PUBLIC_APP_URL",
         "AUTH_SECRET",

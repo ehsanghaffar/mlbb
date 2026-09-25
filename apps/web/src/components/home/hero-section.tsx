@@ -5,25 +5,20 @@ import Link from "next/link";
 import { ArrowLeft, Crosshair, Radio, Zap } from "lucide-react";
 import { Button } from "@mlbb/ui/components/button";
 import type {
-  TopHeroesByRate,
-  TopTierHero,
-} from "@mlbb/shared/types/mlbb-data";
+  HomeHeroRateDto,
+  HomeTopTierHeroDto,
+} from "@mlbb/api-client/contracts";
 
 interface HeroSectionProps {
-  recommendedHero?: TopTierHero;
-  recommendedHeroRate?: TopHeroesByRate;
+  recommendedHero?: HomeTopTierHeroDto;
+  recommendedHeroRate?: HomeHeroRateDto;
   patchReleaseLabel?: string | null;
 }
 
-export function HeroSection({
-  recommendedHero,
-  recommendedHeroRate,
-  patchReleaseLabel,
-}: HeroSectionProps) {
+export function HeroSection({ recommendedHero }: HeroSectionProps) {
   const heroName = recommendedHero?.hero_name ?? "Obsidia";
   const heroImage = recommendedHero?.img_src ?? "/mlbb-hero-absidia.webp";
   const heroTier = recommendedHero?.tier ?? "S+";
-  const heroRate = recommendedHeroRate?.win_rate;
   // const releaseLabel = patchReleaseLabel ?? "فصل ۴۱";
 
   return (

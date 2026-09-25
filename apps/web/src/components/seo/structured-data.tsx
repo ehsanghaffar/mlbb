@@ -5,7 +5,7 @@
  * potentially leading to rich snippets in search results.
  */
 
-import { HeroTier } from "@mlbb/shared/types/mlbb-data";
+import type { HeroDetailDto, HeroSummaryDto } from "@mlbb/api-client/contracts";
 
 // WebSite Schema - for the main site
 export function WebsiteSchema() {
@@ -15,7 +15,8 @@ export function WebsiteSchema() {
     name: "MLBB Hub",
     alternateName: "مرجع فارسی موبایل لجندز",
     url: "https://mlbbhub.ir",
-    description: "مرجع فارسی موبایل لجندز - بیلدها، آمار، استراتژی و راهنمای هیروها",
+    description:
+      "مرجع فارسی موبایل لجندز - بیلدها، آمار، استراتژی و راهنمای هیروها",
     inLanguage: ["fa", "en"],
     potentialAction: {
       "@type": "SearchAction",
@@ -58,16 +59,16 @@ export function WebsiteSchema() {
 // }
 
 interface TierListSchemaProps {
-  heroes: HeroTier[]
+  heroes: HeroSummaryDto[];
 }
 
 export function TierListSchema({ heroes }: TierListSchemaProps) {
-  
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
     name: "رده‌بندی هیروهای موبایل لجندز - MLBB Tier List 2025",
-    description: "بهترین هیروهای موبایل لجندز بر اساس متای فعلی، نرخ برد و انتخاب. Tier SS, S, A, B, C",
+    description:
+      "بهترین هیروهای موبایل لجندز بر اساس متای فعلی، نرخ برد و انتخاب. Tier SS, S, A, B, C",
     url: "https://mlbbhub.ir/hero-tier",
     numberOfItems: heroes?.length || 0,
     itemListOrder: "https://schema.org/ItemListOrderDescending",
@@ -91,16 +92,7 @@ export function TierListSchema({ heroes }: TierListSchemaProps) {
 
 // Hero Page Schema - VideoGame Character
 interface HeroSchemaProps {
-  hero: {
-    hero_name: string;
-    role?: string[];
-    lane?: string[];
-    tier?: string;
-    img_src?: string;
-    speciality?: string[];
-    win_rate?: number;
-    pick_rate?: number;
-  };
+  hero: HeroDetailDto;
 }
 
 export function HeroSchema({ hero }: HeroSchemaProps) {

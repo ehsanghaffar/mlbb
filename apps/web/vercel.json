@@ -1,7 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
-  "buildCommand": "pnpm --filter @mlbb/db db:generate && turbo run build",
+  "buildCommand": "turbo run build",
   "crons": [
     {
       "path": "/api/cron/refresh-all",

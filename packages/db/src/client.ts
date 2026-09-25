@@ -16,7 +16,7 @@ const pool = new Pool({
   max: POOL_MAX,
 });
 
-const adapter = new PrismaPg(pool);
+const adapter = new PrismaPg(pool, { disposeExternalPool: true });
 
 export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter });
 

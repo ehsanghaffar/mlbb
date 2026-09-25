@@ -1,29 +1,31 @@
 import { HeroSection } from "@/components/home/hero-section";
-import { fetchOwnHomeData, fetchLatestPatchRelease } from "@mlbb/db/actions/own-api";
+import { getHomeSummary } from "@/lib/server/data";
 import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
 import { QuickStats } from "@/components/home/quick-stats";
 import { FeatureSection } from "@/components/home/feature-section";
 
 export default async function Home() {
   let homeData = null;
-  let patchRelease = null;
   let errorMessage: string | null = null;
 
   try {
-    homeData = await fetchOwnHomeData();
-    patchRelease = await fetchLatestPatchRelease();
+    homeData = await getHomeSummary();
   } catch (error) {
     console.error("Failed to load home data:", error);
-    errorMessage = "داده‌های صفحه اصلی در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";
+    errorMessage =
+      "داده‌های صفحه اصلی در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";
   }
 
-  const safeData = homeData?.data ?? {
+  const safeData = homeData ?? {
     topHeroesByPickRate: [],
     topHeroesByWinRate: [],
     topItems: [],
     latestPosts: [],
     topTierHeroes: [],
     currentMetaHeroes: [],
+    latestPatch: null,
+    recommendedHero: null,
+    recommendedItem: null,
   };
 
   return (
@@ -34,7 +36,7 @@ export default async function Home() {
           <HeroSection
             recommendedHero={safeData.topTierHeroes[0]}
             recommendedHeroRate={safeData.topHeroesByWinRate[0]}
-            patchReleaseLabel={patchRelease?.label}
+            patchReleaseLabel={safeData.latestPatch?.label}
           />
         </div>
       </div>

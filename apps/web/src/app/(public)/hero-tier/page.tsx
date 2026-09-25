@@ -1,23 +1,21 @@
-import type { HeroTier } from "@mlbb/shared/types/mlbb-data";
-import { fetchOwnHeroTierData, fetchLatestPatchRelease } from "@mlbb/db/actions/own-api";
+import { getTierPageData } from "@/lib/server/data";
 import { HeroTierClient } from "@/components/hero-tier/hero-tier-client";
 
 // SSR: Fetch data on the server for SEO - crawlers see full content immediately
 export default async function HeroTierPage() {
-  let heroes: { heroes: HeroTier[]; lastUpdated: string | Date } = {
+  let data: Awaited<ReturnType<typeof getTierPageData>> = {
     heroes: [],
     lastUpdated: new Date().toISOString(),
+    patchReleaseLabel: null,
   };
-  let patchRelease = null;
   let errorMessage: string | null = null;
 
   try {
-    const data = await fetchOwnHeroTierData();
-    patchRelease = await fetchLatestPatchRelease();
-    heroes = data?.data ?? heroes;
+    data = await getTierPageData();
   } catch (error) {
     console.error("Failed to load hero tier data:", error);
-    errorMessage = "داده‌های رده‌بندی هیروها در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";
+    errorMessage =
+      "داده‌های رده‌بندی هیروها در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";
   }
 
   return (
@@ -31,9 +29,9 @@ export default async function HeroTierPage() {
         </div>
       )}
       <HeroTierClient
-        initialHeroes={heroes.heroes}
-        lastUpdate={heroes.lastUpdated}
-        patchReleaseLabel={patchRelease?.label}
+        initialHeroes={data.heroes}
+        lastUpdate={data.lastUpdated}
+        patchReleaseLabel={data.patchReleaseLabel}
       />
     </main>
   );

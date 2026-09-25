@@ -2,12 +2,12 @@ import { Avatar, AvatarImage, AvatarFallback } from "@mlbb/ui/components/avatar"
 import { Crown, Zap, ChevronLeft, Star } from "lucide-react";
 import { Button } from "@mlbb/ui/components/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@mlbb/ui/components/card";
-import { TopTierHero } from "@mlbb/shared/types/mlbb-data";
+import type { HomeTopTierHeroDto } from "@mlbb/api-client/contracts";
 import Link from "next/link";
 import { Badge } from "@mlbb/ui/components/badge";
 
 interface TopTiersHeroesCardProps {
-  heroes: TopTierHero[];
+  heroes: HomeTopTierHeroDto[];
 }
 
 // Tier badge colors

@@ -4,10 +4,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@mlbb/shared/utils";
 import { Star, TrendingUp, TrendingDown } from "lucide-react";
-import { HeroTier } from "@mlbb/shared/types/mlbb-data";
+import type { HeroSummaryDto } from "@mlbb/api-client/contracts";
 
 interface HeroGridCardProps {
-  hero: HeroTier;
+  hero: HeroSummaryDto;
   roleIcon?: string;
   variant?: "compact" | "detailed";
 }

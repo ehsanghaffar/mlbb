@@ -1,0 +1,12 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "extends": ["//"],
+  "tasks": {
+    "test": {
+      "dependsOn": ["@mlbb/db#build"]
+    },
+    "test:coverage": {
+      "dependsOn": ["@mlbb/db#build"]
+    }
+  }
+}

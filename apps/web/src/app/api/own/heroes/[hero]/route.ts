@@ -1,19 +1,23 @@
-import { NextResponse } from "next/server";
-import { fetchOwnHeroByName } from "@mlbb/db/actions/own-api";
+import { ApiNotFoundError, heroesApi } from "@mlbb/api-client";
+import { heroDetailInputSchema } from "@mlbb/api-client/contracts";
+import { executeRoute, parseRouteInput } from "@/lib/api";
 
 export async function GET(
-  request: Request,
-  { params }: { params: Promise<{ hero: string }> }
+  _request: Request,
+  { params }: { params: Promise<{ hero: string }> },
 ) {
-  const { hero } = await params;
-  if (!hero) {
-    return NextResponse.json({ error: "Hero parameter is required" }, { status: 400 });
-  }
+  return executeRoute(
+    async () => {
+      const { hero } = await params;
+      const input = parseRouteInput(heroDetailInputSchema, { hero });
+      const result = await heroesApi.getByName(input);
 
-  try {
-    const data = await fetchOwnHeroByName(hero);
-    return NextResponse.json(data);
-  } catch (error) {
-    return NextResponse.json({ error: (error as Error).message }, { status: 500 });
-  }
+      if (!result) {
+        throw new ApiNotFoundError();
+      }
+
+      return result;
+    },
+    { message: "Fetched from own API" },
+  );
 }

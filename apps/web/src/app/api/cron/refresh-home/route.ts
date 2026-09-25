@@ -1,31 +1,16 @@
-import { NextRequest, NextResponse } from "next/server";
-import { fetchOwnHomeData } from "@mlbb/db/actions/own-api";
+import { homeApi } from "@mlbb/api-client";
+import {
+  executeRoute,
+  isCronRequestAuthorized,
+  routeProblem,
+} from "@/lib/api";
 
-export async function GET(request: NextRequest) {
-  const authHeader = request.headers.get("authorization");
-  const isVercelCron = authHeader?.startsWith("Bearer ") || process.env.NODE_ENV !== "production";
-
-  if (process.env.NODE_ENV === "production" && !isVercelCron) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+export async function GET(request: Request) {
+  if (!isCronRequestAuthorized(request)) {
+    return routeProblem("UNAUTHORIZED");
   }
 
-  try {
-    await fetchOwnHomeData();
-
-    return NextResponse.json({
-      success: true,
-      message: "Home data refreshed successfully",
-      timestamp: new Date().toISOString(),
-    });
-  } catch (error) {
-    const errorMsg = error instanceof Error ? error.message : String(error);
-
-    return NextResponse.json(
-      {
-        success: false,
-        error: errorMsg,
-      },
-      { status: 500 }
-    );
-  }
+  return executeRoute(() => homeApi.getSummary(), {
+    message: "Home data read completed",
+  });
 }

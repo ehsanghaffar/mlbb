@@ -15,7 +15,7 @@
     "clean": "git clean -xdf .cache .turbo node_modules"
   },
   "dependencies": {
-    "@mlbb/db": "workspace:*",
+    "@mlbb/api-client": "workspace:*",
     "@mlbb/shared": "workspace:*",
     "@mlbb/ui": "workspace:*",
     "@vercel/analytics": "^1.6.1",

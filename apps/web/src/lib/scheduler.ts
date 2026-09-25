@@ -1,8 +1,5 @@
 import cron from "node-cron";
-import {
-  fetchOwnHomeData,
-  fetchOwnHeroTierData,
-} from "@mlbb/db/actions/own-api";
+import { heroesApi, homeApi } from "@mlbb/api-client";
 
 interface ScheduledTask {
   name: string;
@@ -49,7 +46,7 @@ class CacheScheduler {
 
   private async refreshHomeData(): Promise<void> {
     try {
-      await fetchOwnHomeData();
+      await homeApi.getSummary();
       console.log("[SCHEDULER] ✓ Home data refreshed successfully");
     } catch (error) {
       console.error("[SCHEDULER] ✗ Failed to refresh home data:", error);
@@ -58,7 +55,7 @@ class CacheScheduler {
 
   private async refreshTierData(): Promise<void> {
     try {
-      await fetchOwnHeroTierData();
+      await heroesApi.list({ limit: 200, sort: "score_desc" });
       console.log("[SCHEDULER] ✓ Tier list refreshed successfully");
     } catch (error) {
       console.error("[SCHEDULER] ✗ Failed to refresh tier list:", error);
