@@ -17,6 +17,8 @@
     "typecheck": "turbo run typecheck",
     "test:boundaries": "node --test scripts/verify-boundaries.test.mjs",
     "test": "pnpm run test:boundaries && turbo run test",
+    "test:integration": "node scripts/run-integration-tests.mjs",
+    "smoke:preview": "node scripts/run-preview-smoke.mjs",
     "test:watch": "turbo run test:watch",
     "test:coverage": "turbo run test:coverage",
     "clean": "rm -rf node_modules && rm -rf .turbo && rm -rf apps/*/.turbo && rm -rf packages/*/.turbo && rm -rf apps/*/.next && rm -rf packages/*/node_modules",
