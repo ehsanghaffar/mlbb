@@ -4,6 +4,9 @@
 // Make jest available globally for mocks
 global.jest = jest
 
+// Required by React 19 so act() runs synchronously in component tests.
+global.IS_REACT_ACT_ENVIRONMENT = true
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: jest.fn().mockImplementation((query) => ({

@@ -29,29 +29,32 @@ jest.mock("@/lib/server/data", () => ({
   getEmblems: jest.fn(),
 }));
 
-jest.mock("@/components/home/hero-section", () => ({
-  HeroSection: ({
-    patchReleaseLabel,
+jest.mock("@mlbb/shared/blog", () => ({
+  getAllPosts: jest.fn(async () => []),
+}));
+
+jest.mock("@/components/home/meta-board", () => ({
+  MetaBoard: ({
+    byWinRate,
+    patchLabel,
   }: {
-    patchReleaseLabel?: string | null;
-  }) => <div data-testid="hero" data-patch={patchReleaseLabel ?? ""} />,
-}));
-
-jest.mock("@/components/home/quick-stats", () => ({
-  QuickStats: ({ topByWinRate }: { topByWinRate: unknown[] }) => (
-    <div data-testid="quick-stats" data-count={topByWinRate.length} />
+    byWinRate: unknown[];
+    patchLabel?: string | null;
+  }) => (
+    <div
+      data-testid="meta-board"
+      data-count={byWinRate.length}
+      data-patch={patchLabel ?? ""}
+    />
   ),
 }));
 
-jest.mock("@/components/home/top-tiers-heroes-card", () => ({
-  __esModule: true,
-  default: ({ heroes }: { heroes: unknown[] }) => (
-    <div data-testid="top-tier" data-count={heroes.length} />
-  ),
+jest.mock("@/components/home/tool-rail", () => ({
+  ToolRail: () => <div data-testid="tool-rail" />,
 }));
 
-jest.mock("@/components/home/feature-section", () => ({
-  FeatureSection: () => <div data-testid="features" />,
+jest.mock("@/components/home/guide-feed", () => ({
+  GuideFeed: () => <div data-testid="guide-feed" />,
 }));
 
 jest.mock("@/components/hero-tier/hero-tier-client", () => ({
@@ -165,7 +168,8 @@ describe("server-rendered page states", () => {
 
     expect(data.getHomeSummary).toHaveBeenCalledTimes(1);
     expect(markup).toContain('data-count="0"');
-    expect(markup).not.toContain("داده‌ها در دسترس نیستند");
+    expect(markup).toContain('data-testid="tool-rail"');
+    expect(markup).not.toContain("آمار زنده در دسترس نیست");
   });
 
   it("preserves the home failure state", async () => {
@@ -174,7 +178,7 @@ describe("server-rendered page states", () => {
 
     const markup = renderToStaticMarkup(await HomePage());
 
-    expect(markup).toContain("داده‌ها در دسترس نیستند");
+    expect(markup).toContain("آمار زنده در دسترس نیست");
     expect(markup).toContain('data-count="0"');
   });
 
