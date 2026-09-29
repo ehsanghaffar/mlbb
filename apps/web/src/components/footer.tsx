@@ -1,85 +1,110 @@
-import { Github, Linkedin, Mail, Heart, Gamepad2 } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import Link from "next/link";
+import { getAllPosts } from "@mlbb/shared/blog";
 
-export function Footer() {
+const LINKS = [
+  { href: "/hero-tier", label: "رده‌بندی هیروها" },
+  { href: "/counter-pick", label: "کانتر پیک" },
+  { href: "/heroes", label: "همه هیروها" },
+  { href: "/emblem", label: "امبلم‌ها" },
+  { href: "/blog", label: "وبلاگ" },
+];
+
+export async function Footer() {
+  let guideCount: number | null = null;
+  try {
+    guideCount = (await getAllPosts({ published: true })).length;
+  } catch {
+    guideCount = null;
+  }
+
   return (
-    <footer className="relative mt-16 border-t border-white/10 bg-deep-navy">
-      <div className="relative mx-auto max-w-7xl px-4 py-10 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
-          {/* About Section */}
+    <footer className="mt-16 border-t border-dc-line bg-dc-surface">
+      <div className="relative mx-auto max-w-7xl px-4 py-12 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-3">
           <div className="space-y-4">
-            <div className="flex items-center gap-2">
-              <div className="flex h-8 w-8 items-center justify-center rounded-md bg-cyan-500/10">
-                <Gamepad2 className="h-4 w-4 text-cyan-400" />
-              </div>
-              <h3 className="font-bold text-white">درباره MLBB Hub</h3>
-            </div>
-            <p className="text-sm leading-relaxed text-muted-foreground">
-              MLBB Hub یک منبع جامع برای بازیکنان Mobile Legends: Bang Bang است که اطلاعات، راهنماها و اخبار به‌روز را ارائه می‌دهد.
+            <h2 className="text-lg font-bold text-dc-sand">
+              درباره MLBB Hub
+            </h2>
+            <p className="max-w-[46ch] text-sm leading-7 text-dc-muted">
+              آمار و رده‌بندی هیروهای موبایل لجندز، بر پایه داده‌های هر پچ. برای
+              پیدا کردن هیرو، شمردن بیلد و بالا بردن رنک.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-4">
-            <h3 className="font-bold text-white">لینک‌های سریع</h3>
+          <nav aria-label="پیوندهای سریع" className="space-y-4">
+            <h2 className="text-lg font-bold text-dc-sand">
+              پیوندهای سریع
+            </h2>
             <ul className="space-y-3">
-              <li>
-                <Link href="/hero-tier" className="group flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-cyan-400">
-                  <span className="h-1 w-1 rounded-full bg-cyan-500/50 transition-all group-hover:w-2 group-hover:bg-cyan-400" />
-                  رده‌بندی هیروها
-                </Link>
-              </li>
-              <li>
-                <Link href="/blog" className="group flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-cyan-400">
-                  <span className="h-1 w-1 rounded-full bg-cyan-500/50 transition-all group-hover:w-2 group-hover:bg-cyan-400" />
-                  وبلاگ
-                </Link>
-              </li>
+              {LINKS.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="inline-block text-sm text-dc-muted transition-colors hover:text-dc-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dc-amber"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
             </ul>
-          </div>
+          </nav>
 
-          {/* Contact */}
           <div className="space-y-4">
-            <h3 className="font-bold text-white">ارتباط با ما</h3>
-            <div className="flex gap-3">
+            <h2 className="text-lg font-bold text-dc-sand">
+              ارتباط
+            </h2>
+            <div className="flex gap-2">
               <a
                 href="mailto:ghafarweb@gmail.com"
-                className="group flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-cyan-500/30 hover:bg-cyan-500/10"
+                className="grid size-10 place-items-center border border-dc-line text-dc-muted transition-colors hover:border-dc-amber hover:text-dc-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dc-amber"
                 title="ایمیل"
               >
-                <Mail className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-cyan-400" />
+                <Mail className="size-4" aria-hidden="true" />
+                <span className="sr-only">ایمیل</span>
               </a>
               <a
                 href="https://github.com/ehsanghaffar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-purple-500/30 hover:bg-purple-500/10"
+                className="grid size-10 place-items-center border border-dc-line text-dc-muted transition-colors hover:border-dc-amber hover:text-dc-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dc-amber"
                 title="گیت‌هاب"
               >
-                <Github className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-purple-400" />
+                <Github className="size-4" aria-hidden="true" />
+                <span className="sr-only">گیت‌هاب</span>
               </a>
               <a
                 href="https://www.linkedin.com/in/ehsanghaffar"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex h-10 w-10 items-center justify-center rounded-md border border-white/10 bg-white/5 transition-colors hover:border-blue-500/30 hover:bg-blue-500/10"
+                className="grid size-10 place-items-center border border-dc-line text-dc-muted transition-colors hover:border-dc-amber hover:text-dc-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dc-amber"
                 title="لینکدین"
               >
-                <Linkedin className="h-4 w-4 text-muted-foreground transition-colors group-hover:text-blue-400" />
+                <Linkedin className="size-4" aria-hidden="true" />
+                <span className="sr-only">لینکدین</span>
               </a>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 md:flex-row">
-          <p className="flex items-center gap-1 text-xs text-muted-foreground">
-            ساخته شده با
-            <Heart className="h-3 w-3 text-red-500" />
-            توسط
-            <a href="https://eindev.ir" className="text-cyan-400 hover:underline" target="_blank" rel="noopener noreferrer">عین</a>
+        <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-dc-line pt-6 text-xs text-dc-muted md:flex-row">
+          <p className="tabular-nums">
+            © {new Date().getFullYear()} MLBB Hub
+            {guideCount !== null
+              ? ` · ${guideCount.toLocaleString("fa-IR")} راهنما`
+              : null}
           </p>
-          <p className="text-xs text-muted-foreground">© {new Date().getFullYear()} MLBB Hub - تمام حقوق محفوظ است</p>
+          <p>
+            ساخته شده توسط{" "}
+            <a
+              href="https://eindev.ir"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-dc-amber hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dc-amber"
+            >
+              عین
+            </a>
+          </p>
         </div>
       </div>
     </footer>
