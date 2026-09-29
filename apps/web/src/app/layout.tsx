@@ -1,6 +1,6 @@
 import type React from "react";
 import type { Metadata } from "next";
-import { Vazirmatn } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Reem_Kufi, Vazirmatn } from "next/font/google";
 import "@mlbb/ui/globals.css";
 import { Header } from "@/components/header";
 import { Footer } from "@/components/footer";
@@ -13,6 +13,26 @@ import { Toaster } from "sonner";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic", "latin"],
+  variable: "--font-vazir",
+  display: "swap",
+});
+
+/* Display: Reem Kufi is a geometric Kufi with a poster voice — a deliberate
+   step away from the Vazirmatn-everywhere default. Persian headings only. */
+const reemKufi = Reem_Kufi({
+  subsets: ["arabic", "latin"],
+  weight: ["500", "700"],
+  variable: "--font-display-face",
+  display: "swap",
+});
+
+/* Body, UI, and all Latin data. Its Latin is the same technical voice, so a
+   hero name and the number under it read as one system. */
+const plex = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-plex",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -95,8 +115,11 @@ export default function RootLayout({
         {/* Structured Data for SEO */}
         <WebsiteSchema />
       </head>
-      <body className={`${vazirmatn.className} font-sans antialiased`} suppressHydrationWarning>
-        <div className="min-h-screen bg-rich-black text-pure-white flex">
+      <body
+        className={`${vazirmatn.variable} ${reemKufi.variable} ${plex.variable} font-sans antialiased`}
+        suppressHydrationWarning
+      >
+        <div className="min-h-screen bg-dc-ink text-dc-sand flex">
           <SidebarProvider>
             <AppSidebar />
             <div className="flex-1 flex flex-col min-w-0">

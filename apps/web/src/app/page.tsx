@@ -1,70 +1,113 @@
-import { HeroSection } from "@/components/home/hero-section";
-import { getHomeSummary } from "@/lib/server/data";
-import TopTiersHeroesCard from "@/components/home/top-tiers-heroes-card";
-import { FeatureSection } from "@/components/home/feature-section";
-import { QuickStats } from "@/components/home/quick-stats";
+import type { Metadata } from "next";
+import Link from "next/link";
+import { getAllPosts } from "@mlbb/shared/blog";
+import { MetaBoard } from "@/components/home/meta-board";
+import { ToolRail } from "@/components/home/tool-rail";
+import { GuideFeed } from "@/components/home/guide-feed";
+import { getHeroDirectory, getHomeSummary } from "@/lib/server/data";
+
+export const metadata: Metadata = {
+  title: "MLBB Hub | رده‌بندی هیروها، کانتر پیک و متای موبایل لجندز",
+  description:
+    "نرخ برد، نرخ انتخاب و رده‌بندی هیروهای موبایل لجندز در پچ جاری. هیروی حریف را پیدا کن و کانتر مناسبش را ببین.",
+  alternates: { canonical: "https://mlbbhub.ir" },
+};
+
+const EMPTY_HOME = {
+  topHeroesByPickRate: [],
+  topHeroesByWinRate: [],
+  topItems: [],
+  latestPosts: [],
+  topTierHeroes: [],
+  currentMetaHeroes: [],
+  latestPatch: null,
+  recommendedHero: null,
+  recommendedItem: null,
+};
+
+async function getLatestGuides() {
+  try {
+    const posts = await getAllPosts({ published: true });
+    return posts
+      .slice()
+      .sort((a, b) => (a.date < b.date ? 1 : -1))
+      .slice(0, 3);
+  } catch (error) {
+    console.error("Failed to load homepage guides:", error);
+    return [];
+  }
+}
+
+/* Leaderboards only cover a slice of the roster, so tiers and roles have to
+   come from the full hero list. Kept independent so a failure here still
+   renders the rest of the page. */
+async function getHeroIndex() {
+  try {
+    const heroes = await getHeroDirectory();
+    return new Map(
+      heroes.map((hero) => [
+        hero.hero_id,
+        { tier: hero.tier, role: hero.role[0] ?? "" },
+      ]),
+    );
+  } catch (error) {
+    console.error("Failed to load hero metadata for the homepage:", error);
+    return new Map<number, { tier: string; role: string }>();
+  }
+}
 
 export default async function Home() {
-  let homeData = null;
-  let errorMessage: string | null = null;
+  const [homeData, heroMeta, guides] = await Promise.all([
+    getHomeSummary().catch((error) => {
+      console.error("Failed to load home data:", error);
+      return null;
+    }),
+    getHeroIndex(),
+    getLatestGuides(),
+  ]);
 
-  try {
-    homeData = await getHomeSummary();
-  } catch (error) {
-    console.error("Failed to load home data:", error);
-    errorMessage =
-      "داده‌های صفحه اصلی در حال حاضر در دسترس نیست. سایر بخش‌های سایت مانند وبلاگ همچنان کار می‌کنند.";
-  }
-
-  const safeData = homeData ?? {
-    topHeroesByPickRate: [],
-    topHeroesByWinRate: [],
-    topItems: [],
-    latestPosts: [],
-    topTierHeroes: [],
-    currentMetaHeroes: [],
-    latestPatch: null,
-    recommendedHero: null,
-    recommendedItem: null,
-  };
+  const data = homeData ?? EMPTY_HOME;
+  const dataUnavailable = homeData === null;
 
   return (
-    <main className="flex-1">
-      {/* Hero Section with full-width background */}
-      <div className="relative overflow-hidden border-b border-white/8 bg-[#08111f] pb-12 pt-8 sm:pb-16 sm:pt-12">
+    <main className="flex-1 pb-16 md:pb-0">
+      <MetaBoard
+        byWinRate={data.topHeroesByWinRate}
+        byPickRate={data.topHeroesByPickRate}
+        heroMeta={heroMeta}
+        patchLabel={data.latestPatch?.label ?? null}
+        updatedAt={data.latestPatch?.captured_at ?? null}
+      />
+
+      {dataUnavailable ? (
         <div className="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
-          <HeroSection
-            recommendedHero={safeData.topTierHeroes[0]}
-            recommendedHeroRate={safeData.topHeroesByWinRate[0]}
-            heroes={safeData.topTierHeroes}
-            patchReleaseLabel={safeData.latestPatch?.label}
-          />
+          <p className="dc-notice" role="status">
+            <strong className="font-semibold text-dc-sand">
+              آمار زنده در دسترس نیست.
+            </strong>{" "}
+            <span className="text-dc-muted">
+              رده‌بندی و کانتر پیک موقتاً خالی‌اند؛ وبلاگ و راهنماها مثل همیشه
+              کار می‌کنند.
+            </span>
+          </p>
         </div>
-      </div>
+      ) : null}
 
-      {/* Main content */}
-      <div className="mx-auto max-w-350 space-y-10 px-4 py-8 pb-28 sm:space-y-12 sm:px-6 sm:py-12 lg:px-8">
-        {errorMessage && (
-          <div className="rounded-3xl border border-amber-400/20 bg-amber-500/10 px-6 py-4 text-sm text-amber-100">
-            <p className="font-semibold">داده‌ها در دسترس نیستند.</p>
-            <p className="mt-2 text-amber-100/80">{errorMessage}</p>
-          </div>
-        )}
+      <div className="mx-auto max-w-350 px-4 sm:px-6 lg:px-8">
+        <ToolRail />
+        <GuideFeed posts={guides} />
 
-        {/* Top Tier Heroes Section */}
-        <section className="space-y-6">
-          <div className="grid auto-rows-max grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            <TopTiersHeroesCard heroes={safeData.topTierHeroes} />
-            <QuickStats
-              title="کانتر پیک"
-              description="ببین کی می تونه کیو کانتر کنه به سادگی"
-              actionLabel="کانتر پیک"
-            />
-          </div>
+        <section className="dc-section">
+          <h2 className="text-[clamp(1.75rem,4vw,2.5rem)] leading-tight font-bold text-dc-sand">
+            حریفت هیروش رو رو لو داد؟!
+          </h2>
+          <p className="dc-prose mt-4">
+            همان هیرو را انتخاب کن تا ببینی چه کسی مقابلش جواب می‌دهد.
+          </p>
+          <Link href="/counter-pick" className="dc-btn dc-btn-primary mt-7">
+            باز کردن کانتر پیک
+          </Link>
         </section>
-
-        {/* Features Section */}
-        <FeatureSection />
       </div>
     </main>
   );

@@ -22,7 +22,14 @@ async function getAllHeroSummaries(): Promise<HeroSummaryDto[]> {
   return heroes;
 }
 
-export const getHomeSummary = cache(() => homeApi.getSummary());
+/* Rate leaderboards only resolve when a rank and timeframe scope is given —
+   without it the home summary returns empty rate lists. "ALL" ranks over the
+   freshest window is the honest default for a meta landing page. */
+const HOME_STATISTIC_SCOPE = { rankId: 1, timeframeId: 1 } as const;
+
+export const getHomeSummary = cache(() =>
+  homeApi.getSummary({ ...HOME_STATISTIC_SCOPE }),
+);
 
 export const getTierPageData = cache(async () => {
   const [heroes, latestPatch] = await Promise.all([
