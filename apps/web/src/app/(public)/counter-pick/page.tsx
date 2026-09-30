@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     url: "https://mlbbhub.ir/counter-pick",
     images: [
       {
-        url: "https://mlbbhub.ir/og/counter-og.png",
+        url: "https://mlbbhub.ir/counter-og.png",
         width: 1200,
         height: 630,
         alt: "کانتر پیک هیروهای موبایل لجندز - MLBB Hub",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     description: "هیروی حریف را انتخاب کن و بهترین کانترهای آن را در MLBB Hub پیدا کن.",
     images: [
       {
-        url: "https://mlbbhub.ir/og/counter-og.png",
+        url: "https://mlbbhub.ir/counter-og.png",
         alt: "کانتر پیک هیروهای موبایل لجندز - MLBB Hub",
       },
     ],
