@@ -31,8 +31,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const laneText = heroData.lane?.join(" / ") || "";
   const tierText = heroData.tier || "";
 
-  const title = `${heroData.hero_name} - بیلد، کانتر و راهنما | Tier ${tierText} | MLBB Hub`;
-  const description = `راهنمای کامل ${heroData.hero_name} در موبایل لجندز 2025. بهترین بیلد، اسپل، امبلم، کانتر پیک و نکات بازی. نقش: ${roleText}. لاین: ${laneText}. تیر: ${tierText}. آمار و استراتژی حرفه‌ای.`;
+  const title = `${heroData.hero_name} | آمار، مهارت‌ها و کانتر - MLBB Hub`;
+  const description = `${heroData.hero_name} در موبایل لجندز: نقش ${roleText}، لاین ${laneText} و رده ${tierText}. مهارت‌ها، آمار متا، کانترها، ضعف‌ها و هم‌افزایی‌های این هیرو را ببینید.`;
   const canonicalUrl = `https://mlbbhub.ir/heroes/${heroData.hero_name}`;
   const heroImage =
     heroData.img_src || "https://mlbbhub.ir/hero-tier-og-image.jpeg";
@@ -59,7 +59,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     openGraph: {
       type: "article",
-      title: `${heroData.hero_name} - راهنما و بیلد کامل | MLBB Hub`,
+      title: `${heroData.hero_name} | آمار و کانتر در موبایل لجندز | MLBB Hub`,
       description,
       url: canonicalUrl,
       siteName: "MLBB Hub",
@@ -75,7 +75,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     },
     twitter: {
       card: "summary_large_image",
-      title: `${heroData.hero_name} - راهنما و بیلد | MLBB Hub`,
+      title: `${heroData.hero_name} | آمار و کانتر - MLBB Hub`,
       description,
       images: [heroImage],
     },

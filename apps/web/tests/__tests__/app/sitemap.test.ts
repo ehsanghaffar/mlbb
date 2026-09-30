@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, jest } from "@jest/globals";
 import type { HeroSummaryDto } from "@mlbb/api-client/contracts";
+import type { BlogPostMetadata } from "@mlbb/shared/blog";
 async function loadSitemap() {
   return (await import("@/app/sitemap")).default;
 }
@@ -10,11 +11,20 @@ jest.mock("@mlbb/api-client", () => ({
   },
 }));
 
+jest.mock("@mlbb/shared/blog", () => ({
+  getAllPosts: jest.fn(),
+}));
+
 type ApiClientModule = typeof import("@mlbb/api-client");
 const apiClient = jest.requireMock("@mlbb/api-client") as {
   heroesApi: {
     list: jest.MockedFunction<ApiClientModule["heroesApi"]["list"]>;
   };
+};
+
+type BlogModule = typeof import("@mlbb/shared/blog");
+const blog = jest.requireMock("@mlbb/shared/blog") as {
+  getAllPosts: jest.MockedFunction<BlogModule["getAllPosts"]>;
 };
 
 function createHero(heroId: number, heroName: string): HeroSummaryDto {
@@ -31,8 +41,25 @@ function createHero(heroId: number, heroName: string): HeroSummaryDto {
   };
 }
 
+function createPost(slug: string, date: string): BlogPostMetadata {
+  return {
+    title: `Guide: ${slug}`,
+    slug,
+    excerpt: `A guide to ${slug}`,
+    author: { name: "Author", role: "Writer", image: "/author.png" },
+    date,
+    category: "Guides",
+    tags: [],
+    image: "/guide.png",
+    featured: false,
+    published: true,
+    readingTime: "5 min",
+  };
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
+  blog.getAllPosts.mockResolvedValue([]);
 });
 
 describe("sitemap hero enumeration", () => {
@@ -69,6 +96,35 @@ describe("sitemap hero enumeration", () => {
     ]);
   });
 
+  it("includes published article slugs without inventing modification dates", async () => {
+    const sitemap = await loadSitemap();
+    apiClient.heroesApi.list.mockResolvedValue({ items: [], nextCursor: null });
+    blog.getAllPosts.mockResolvedValue([
+      createPost("hero-guide", "2026-07-28"),
+      createPost("counter-guide", "2026-06-12"),
+    ]);
+
+    const entries = await sitemap();
+    const articleEntries = entries.filter((entry) =>
+      entry.url.includes("/blog/"),
+    );
+
+    expect(blog.getAllPosts).toHaveBeenCalledWith({ published: true });
+    expect(articleEntries.map((entry) => entry.url)).toEqual([
+      "https://mlbbhub.ir/blog/hero-guide",
+      "https://mlbbhub.ir/blog/counter-guide",
+    ]);
+    expect(articleEntries.every((entry) => entry.lastModified === undefined)).toBe(
+      true,
+    );
+    expect(entries.some((entry) => entry.url.endsWith("/blog/1"))).toBe(false);
+    expect(
+      entries
+        .filter((entry) => !entry.url.includes("/blog/"))
+        .every((entry) => entry.lastModified === undefined),
+    ).toBe(true);
+  });
+
   it("preserves static and blog entries when hero retrieval fails", async () => {
     const sitemap = await loadSitemap();
     const error = jest
@@ -83,7 +139,7 @@ describe("sitemap hero enumeration", () => {
     expect(entries.some((entry) => entry.url === "https://mlbbhub.ir/")).toBe(
       true,
     );
-    expect(entries.some((entry) => entry.url.endsWith("/blog/1"))).toBe(true);
+    expect(blog.getAllPosts).toHaveBeenCalledWith({ published: true });
     expect(error).toHaveBeenCalled();
     error.mockRestore();
   });

@@ -7,12 +7,12 @@ import { getTierPageData } from "@/lib/server/data";
 import type { HeroSummaryDto } from "@mlbb/api-client/contracts";
 
 export const metadata: Metadata = {
-  title: "رده‌بندی هیروها – Tier List موبایل لجندز 2025 | MLBB Hub",
+  title: "رده‌بندی هیروها – Tier List متای موبایل لجندز | MLBB Hub",
   description:
-    "رده‌بندی کامل هیروهای موبایل لجندز 2025 را در MLBB Hub ببینید. بهترین هیروهای متا، Tier SS و S، با آمار نرخ برد و انتخاب. راهنمای انتخاب هیرو برای هر لاین.",
+    "رده‌بندی هیروهای موبایل لجندز بر اساس متای فعلی، امتیاز و آمار نرخ برد و انتخاب. هیروها را بر اساس نقش و لاین مقایسه کنید.",
   keywords: [
     "Mobile Legends Tier List",
-    "MLBB Tier List 2025",
+    "MLBB tier list",
     "رده‌بندی هیروها",
     "بهترین هیروهای موبایل لجندز",
     "MLBB meta heroes",
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
   },
   openGraph: {
     type: "website",
-    title: "رده‌بندی هیروها – Tier List موبایل لجندز 2025 | MLBB Hub",
+    title: "رده‌بندی هیروها – Tier List متای موبایل لجندز | MLBB Hub",
     description:
-      "رده‌بندی کامل هیروهای موبایل لجندز 2025. بهترین هیروهای متا، Tier SS و S، با آمار نرخ برد و انتخاب.",
+      "رده‌بندی هیروهای موبایل لجندز بر اساس متای فعلی، رده و آمار نرخ برد و انتخاب.",
     url: "https://mlbbhub.ir/hero-tier",
     siteName: "MLBB Hub",
     images: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "رده‌بندی هیروها – MLBB Tier List 2025",
+    title: "رده‌بندی هیروها – MLBB Tier List",
     description: "بهترین هیروهای موبایل لجندز در متای فعلی",
     images: ["https://mlbbhub.ir/hero-tier-og-image.jpeg"],
   },

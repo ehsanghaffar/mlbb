@@ -5,6 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@mlbb/ui/components/avatar"
 import { Card, CardContent } from "@mlbb/ui/components/card";
 import { Clock, ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { ArticleSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 import {
   getPostBySlug,
@@ -27,11 +28,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
 
-  if (!post) {
-    return {
-      title: "پست یافت نشد | MLBB Hub",
-      description: "صفحه مورد نظر یافت نشد",
-    };
+  if (!post || !post.published) {
+    notFound();
   }
 
   const canonicalUrl = `https://mlbbhub.ir/blog/${post.slug}`;
@@ -76,23 +74,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = await getPostBySlug(slug);
-  const relatedPosts = await getRelatedPosts(slug, 3);
 
-  if (!post) {
-    return (
-      <main className="min-h-screen bg-background py-12">
-        <div className="max-w-3xl mx-auto px-4 lg:px-8 text-center">
-          <h1 className="text-3xl font-bold text-foreground mb-4">پست یافت نشد</h1>
-          <p className="text-muted-foreground mb-8">متاسفانه این پست وجود ندارد.</p>
-          <Link href="/blog">
-            <Button className="bg-primary hover:bg-primary/80 text-primary-foreground rounded-lg">
-              بازگشت به وبلاگ
-            </Button>
-          </Link>
-        </div>
-      </main>
-    );
+  if (!post || !post.published) {
+    notFound();
   }
+
+  const relatedPosts = await getRelatedPosts(slug, 3);
 
   const breadcrumbs = [
     { name: "خانه", url: "https://mlbbhub.ir" },

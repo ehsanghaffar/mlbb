@@ -104,6 +104,9 @@ describe("hero detail page states", () => {
     expect(data.getHeroPageData).toHaveBeenNthCalledWith(1, "mIya");
     expect(data.getHeroPageData).toHaveBeenNthCalledWith(2, "mIya");
     expect(metadata.title).toContain("Miya");
+    expect(metadata.title).not.toContain("بیلد");
+    expect(metadata.description).not.toContain("2025");
+    expect(metadata.description).toContain("مهارت‌ها");
     expect(metadata.alternates?.canonical).toBe(
       "https://mlbbhub.ir/heroes/Miya",
     );

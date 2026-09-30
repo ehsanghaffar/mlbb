@@ -66,7 +66,7 @@ export function TierListSchema({ heroes }: TierListSchemaProps) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: "رده‌بندی هیروهای موبایل لجندز - MLBB Tier List 2025",
+    name: "رده‌بندی هیروهای موبایل لجندز - MLBB Tier List",
     description:
       "بهترین هیروهای موبایل لجندز بر اساس متای فعلی، نرخ برد و انتخاب. Tier SS, S, A, B, C",
     url: "https://mlbbhub.ir/hero-tier",
@@ -163,8 +163,10 @@ export function ArticleSchema({
       },
     },
     datePublished,
-    dateModified: dateModified || datePublished,
-    image: image || "https://mlbbhub.ir/mlbbhub.png",
+    ...(dateModified ? { dateModified } : {}),
+    image: image
+      ? new URL(image, "https://mlbbhub.ir").toString()
+      : "https://mlbbhub.ir/mlbbhub.png",
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": url,
