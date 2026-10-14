@@ -1,4 +1,12 @@
-import { Crown, Home, Newspaper, Swords, Users, Shield } from "lucide-react";
+import {
+  Crown,
+  Home,
+  MessageCircle,
+  Newspaper,
+  Swords,
+  Users,
+  Shield,
+} from "lucide-react";
 
 import {
   Sidebar,
@@ -21,6 +29,7 @@ const mainItems = [
   { title: "همه هیروها", url: "/heroes", icon: Users },
   { title: "کانتر پیک", url: "/counter-pick", icon: Swords },
   { title: "امبلم‌ها", url: "/emblem", icon: Shield },
+  { title: "دستیار MLBB", url: "/ai-chat", icon: MessageCircle },
   { title: "وبلاگ", url: "/blog", icon: Newspaper },
 ];
 

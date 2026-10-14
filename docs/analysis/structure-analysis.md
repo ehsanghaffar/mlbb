@@ -7,6 +7,7 @@
 │   └── web
 │       ├── components.json
 │       ├── content
+│       ├── coverage
 │       ├── css.d.ts
 │       ├── eslint.config.mjs
 │       ├── jest.config.js
@@ -21,29 +22,38 @@
 │       ├── tsconfig.json
 │       ├── tsconfig.tsbuildinfo
 │       └── vercel.json
+├── compose.yml
 ├── docs
-│   ├── analysis
-│   │   ├── structure-analysis.md
-│   │   └── typescript-analysis.md
-│   ├── BLOG_CONTENT_GUIDE.md
-│   ├── BLOG_SYSTEM_REPORT.md
-│   ├── CACHING_STRATEGY.md
-│   ├── DATABASE_CONFIGURATION_CHANGELOG.md
-│   └── plans
-│       └── MARKDOWN-BLOG-SYSTEM.md
+│   └── analysis
+│       ├── ai-recommendations.md
+│       ├── dependencies-analysis.md
+│       ├── patterns-analysis.md
+│       ├── structure-analysis.md
+│       └── typescript-analysis.md
 ├── package.json
 ├── packages
-│   ├── config
-│   │   └── src
+│   ├── api-client
+│   │   ├── coverage
+│   │   ├── eslint.config.mjs
+│   │   ├── jest.config.cjs
+│   │   ├── jest.integration.config.cjs
+│   │   ├── package.json
+│   │   ├── src
+│   │   ├── tests
+│   │   ├── tsconfig.json
+│   │   └── turbo.json
 │   ├── db
+│   │   ├── coverage
 │   │   ├── eslint.config.mjs
 │   │   ├── generated
+│   │   ├── jest.config.cjs
+│   │   ├── jest.integration.config.cjs
 │   │   ├── package.json
 │   │   ├── prisma
 │   │   ├── prisma.config.ts
 │   │   ├── src
-│   │   ├── tsconfig.json
-│   │   └── tsconfig.tsbuildinfo
+│   │   ├── tests
+│   │   └── tsconfig.json
 │   ├── eslint-config
 │   │   ├── base.mjs
 │   │   ├── next.mjs
@@ -54,9 +64,6 @@
 │   │   ├── src
 │   │   ├── tsconfig.json
 │   │   └── tsconfig.tsbuildinfo
-│   ├── tailwind-config
-│   │   ├── globals.css
-│   │   └── package.json
 │   ├── typescript-config
 │   │   ├── base.json
 │   │   ├── nextjs.json
@@ -64,15 +71,21 @@
 │   └── ui
 │       ├── eslint.config.mjs
 │       ├── package.json
+│       ├── postcss.config.mjs
 │       ├── src
 │       ├── tsconfig.json
+│       ├── tsconfig.lint.json
 │       └── tsconfig.tsbuildinfo
 ├── pnpm-lock.yaml
 ├── pnpm-workspace.yaml
 ├── scripts
 │   ├── ai-analysis.sh
-│   └── debug-helper.sh
+│   ├── debug-helper.sh
+│   ├── run-integration-tests.mjs
+│   ├── run-preview-smoke.mjs
+│   ├── verify-boundaries.mjs
+│   └── verify-boundaries.test.mjs
 └── turbo.json
 
-25 directories, 46 files
+28 directories, 56 files
 ```

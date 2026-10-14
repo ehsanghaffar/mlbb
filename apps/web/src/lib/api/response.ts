@@ -11,7 +11,11 @@ import { NextResponse } from "next/server";
 export type RouteErrorCode =
   | ApiErrorCode
   | "INTERNAL_ERROR"
-  | "UNAUTHORIZED";
+  | "UNAUTHORIZED"
+  | "RATE_LIMITED"
+  | "AI_NOT_CONFIGURED"
+  | "AI_TIMEOUT"
+  | "AI_UNAVAILABLE";
 
 export interface RouteSuccess<T> {
   success: true;
@@ -33,6 +37,10 @@ const statusByCode: Record<RouteErrorCode, number> = {
   DATA_ACCESS_ERROR: 500,
   INTERNAL_ERROR: 500,
   UNAUTHORIZED: 401,
+  RATE_LIMITED: 429,
+  AI_NOT_CONFIGURED: 503,
+  AI_TIMEOUT: 504,
+  AI_UNAVAILABLE: 502,
 };
 
 const safeMessageByCode: Record<RouteErrorCode, string> = {
@@ -42,6 +50,10 @@ const safeMessageByCode: Record<RouteErrorCode, string> = {
   DATA_ACCESS_ERROR: "Internal server error",
   INTERNAL_ERROR: "Internal server error",
   UNAUTHORIZED: "Unauthorized",
+  RATE_LIMITED: "Too many requests. Please try again shortly.",
+  AI_NOT_CONFIGURED: "AI chat is not available",
+  AI_TIMEOUT: "AI response timed out",
+  AI_UNAVAILABLE: "AI service is temporarily unavailable",
 };
 
 export function routeSuccess<T>(
@@ -60,7 +72,11 @@ export function routeSuccess<T>(
 
 export function routeProblem(
   code: RouteErrorCode,
-  options: { message?: string; issues?: readonly ApiErrorIssue[] } = {},
+  options: {
+    message?: string;
+    issues?: readonly ApiErrorIssue[];
+    headers?: HeadersInit;
+  } = {},
 ): NextResponse<RouteProblem> {
   return NextResponse.json(
     {
@@ -69,7 +85,7 @@ export function routeProblem(
       error: options.message ?? safeMessageByCode[code],
       ...(options.issues ? { issues: options.issues } : {}),
     },
-    { status: statusByCode[code] },
+    { status: statusByCode[code], headers: options.headers },
   );
 }
 
@@ -91,7 +107,9 @@ export function routeErrorResponse(error: unknown): NextResponse<RouteProblem> {
   }
 
   return routeProblem(
-    error instanceof ApiDataAccessError ? "DATA_ACCESS_ERROR" : "INTERNAL_ERROR",
+    error instanceof ApiDataAccessError
+      ? "DATA_ACCESS_ERROR"
+      : "INTERNAL_ERROR",
   );
 }
 

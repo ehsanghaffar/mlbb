@@ -73,6 +73,7 @@ describe("llms.txt route", () => {
       "https://mlbbhub.ir/heroes",
       "https://mlbbhub.ir/counter-pick",
       "https://mlbbhub.ir/emblem",
+      "https://mlbbhub.ir/ai-chat",
       "https://mlbbhub.ir/blog",
       "https://mlbbhub.ir/sitemap.xml",
       "https://mlbbhub.ir/robots.txt",

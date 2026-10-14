@@ -29,6 +29,12 @@ const TOOLS = [
     title: "وبلاگ و راهنما",
     description: "تحلیل متا، راهنمای هیروها و استراتژی رنک.",
   },
+  {
+    href: "/ai-chat",
+    title: "دستیار MLBB",
+    description:
+      "سوال‌های مربوط به هیرو، کانتر، بیلد و استراتژی را از دستیار بپرس.",
+  },
 ];
 
 export function ToolRail() {
