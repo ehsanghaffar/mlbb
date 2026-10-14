@@ -12,6 +12,8 @@ export const metadata: Metadata = {
     "کانتر پیک AI",
     "راهنمای MLBB",
     "Mobile Legends AI",
+    "هوش مصنوعی موبایل لجندز",
+    "ای آی چت MLBB",
   ],
   alternates: {
     canonical: "https://mlbbhub.ir/ai-chat",
@@ -28,6 +30,14 @@ export const metadata: Metadata = {
     description:
       "سوال‌های مربوط به هیرو، کانتر، بیلد و استراتژی موبایل لجندز را از دستیار بپرس.",
     url: "https://mlbbhub.ir/ai-chat",
+    images: [
+      {
+        url: "https://mlbbhub.ir/Mobile-Legends-AI-Chat-Heroes.png",
+        width: 1200,
+        height: 630,
+        alt: "دستیار هوش مصنوعی MLBB | سوال درباره هیرو و متا | MLBB Hub",
+      },
+    ],
   },
 };
 
