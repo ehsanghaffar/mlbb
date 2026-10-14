@@ -5,12 +5,9 @@ import { Loader2, Send, AlertCircle, RotateCcw } from "lucide-react";
 import { Button } from "@mlbb/ui/components/button";
 import { cn } from "@mlbb/shared/utils";
 import { MAX_USER_MESSAGE_CHARS } from "@/lib/ai/schema";
-import {
-  EXAMPLE_QUESTIONS,
-  type ChatConversation,
-  type UiMessage,
-} from "@/lib/ai/use-chat-conversation";
-import { ChatMarkdown } from "@/components/ai-chat/chat-markdown";
+import { EXAMPLE_QUESTIONS, type ChatConversation, type UiMessage } from "@/lib/ai/use-chat-conversation";
+import Markdown from "react-markdown";
+import remarkGfm from "remark-gfm";
 
 export interface ChatSurfaceProps {
   conversation: ChatConversation;
@@ -31,12 +28,7 @@ export interface ChatSurfaceProps {
  * owns no chat state and never talks to the API, so the page route and the
  * homepage dialog render byte-identical chat behaviour.
  */
-export function ChatSurface({
-  conversation,
-  exampleMode = "fill",
-  inputId = "ai-chat-input",
-  className,
-}: ChatSurfaceProps) {
+export function ChatSurface({ conversation, exampleMode = "fill", inputId = "ai-chat-input", className }: ChatSurfaceProps) {
   const {
     messages,
     input,
@@ -61,21 +53,11 @@ export function ChatSurface({
   }, [messages, isLoading, error]);
 
   return (
-    <div
-      className={cn(
-        "flex min-h-0 flex-1 flex-col border border-dc-line bg-dc-surface",
-        className,
-      )}
-    >
-      <div
-        className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5"
-        aria-live="polite"
-      >
+    <div className={cn("flex min-h-0 flex-1 flex-col border border-dc-line bg-dc-surface", className)}>
+      <div className="flex-1 space-y-4 overflow-y-auto overscroll-contain p-4 sm:p-5" aria-live="polite">
         {isEmpty ? (
           <div className="space-y-4 py-6">
-            <p className="text-sm text-dc-muted">
-              هنوز پیامی نیست. یکی از نمونه‌ها را انتخاب کن یا سوالت را بنویس:
-            </p>
+            <p className="text-sm text-dc-muted">هنوز پیامی نیست. یکی از نمونه‌ها را انتخاب کن یا سوالت را بنویس:</p>
             <ul className="space-y-2">
               {EXAMPLE_QUESTIONS.map((question) => (
                 <li key={question}>
@@ -99,9 +81,7 @@ export function ChatSurface({
             </ul>
           </div>
         ) : (
-          messages.map((message) => (
-            <MessageBubble key={message.id} message={message} />
-          ))
+          messages.map((message) => <MessageBubble key={message.id} message={message} />)
         )}
 
         {isLoading ? (
@@ -159,7 +139,7 @@ export function ChatSurface({
             rows={2}
             maxLength={MAX_USER_MESSAGE_CHARS}
             disabled={isLoading}
-            placeholder="سوال MLBB خود را بنویسید…"
+            placeholder="سوالت رو بنویس"
             dir="auto"
             className="min-h-18 flex-1 resize-y border border-dc-line bg-dc-ink px-3 py-2.5 text-sm text-dc-sand placeholder:text-dc-muted focus-visible:border-dc-amber focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-dc-amber disabled:opacity-60"
           />
@@ -177,8 +157,7 @@ export function ChatSurface({
           </Button>
         </div>
         <p className="mt-2 text-[11px] text-dc-muted">
-          Enter برای ارسال · Shift+Enter برای خط جدید · حداکثر{" "}
-          {MAX_USER_MESSAGE_CHARS} کاراکتر
+          Enter برای ارسال · Shift+Enter برای خط جدید · حداکثر {MAX_USER_MESSAGE_CHARS} کاراکتر
         </p>
       </form>
     </div>
@@ -201,9 +180,7 @@ function MessageBubble({ message }: { message: UiMessage }) {
         <span className="mb-1.5 flex items-center gap-2 text-[10px] font-medium text-dc-muted">
           {isUser ? "شما" : "دستیار"}
           {message.usedVerifiedData ? (
-            <span className="border border-dc-amber/40 px-1.5 py-0.5 text-dc-amber">
-              بر اساس داده‌های سایت
-            </span>
+            <span className="border border-dc-amber/40 px-1.5 py-0.5 text-dc-amber">بر اساس داده‌های سایت</span>
           ) : null}
         </span>
         {isUser ? (
@@ -211,7 +188,8 @@ function MessageBubble({ message }: { message: UiMessage }) {
             {message.content}
           </p>
         ) : (
-          <ChatMarkdown content={message.content} />
+          // <ChatMarkdown content={message.content} />
+          <Markdown remarkPlugins={[remarkGfm]}>{message.content}</Markdown>
         )}
       </div>
     </div>

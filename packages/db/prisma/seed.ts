@@ -493,13 +493,13 @@ async function seedEmblems() {
 async function main() {
   console.log("Seeding initial data from prisma/initial-data...");
   try {
-    // const datasetCount = await seedHeroesDataset();
-    // if (datasetCount > 0) console.log(`Imported ${datasetCount} heroes from heroes-data.json.`);
+    const datasetCount = await seedHeroesDataset();
+    if (datasetCount > 0) console.log(`Imported ${datasetCount} heroes from heroes-data.json.`);
     await seedHeroes();
-    // await seedStatistics();
-    // await seedItems();
-    // await seedEmblems();
-    // await seedSession42PatchMetadata();
+    await seedStatistics();
+    await seedItems();
+    await seedEmblems();
+    await seedSession42PatchMetadata();
     console.log("Seeding complete.");
   } catch (err) {
     console.error("Seed failed:", err);

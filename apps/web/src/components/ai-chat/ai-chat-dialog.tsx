@@ -31,7 +31,7 @@ const PANEL_CLASSES = [
   /* Desktop: a floating window docked to the trailing edge, above the mobile
      bottom nav (hidden from `md` up) and clear of the sidebar. */
   "sm:inset-x-auto sm:bottom-5 sm:end-5 sm:left-auto sm:right-auto sm:top-auto",
-  "sm:h-[min(38rem,80dvh)] sm:max-h-[80dvh] sm:w-[24rem] sm:max-w-[24rem]",
+  "sm:h-[min(38rem,80dvh)] sm:max-h-[80dvh] sm:w-[30rem] sm:max-w-[30rem]",
   "sm:border sm:border-dc-line sm:bg-dc-surface sm:shadow-2xl",
 ].join(" ");
 

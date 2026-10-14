@@ -40,8 +40,9 @@ export interface ApiFailure {
  * what the full page delivers.
  */
 export const EXAMPLE_QUESTIONS = [
-  "کانترهای Tigreal چی هستن؟",
-  "بیلد مناسب Fanny برای رنک چیه؟",
+  "بهترین کانترهای Layla کدوم هیروها هستند؟",
+  "اسپل ها کارشون چیه؟",
+  "فرق امبلم های Marksman و Mage چیه؟",
 ] as const;
 
 function createId(): string {

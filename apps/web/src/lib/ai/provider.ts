@@ -49,10 +49,7 @@ export async function createChatCompletion(
     });
 
     if (!response.ok) {
-      throw new AiProviderError(
-        `Provider returned HTTP ${response.status}`,
-        "http",
-      );
+      throw new AiProviderError(`Provider returned HTTP ${response.status}`, "http");
     }
 
     let payload: ChatCompletionResponse;
@@ -62,24 +59,19 @@ export async function createChatCompletion(
       throw new AiProviderError("Provider returned invalid JSON", "malformed");
     }
 
-    const content = payload.choices?.[0]?.message?.content?.trim();
-    if (!content) {
-      throw new AiProviderError(
-        "Provider response missing message content",
-        "malformed",
-      );
+    // filter model thinking/reasoning
+    const filteredChoices = payload.choices?.filter((choice) => choice.message?.content?.trim());
+    if (!filteredChoices || filteredChoices.length === 0) {
+      throw new AiProviderError("Provider response missing message content", "malformed");
     }
-
+    const content = filteredChoices[0]?.message?.content?.trim() ?? "";
     return { content };
   } catch (error) {
     if (error instanceof AiProviderError) {
       throw error;
     }
 
-    if (
-      error instanceof Error &&
-      (error.name === "AbortError" || error.name === "TimeoutError")
-    ) {
+    if (error instanceof Error && (error.name === "AbortError" || error.name === "TimeoutError")) {
       throw new AiProviderError("Provider request timed out", "timeout");
     }
 
