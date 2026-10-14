@@ -133,6 +133,16 @@ describe("route error mapping", () => {
     expect(JSON.stringify(await dataAccess.json())).not.toContain("database");
   });
 
+  it("maps rate-limited responses to HTTP 429", async () => {
+    const { routeProblem } = await loadHelpers();
+    const response = routeProblem("RATE_LIMITED");
+    expect(response.status).toBe(429);
+    expect(await response.json()).toMatchObject({
+      success: false,
+      code: "RATE_LIMITED",
+    });
+  });
+
   it("hides unknown exception messages", async () => {
     const { routeErrorResponse } = await loadHelpers();
     const logged = jest.spyOn(console, "error").mockImplementation(() => undefined);
