@@ -74,8 +74,17 @@ pnpm run prisma:studio
 | `NEXT_PUBLIC_APP_URL` | optional | Base URL used by `absoluteUrl()` helpers |
 | `MLBB_DATABASE_POSTGRES_URL` | optional | Preferred pooled connection for hosted environments |
 | `MLBB_DATABASE_PRISMA_DATABASE_URL` | optional | Separate direct connection for the Prisma CLI |
+| `AI_BASE_URL` | optional | OpenAI-compatible API base URL for `/ai-chat` |
+| `AI_API_KEY` | optional | Server-side API key for the chat provider |
+| `AI_MODEL` | optional | Model id sent to `/chat/completions` |
+| `AI_MAX_TOKENS` | optional | Max completion tokens (default `500`) |
+| `AI_TIMEOUT_MS` | optional | Provider request timeout in ms (default `30000`) |
+| `AI_RATE_LIMIT_RPM` | optional | Per-IP requests per minute (default `10`; in-memory only) |
 
 > Note: `.env`, `.env.local` and `apps/web/.env` are gitignored. Never commit real keys.
+>
+> AI chat is disabled until `AI_BASE_URL`, `AI_API_KEY`, and `AI_MODEL` are all set.
+> The in-memory rate limiter is per process and is not a global limit across serverless instances.
 
 ---
 

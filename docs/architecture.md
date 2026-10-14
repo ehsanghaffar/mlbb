@@ -85,16 +85,19 @@ mlbb/
 │   │   │   │   ├── hero-tier/    # Tier list (SSR + client filter drawer)
 │   │   │   │   ├── heroes/       # Directory + /heroes/[hero_name] detail pages
 │   │   │   │   ├── counter-pick/ # Counter-pick helper
-│   │   │   │   └── emblem/       # Emblem browser
+│   │   │   │   ├── emblem/       # Emblem browser
+│   │   │   │   └── ai-chat/      # MLBB-only AI chat UI
 │   │   │   ├── blog/             # /blog and /blog/[slug]
 │   │   │   └── api/
 │   │   │       ├── mlbb/         # Public read API (heroes, items, patches, …)
 │   │   │       ├── own/          # Composed, higher-level read payloads
+│   │   │       ├── ai-chat/      # OpenAI-compatible chat proxy (server-side)
 │   │   │       └── auth/         # NextAuth catch-all
 │   │   ├── components/           # App-specific UI (hero/, hero-tier/, home/, seo/…)
 │   │   ├── lib/
 │   │   │   ├── auth.ts           # NextAuth config (Google provider)
 │   │   │   ├── api/              # executeRoute, routeSuccess/routeProblem, parseRouteInput
+│   │   │   ├── ai/               # Chat provider, prompt, rate limit, schemas
 │   │   │   └── server/data.ts    # React `cache()`-wrapped page loaders
 │   │   └── proxy.ts              # Re-exports `auth` as the Next.js proxy/middleware
 │   └── tests/__tests__/          # Jest tests mirroring src/

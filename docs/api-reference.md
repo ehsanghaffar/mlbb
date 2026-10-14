@@ -49,6 +49,10 @@ Every `/api/mlbb/*` and `/api/own/*` response has the same shape.
 | 401 | `UNAUTHORIZED` | Reserved for future authenticated routes. |
 | 404 | `NOT_FOUND` | The requested record does not exist. |
 | 409 | `CONFLICT` | The request conflicts with current data state. |
+| 429 | `RATE_LIMITED` | Per-IP rate limit exceeded (`/api/ai-chat`). |
+| 502 | `AI_UNAVAILABLE` | Upstream AI provider failed (`/api/ai-chat`). |
+| 503 | `AI_NOT_CONFIGURED` | AI provider env vars missing (`/api/ai-chat`). |
+| 504 | `AI_TIMEOUT` | Upstream AI provider timed out (`/api/ai-chat`). |
 | 500 | `DATA_ACCESS_ERROR` | The database layer failed. Logged server-side. |
 | 500 | `INTERNAL_ERROR` | Anything unrecognised. Logged server-side. |
 
@@ -397,6 +401,74 @@ Requires `AUTH_SECRET`, plus `AUTH_GOOGLE_ID` / `AUTH_GOOGLE_SECRET` for Google.
 | `/llms.txt` | `text/markdown` | Site manifest for AI agents: purpose, section index, 8 latest articles. `force-static`, revalidates hourly. |
 | `/sitemap.xml` | XML | Static pages + one URL per hero, generated from the database. |
 | `/robots.txt` | text | Allows all, disallows `/api/`. |
+
+---
+
+## AI chat
+
+### `POST /api/ai-chat`
+
+MLBB-only chat against a configured OpenAI-compatible `/chat/completions` provider.
+Requires `AI_BASE_URL`, `AI_API_KEY`, and `AI_MODEL`. No authentication.
+
+**Request body**
+
+```json
+{
+  "messages": [
+    { "role": "user", "content": "کانترهای Tigreal چی هستن؟" }
+  ]
+}
+```
+
+| Field | Rules |
+|-------|-------|
+| `messages` | 1–8 items; roles `user` \| `assistant` only |
+| latest message | must be `user` |
+| user `content` | non-empty after trim; max 1000 characters |
+| assistant `content` | max 4000 characters |
+
+The browser cannot set the system prompt, model, or provider URL. Optional
+verified matchup context is loaded server-side for counter-style questions.
+
+Assistant turns are replayed verbatim to the provider, so they are length-capped
+too — otherwise a caller could push megabytes of tokens past the user-message
+limit and bill the upstream provider for them.
+
+**Success**
+
+```json
+{
+  "success": true,
+  "data": {
+    "message": { "role": "assistant", "content": "…" },
+    "usedVerifiedData": false
+  }
+}
+```
+
+`usedVerifiedData` is `true` when the reply was grounded in site matchup data.
+The UI surfaces this as a "بر اساس داده‌های سایت" badge.
+
+**Errors specific to this endpoint**
+
+| Status | Code | Meaning |
+|--------|------|---------|
+| 429 | `RATE_LIMITED` | Per-IP limit exceeded. Includes a `Retry-After` header. |
+| 502 | `AI_UNAVAILABLE` | Provider returned an error or malformed response. |
+| 503 | `AI_NOT_CONFIGURED` | `AI_BASE_URL` / `AI_API_KEY` / `AI_MODEL` is not set. |
+| 504 | `AI_TIMEOUT` | Provider exceeded `AI_TIMEOUT_MS`. |
+
+Clients should branch on `code`, never on the English `error` prose.
+
+**Limits**
+
+- Default 10 requests/minute/IP (`AI_RATE_LIMIT_RPM`); in-memory per process.
+- Default max completion tokens `500` (`AI_MAX_TOKENS`).
+- Default provider timeout `30000` ms (`AI_TIMEOUT_MS`).
+
+Upstream errors are never forwarded raw; provider error text is logged
+server-side and replaced with a safe message.
 
 ---
 
