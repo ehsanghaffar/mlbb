@@ -42,8 +42,6 @@ export interface ApiFailure {
 export const EXAMPLE_QUESTIONS = [
   "کانترهای Tigreal چی هستن؟",
   "بیلد مناسب Fanny برای رنک چیه؟",
-  "امبلم Assassin رو کی باید بگیرم؟",
-  "در درفت اول هیرو فایتر ببرم یا مگ؟",
 ] as const;
 
 function createId(): string {
